@@ -1,6 +1,6 @@
 {
  "format": 1,
- "updated": "2026-12-22T20:41:14Z",
+ "updated": "2026-12-22T21:01:33Z",
  "countries": {
   "MA": {
    "authority": "Ministry of Habous and Islamic Affairs",
@@ -582,6 +582,125 @@
      "start": "2026-11-11",
      "by": "official",
      "source": "https://www.wifaqululama.co.uk/1448-2/"
+    }
+   ]
+  },
+  "X-EAST": {
+   "authority": "First recorded naked-eye sighting",
+   "months": [
+    {
+     "month": "1447-01",
+     "start": "2025-06-27",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/muh47.html"
+    },
+    {
+     "month": "1447-02",
+     "start": "2025-07-26",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/saf47.html"
+    },
+    {
+     "month": "1447-03",
+     "start": "2025-08-25",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/raa47.html"
+    },
+    {
+     "month": "1447-04",
+     "start": "2025-09-24",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/rat47.html"
+    },
+    {
+     "month": "1447-05",
+     "start": "2025-10-23",
+     "by": "reported",
+     "source": "https://wifaq.org.za/hilal-announcement-jumaadal-ula-1447-the-moon-has-been-sighted/"
+    },
+    {
+     "month": "1447-06",
+     "start": "2025-11-22",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/jut47.html"
+    },
+    {
+     "month": "1447-07",
+     "start": "2025-12-22",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/raj47.html"
+    },
+    {
+     "month": "1447-08",
+     "start": "2026-01-21",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/sha47.html"
+    },
+    {
+     "month": "1447-09",
+     "start": "2026-02-19",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/ram47.html"
+    },
+    {
+     "month": "1447-10",
+     "start": "2026-03-20",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/shw47.html"
+    },
+    {
+     "month": "1447-11",
+     "start": "2026-04-19",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/kea47.html"
+    },
+    {
+     "month": "1447-12",
+     "start": "2026-05-18",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/hej47.html"
+    },
+    {
+     "month": "1448-01",
+     "start": "2026-06-17",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/muh48.html"
+    },
+    {
+     "month": "1448-02",
+     "start": "2026-07-16",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/saf48.html"
+    },
+    {
+     "month": "1448-03",
+     "start": "2026-08-14",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/raa48.html"
+    },
+    {
+     "month": "1448-04",
+     "start": "2026-09-13",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/rat48.html"
+    },
+    {
+     "month": "1448-05",
+     "start": "2026-10-12",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/jua48.html"
+    },
+    {
+     "month": "1448-06",
+     "start": "2026-11-11",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/jut48.html"
+    },
+    {
+     "month": "1448-07",
+     "start": "2026-12-11",
+     "by": "reported",
+     "source": "https://astronomycenter.net/icop/raj48.html"
     }
    ]
   }
