@@ -1,6 +1,6 @@
 {
  "format": 1,
- "updated": "2026-12-22T12:45:00Z",
+ "updated": "2026-12-22T20:41:14Z",
  "countries": {
   "MA": {
    "authority": "Ministry of Habous and Islamic Affairs",
@@ -397,6 +397,191 @@
      "start": "2026-05-18",
      "by": "reported",
      "source": "https://wartabanjar.com/2026/05/17/idul-adha-2026-serentak-sidang-isbat-kemenag-tetapkan-rabu-27-mei-2026/"
+    }
+   ]
+  },
+  "GB": {
+   "authority": "Wifaqul Ulama",
+   "months": [
+    {
+     "month": "1446-01",
+     "start": "2024-07-07",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-02",
+     "start": "2024-08-06",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-03",
+     "start": "2024-09-05",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-04",
+     "start": "2024-10-05",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-05",
+     "start": "2024-11-03",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-06",
+     "start": "2024-12-03",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-07",
+     "start": "2025-01-01",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-08",
+     "start": "2025-01-31",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-09",
+     "start": "2025-03-01",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-10",
+     "start": "2025-03-31",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-11",
+     "start": "2025-04-29",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1446-12",
+     "start": "2025-05-28",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1446-2/"
+    },
+    {
+     "month": "1447-01",
+     "start": "2025-06-27",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-02",
+     "start": "2025-07-26",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-03",
+     "start": "2025-08-25",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-04",
+     "start": "2025-09-24",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-05",
+     "start": "2025-10-23",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-06",
+     "start": "2025-11-22",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-07",
+     "start": "2025-12-22",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-08",
+     "start": "2026-01-21",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-09",
+     "start": "2026-02-19",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-10",
+     "start": "2026-03-20",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-11",
+     "start": "2026-04-19",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1447-12",
+     "start": "2026-05-18",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1447-2/"
+    },
+    {
+     "month": "1448-01",
+     "start": "2026-06-17",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1448-2/"
+    },
+    {
+     "month": "1448-02",
+     "start": "2026-07-16",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1448-2/"
+    },
+    {
+     "month": "1448-03",
+     "start": "2026-08-14",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1448-2/"
+    },
+    {
+     "month": "1448-04",
+     "start": "2026-09-13",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1448-2/"
+    },
+    {
+     "month": "1448-05",
+     "start": "2026-10-12",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1448-2/"
+    },
+    {
+     "month": "1448-06",
+     "start": "2026-11-11",
+     "by": "official",
+     "source": "https://www.wifaqululama.co.uk/1448-2/"
     }
    ]
   }
