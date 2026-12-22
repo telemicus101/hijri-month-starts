@@ -1,0 +1,404 @@
+{
+ "format": 1,
+ "updated": "2026-12-22T12:45:00Z",
+ "countries": {
+  "MA": {
+   "authority": "Ministry of Habous and Islamic Affairs",
+   "months": [
+    {
+     "month": "1446-10",
+     "start": "2025-03-31",
+     "by": "official",
+     "source": "https://www.habous.gov.ma/%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D8%A9-4/20878-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%81%D8%B7%D8%B1-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-%D9%81%D8%A7%D8%AA%D8%AD-%D8%B4%D9%88%D8%A7%D9%84-1446%D9%87%D9%80-31-%D9%85%D8%A7%D8%B1%D8%B3-2025%D9%85-2.html"
+    },
+    {
+     "month": "1446-11",
+     "start": "2025-04-29",
+     "by": "official",
+     "source": "https://habous.gov.ma/%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D8%A9-4/20965-%D9%81%D8%A7%D8%AA%D8%AD-%D8%B0%D9%8A-%D8%A7%D9%84%D9%82%D8%B9%D8%AF%D8%A9-1446%D9%87%D9%80-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-29-%D8%A3%D8%A8%D8%B1%D9%8A%D9%84-2025%D9%85.html"
+    },
+    {
+     "month": "1446-12",
+     "start": "2025-05-29",
+     "by": "reported",
+     "source": "https://telquel.ma/instant-t/2025/05/28/laid-al-adha-celebre-le-samedi-7-juin_1935037/"
+    },
+    {
+     "month": "1447-01",
+     "start": "2025-06-27",
+     "by": "reported",
+     "source": "https://fr.hespress.com/430819-430819.html"
+    },
+    {
+     "month": "1447-02",
+     "start": "2025-07-26",
+     "by": "reported",
+     "source": "https://fr.hespress.com/435093-435093.html"
+    },
+    {
+     "month": "1447-03",
+     "start": "2025-08-25",
+     "by": "official",
+     "source": "https://www.habous.gov.ma/%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D8%A9-4/21355-%D9%81%D8%A7%D8%AA%D8%AD-%D8%B1%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%A3%D9%88%D9%84-1447-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-25-%D8%A3%D8%BA%D8%B3%D8%B7%D8%B3-2025-%D9%88%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D9%84%D8%AF-%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-05-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1.html"
+    },
+    {
+     "month": "1447-04",
+     "start": "2025-09-24",
+     "by": "reported",
+     "source": "https://fr.hespress.com/442357-442357.html"
+    },
+    {
+     "month": "1447-05",
+     "start": "2025-10-24",
+     "by": "reported",
+     "source": "https://snrtnews.com/article/139822"
+    },
+    {
+     "month": "1447-06",
+     "start": "2025-11-22",
+     "by": "reported",
+     "source": "https://chamaly.ma/2025/11/21/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D9%81-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%86-%D9%85%D9%88%D8%B9%D8%AF-%D9%81%D8%A7%D8%AA%D8%AD-%D8%B4%D9%87%D8%B1-%D8%AC%D9%85-2/"
+    },
+    {
+     "month": "1447-07",
+     "start": "2025-12-22",
+     "by": "reported",
+     "source": "https://snrtnews.com/article/143361"
+    },
+    {
+     "month": "1447-08",
+     "start": "2026-01-21",
+     "by": "reported",
+     "source": "https://www.alayam24.com/articles-608398.html"
+    },
+    {
+     "month": "1447-09",
+     "start": "2026-02-19",
+     "by": "reported",
+     "source": "https://febrayer.com/1135458.html"
+    },
+    {
+     "month": "1447-10",
+     "start": "2026-03-20",
+     "by": "reported",
+     "source": "https://ar.hibapress.com/details-711712.html"
+    },
+    {
+     "month": "1447-11",
+     "start": "2026-04-19",
+     "by": "reported",
+     "source": "https://assahraa.ma/web/2026/186965"
+    },
+    {
+     "month": "1447-12",
+     "start": "2026-05-18",
+     "by": "reported",
+     "source": "https://chamaly.ma/2026/05/17/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D9%81-%D8%AA%D8%B9%D9%84%D9%86-%D9%85%D9%88%D8%B9%D8%AF-%D9%81%D8%A7%D8%AA%D8%AD-%D8%B0%D9%8A-%D8%A7%D9%84%D8%AD%D8%AC%D8%A9-%D9%88/"
+    },
+    {
+     "month": "1448-01",
+     "start": "2026-06-17",
+     "by": "reported",
+     "source": "https://www.alayam24.com/articles-628831.html"
+    },
+    {
+     "month": "1448-02",
+     "start": "2026-07-16",
+     "by": "reported",
+     "source": "https://al3omk.com/1174362.html"
+    },
+    {
+     "month": "1448-03",
+     "start": "2026-08-14",
+     "by": "reported",
+     "source": "https://al3omk.com/1180661.html"
+    },
+    {
+     "month": "1448-04",
+     "start": "2026-09-13",
+     "by": "reported",
+     "source": "https://lakome2.com/flash-infos/429531/"
+    },
+    {
+     "month": "1448-05",
+     "start": "2026-10-13",
+     "by": "reported",
+     "source": "https://al3omk.com/1195597.html"
+    },
+    {
+     "month": "1448-06",
+     "start": "2026-11-11",
+     "by": "reported",
+     "source": "https://aldar.ma/461303.html"
+    },
+    {
+     "month": "1448-07",
+     "start": "2026-12-11",
+     "by": "reported",
+     "source": "https://medi24.ma/2026/12/09/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D9%81-%D9%81%D8%A7%D8%AA%D8%AD-%D8%B4%D9%87%D8%B1-%D8%B1%D8%AC%D8%A8-%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9/"
+    }
+   ]
+  },
+  "SA": {
+   "authority": "Supreme Court",
+   "months": [
+    {
+     "month": "1447-08",
+     "start": "2026-01-20",
+     "by": "reported",
+     "source": "https://sabq.org/article/ESyGMCh"
+    },
+    {
+     "month": "1447-09",
+     "start": "2026-02-18",
+     "by": "official",
+     "source": "https://www.spa.gov.sa/N2516791"
+    },
+    {
+     "month": "1447-10",
+     "start": "2026-03-20",
+     "by": "reported",
+     "source": "https://jo24.net/article/562083"
+    },
+    {
+     "month": "1447-11",
+     "start": "2026-04-19",
+     "by": "reported",
+     "source": "https://saudigazette.com.sa/article/660667/saudi-arabia/supreme-court-announces-sunday-first-day-of-dhul-qada"
+    },
+    {
+     "month": "1447-12",
+     "start": "2026-05-18",
+     "by": "reported",
+     "source": "https://al-ain.com/article/saudi-dhul-hijjah-2026-dates"
+    },
+    {
+     "month": "1448-01",
+     "start": "2026-06-16",
+     "by": "official",
+     "source": "https://www.uqn.gov.sa/news/official-statements/4001201"
+    },
+    {
+     "month": "1448-07",
+     "start": "2026-12-10",
+     "by": "reported",
+     "source": "https://sabq.org/article/npvi08b"
+    }
+   ]
+  },
+  "EG": {
+   "authority": "Dar al-Ifta",
+   "months": [
+    {
+     "month": "1446-01",
+     "start": "2024-07-07",
+     "by": "official",
+     "source": "https://dar-alifta.org/ar/articles/details/9427/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D9%85%D8%AD%D8%B1%D9%85-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-02",
+     "start": "2024-08-06",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/9552/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B5%D9%81%D8%B1-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-03",
+     "start": "2024-09-04",
+     "by": "official",
+     "source": "https://dar-alifta.org/ar/articles/details/9616/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B1%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D9%88%D9%84-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-04",
+     "start": "2024-10-04",
+     "by": "reported",
+     "source": "https://www.masrawy.com/news/news_egypt/details/2024/10/2/2652282/%D8%A7%D9%84%D8%A5%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D8%A3%D9%88%D9%84-%D8%A3%D9%8A%D8%A7%D9%85-%D8%B4%D9%87%D8%B1-%D8%B1%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%A2%D8%AE%D8%B1-%D9%84%D8%B9%D8%A7%D9%85-1446-%D9%87%D8%AC%D8%B1%D9%8A-%D8%A7"
+    },
+    {
+     "month": "1446-05",
+     "start": "2024-11-03",
+     "by": "reported",
+     "source": "https://www.youm7.com/story/2024/11/1/%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A5%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-%D8%A3%D9%88%D9%84-%D8%A3%D9%8A%D8%A7%D9%85-%D8%B4%D9%87%D8%B1-%D8%AC%D9%85%D8%A7%D8%AF%D9%89-%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80/6762344"
+    },
+    {
+     "month": "1446-06",
+     "start": "2024-12-03",
+     "by": "reported",
+     "source": "https://www.elbalad.news/6399999"
+    },
+    {
+     "month": "1446-07",
+     "start": "2025-01-01",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/9859/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B1%D8%AC%D8%A8-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-08",
+     "start": "2025-01-31",
+     "by": "official",
+     "source": "https://dar-alifta.org/ar/articles/details/9914/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B4%D8%B9%D8%A8%D8%A7%D9%86-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-09",
+     "start": "2025-03-01",
+     "by": "official",
+     "source": "https://dar-alifta.org/ar/articles/details/10004/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-10",
+     "start": "2025-03-31",
+     "by": "official",
+     "source": "https://dar-alifta.org/ar/articles/details/10089/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B4%D9%88%D8%A7%D9%84-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-11",
+     "start": "2025-04-29",
+     "by": "official",
+     "source": "https://dar-alifta.org/ar/articles/details/10152/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B0%D9%8A-%D8%A7%D9%84%D9%82%D8%B9%D8%AF%D8%A9-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1446-12",
+     "start": "2025-05-28",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/10212/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B0%D9%8A-%D8%A7%D9%84%D8%AD%D8%AC%D8%A9-%D9%84%D8%B9%D8%A7%D9%85-1446%D9%87%D9%80"
+    },
+    {
+     "month": "1447-01",
+     "start": "2025-06-26",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/10277"
+    },
+    {
+     "month": "1447-02",
+     "start": "2025-07-26",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/10353/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B5%D9%81%D8%B1-%D9%84%D8%B9%D8%A7%D9%85-1447%D9%87%D9%80"
+    },
+    {
+     "month": "1447-03",
+     "start": "2025-08-24",
+     "by": "reported",
+     "source": "https://al-ain.com/article/beginning-rabi-alawwal-1447"
+    },
+    {
+     "month": "1447-04",
+     "start": "2025-09-23",
+     "by": "reported",
+     "source": "https://www.youm7.com/story/2025/9/21/%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A5%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%A3%D9%88%D9%84-%D8%A3%D9%8A%D8%A7%D9%85-%D8%B4%D9%87%D8%B1-%D8%B1%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%A2%D8%AE%D8%B1-%D9%84%D8%B9%D8%A7%D9%85-1447/7129230"
+    },
+    {
+     "month": "1447-05",
+     "start": "2025-10-23",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/10643/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%AC%D9%85%D8%A7%D8%AF%D9%89-%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%89-%D9%84%D8%B9%D8%A7%D9%85-1447%D9%87%D9%80"
+    },
+    {
+     "month": "1447-06",
+     "start": "2025-11-22",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/10727/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%AC%D9%85%D8%A7%D8%AF%D9%89-%D8%A7%D9%84%D8%A7%D8%AE%D8%B1%D8%A9-%D9%84%D8%B9%D8%A7%D9%85-1447%D9%87%D9%80"
+    },
+    {
+     "month": "1447-07",
+     "start": "2025-12-21",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/10846/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B1%D8%AC%D8%A8-%D9%84%D8%B9%D8%A7%D9%85-1447%D9%87%D9%80"
+    },
+    {
+     "month": "1447-08",
+     "start": "2026-01-20",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/10915/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B4%D8%B9%D8%A8%D8%A7%D9%86-%D9%84%D8%B9%D8%A7%D9%85-1447%D9%87%D9%80"
+    },
+    {
+     "month": "1447-09",
+     "start": "2026-02-19",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/11039/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D9%84%D8%B9%D8%A7%D9%85-1447%D9%87%D9%80"
+    },
+    {
+     "month": "1447-10",
+     "start": "2026-03-20",
+     "by": "reported",
+     "source": "https://sabq.org/article/1Qp_L_c"
+    },
+    {
+     "month": "1447-11",
+     "start": "2026-04-19",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/11112/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B0%D9%8A-%D8%A7%D9%84%D9%82%D8%B9%D8%AF%D8%A9-%D9%84%D8%B9%D8%A7%D9%85-1447%D9%87%D9%80"
+    },
+    {
+     "month": "1447-12",
+     "start": "2026-05-18",
+     "by": "reported",
+     "source": "https://gate.ahram.org.eg/News/5646946.aspx"
+    },
+    {
+     "month": "1448-01",
+     "start": "2026-06-16",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/11188/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D9%85%D8%AD%D8%B1%D9%85-%D9%84%D8%B9%D8%A7%D9%85-1448%D9%87%D9%80"
+    },
+    {
+     "month": "1448-02",
+     "start": "2026-07-15",
+     "by": "official",
+     "source": "https://dar-alifta.org/ar/articles/details/12259/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B5%D9%81%D8%B1-%D9%84%D8%B9%D8%A7%D9%85-1448%D9%87%D9%80"
+    },
+    {
+     "month": "1448-03",
+     "start": "2026-08-14",
+     "by": "official",
+     "source": "https://www.dar-alifta.org/ar/articles/details/12309/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B1%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D9%88%D9%84-%D9%84%D8%B9%D8%A7%D9%85-1448%D9%87%D9%80"
+    },
+    {
+     "month": "1448-04",
+     "start": "2026-09-13",
+     "by": "reported",
+     "source": "https://www.elbalad.news/7103465"
+    },
+    {
+     "month": "1448-05",
+     "start": "2026-10-12",
+     "by": "reported",
+     "source": "https://www.elbalad.news/7137755"
+    },
+    {
+     "month": "1448-06",
+     "start": "2026-11-11",
+     "by": "reported",
+     "source": "https://www.youm7.com/story/2026/11/9/%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A5%D9%81%D8%AA%D8%A7%D8%A1-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-11-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-%D8%A3%D9%88%D9%84-%D8%A3%D9%8A%D8%A7%D9%85-%D8%B4%D9%87%D8%B1-%D8%AC%D9%85%D8%A7%D8%AF%D9%89/7612248"
+    },
+    {
+     "month": "1448-07",
+     "start": "2026-12-10",
+     "by": "reported",
+     "source": "https://www.elbalad.news/7211362"
+    }
+   ]
+  },
+  "ID": {
+   "authority": "Ministry of Religious Affairs",
+   "months": [
+    {
+     "month": "1447-09",
+     "start": "2026-02-19",
+     "by": "reported",
+     "source": "https://mui.or.id/baca/berita/pemerintah-resmi-tetapkan-1-ramadhan-1447-h-jatuh-pada-kamis-19-februari-2026-m"
+    },
+    {
+     "month": "1447-10",
+     "start": "2026-03-21",
+     "by": "reported",
+     "source": "https://www.infojambi.com/sidang-isbat-kemenag-putuskan-1-syawal-1447-h-jatuh-sabtu-21-maret"
+    },
+    {
+     "month": "1447-12",
+     "start": "2026-05-18",
+     "by": "reported",
+     "source": "https://wartabanjar.com/2026/05/17/idul-adha-2026-serentak-sidang-isbat-kemenag-tetapkan-rabu-27-mei-2026/"
+    }
+   ]
+  }
+ }
+}
