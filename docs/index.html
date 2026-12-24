@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ahilla</title>
+<meta name="claude:search" content="Ahilla is a Hijri calendar as a web app. It shows Islamic festivals and fasting days beside the Gregorian dates, says whether the new crescent moon can be seen on an evening, and draws a world map of where, by the Yallop and Odeh models. It also has a date converter, the year ahead, a sightings log and a guide. Plum and garnet dusk colours. Also known as a moon sighting, hilal or Islamic calendar app.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Hijri calendar that shows how its dates come about, with predictions of where the new crescent can be seen. No adverts, trackers or accounts.">
+<meta name="theme-color" content="#241733">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault(); document.getElementById('main').focus()">Skip to the content</a>
+<nav id="sections" aria-label="Sections"></nav>
+<main id="main" tabindex="-1"><p class="starting">Ahilla</p></main>
+<div id="toast" role="status"></div>
+<noscript><p class="failed">Ahilla works everything out in your browser, so it needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
