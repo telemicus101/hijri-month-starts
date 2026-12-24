@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names above the letters of the two models. See item_other_place. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:orientation="horizontal">
+
+    <TextView
+        style="@style/OutcomeColumn"
+        android:text="@string/yallop_name" />
+
+    <TextView
+        style="@style/OutcomeColumn"
+        android:text="@string/odeh_name" />
+</LinearLayout>

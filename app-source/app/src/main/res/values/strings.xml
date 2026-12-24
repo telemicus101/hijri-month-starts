@@ -1,0 +1,972 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ahilla</string>
+    <string name="go_to_today">Go to today</string>
+    <string name="choose_country">Country or region</string>
+    <string name="show_commemorations">Mawlid and similar days</string>
+    <string name="hijri_first">Hijri months first</string>
+    <string name="date_converter">Date converter</string>
+    <string name="reminders">Reminders</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+
+    <string name="date_and_distance">%1$s (%2$s)</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="yesterday">Yesterday</string>
+    <plurals name="in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+
+    <string-array name="hijri_months_arabic" translatable="false">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Akhir</item>
+        <item>Jumādā al-Ūlā</item>
+        <item>Jumādā al-Ākhira</item>
+        <item>Rajab</item>
+        <item>Sha\'bān</item>
+        <item>Ramadān</item>
+        <item>Shawwāl</item>
+        <item>Dhū al-Qa\'da</item>
+        <item>Dhū al-Ḥijja</item>
+    </string-array>
+
+    <string name="country_morocco">Morocco</string>
+    <string name="country_saudi_arabia">Saudi Arabia</string>
+    <string name="country_egypt">Egypt</string>
+    <string name="country_indonesia">Indonesia</string>
+    <string name="country_uk">UK (Wifaqul Ulama)</string>
+    <string name="country_uk_in_sentence">the UK</string>
+    <string name="country_east">Eastern Hemisphere</string>
+    <string name="country_east_in_sentence">the Eastern Hemisphere</string>
+
+    <string name="confirmed">Confirmed</string>
+    <string name="set_by_you">Set by you</string>
+    <string name="printed">Official calendar</string>
+    <string name="calculated">Calculated</string>
+    <string name="predicted">Predicted</string>
+
+    <string name="no_event">No event</string>
+    <string name="event_islamic_new_year">Islamic New Year %1$s</string>
+    <string name="event_first_of_month">First day of %1$s</string>
+    <string name="event_tasua">Tasu\'a fasting</string>
+    <string name="event_ashura">Day of Ashura, fasting</string>
+    <string name="event_mawlid">Mawlid, the Prophet\'s birthday</string>
+    <string name="event_isra_miraj">Isra\' and Mi\'raj</string>
+    <string name="event_mid_shaban">Mid-Sha\'ban</string>
+    <string name="event_ramadan_start">Ramadan begins</string>
+    <string name="event_last_ten_nights">Last ten nights of Ramadan began the evening before</string>
+    <string name="event_laylat_al_qadr">Seek Laylat al-Qadr: odd night, the evening before</string>
+    <string name="event_eid_al_fitr">Eid al-Fitr %1$s</string>
+    <string name="event_six_days_of_shawwal">Six days of Shawwal fasting can begin</string>
+    <string name="event_ten_days_of_dhu_al_hijja">Ten blessed days of Dhū al-Ḥijja begin</string>
+    <string name="event_hajj_begins">Hajj begins (Day of Tarwiyah)</string>
+    <string name="event_day_of_arafah">Hajj: Day of Arafah</string>
+    <string name="event_arafah_fasting">Arafah fasting, for those not on Hajj</string>
+    <string name="event_eid_al_adha">Eid al-Adha %1$s</string>
+    <string name="event_tashreeq">Hajj: Tashreeq day, no fasting</string>
+    <string name="event_white_day">White day fasting (full moon)</string>
+
+    <string name="moon_lit">%1$s, %2$s lit</string>
+    <string name="next_full_moon">Full moon %1$s</string>
+    <string name="phone_time">by this phone\'s clock</string>
+    <string name="next_new_moon">New moon %1$s</string>
+    <string name="moon_at">At sunset on %1$s</string>
+    <string name="degrees">%1$s°</string>
+    <string-array name="moon_phases">
+        <item>New moon</item>
+        <item>Waxing crescent</item>
+        <item>First quarter</item>
+        <item>Waxing gibbous</item>
+        <item>Full moon</item>
+        <item>Waning gibbous</item>
+        <item>Last quarter</item>
+        <item>Waning crescent</item>
+    </string-array>
+
+    <string name="month_begins">When it begins</string>
+    <string name="evidence_up">On %1$s the Moon stood %2$s high at sunset %3$s, %4$s from the Sun, and set %5$d min after it.</string>
+    <string name="evidence_down">On %1$s the Moon set before the Sun %2$s, so no crescent could be seen.</string>
+    <string name="evidence_up_future">On %1$s the Moon will be %2$s high at sunset %3$s, %4$s from the Sun, and set %5$d min after it.</string>
+    <string name="evidence_down_future">On %1$s the Moon will set before the Sun %2$s, so no crescent can be seen.</string>
+    <string name="place_morocco">in the far south-west of Morocco</string>
+    <string name="place_mecca">in Mecca</string>
+    <string name="place_cairo">in Cairo</string>
+    <string name="place_aceh">in Aceh</string>
+    <string name="place_cornwall">in Cornwall</string>
+    <string name="place_canary_islands">in the Canary Islands</string>
+    <string name="place_dakar">in Dakar</string>
+    <string name="place_walvis_bay">in Namibia</string>
+    <string name="place_cape_town">in Cape Town</string>
+    <string name="rule_morocco">Rule: the crescent must be seen with the naked eye on the 29th evening.</string>
+    <string name="rule_saudi_arabia">Rule: the printed Umm al-Qura calendar. The Supreme Court announces Ramadan, Shawwal and Dhū al-Ḥijja after a sighting.</string>
+    <string name="rule_egypt">Rule: a sighting on the 29th evening that calculation does not rule out.</string>
+    <string name="rule_indonesia">Rule: the crescent must be at least 3° high and 6.4° from the Sun at sunset.</string>
+    <string name="rule_uk">Rule: Wifaqul Ulama\'s. A naked-eye sighting in the UK, or else in Morocco or South Africa. For Ramadan, Shawwal and Dhū al-Ḥijja other countries can count too.</string>
+    <string name="rule_east">Rule: a naked-eye sighting anywhere in Europe, Africa, Asia or Oceania. Nobody announces dates for the whole region, so a confirmed date here is a recorded sighting.</string>
+    <string name="open_source">See the source</string>
+    <string name="no_browser">No browser is installed to open this page.</string>
+    <string name="about_predictions">Predicted dates come from the Moon\'s position and can be a day out, because committees and weather decide the rest. Confirmed dates were last updated on %1$s.</string>
+
+    <!-- Date converter -->
+    <string name="gregorian_date">Gregorian date</string>
+    <string name="hijri_date">Hijri date</string>
+    <string name="after_sunset">It was after sunset</string>
+    <string name="after_sunset_why">The Hijri day begins at sunset, so an evening belongs to the next Hijri day.</string>
+    <string name="next_times">Next times it falls</string>
+    <string name="years_and_distance">%1$s, %2$s</string>
+    <plurals name="hijri_years">
+        <item quantity="one">%1$d Hijri year</item>
+        <item quantity="other">%1$d Hijri years</item>
+    </plurals>
+    <string name="about_converter">Dates more than about a year ago use the printed Umm al-Qura calendar. The day kept in your country at the time may have been a day earlier or later.</string>
+
+    <!-- Reminders -->
+    <string name="reminders_on">Remind me the evening before</string>
+    <string name="reminders_time">Time</string>
+    <string name="remind_ramadan_and_eids">Ramadan, Eid al-Fitr and Eid al-Adha</string>
+    <string name="remind_white_days">White days</string>
+    <string name="remind_ashura">Tasu\'a and Ashura</string>
+    <string name="remind_arafah">Day of Arafah</string>
+    <string name="remind_ask_month_start">On the 29th evening, ask when the next month begins</string>
+    <string name="remind_month_confirmed">When a new month is confirmed</string>
+    <string name="ask_when">Ask when %1$s begins</string>
+    <string name="next_reminder">Next: %1$s, on %2$s</string>
+    <string name="notifications_blocked">Notifications are turned off for Ahilla, so reminders cannot appear.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="about_reminders">Dates follow the country or method you chose, and move if a confirmed date changes them. Android may show a reminder a few minutes late, or up to an hour late while the phone sleeps.\n\nWhile this is on, the app looks for newly confirmed dates a few times a day around the start of each month, unless your calendar does not wait for them. When it is off, the app does nothing in the background.</string>
+    <string name="channel_reminders">Evening reminders</string>
+    <string name="channel_confirmed">Confirmed months</string>
+    <string name="reminder_white_days">White days begin</string>
+    <string name="reminder_when">Tomorrow, %1$s (%2$s)</string>
+    <string name="reminder_when_predicted">Predicted for tomorrow, %1$s (%2$s). The confirmed date can still change it.</string>
+    <string name="month_confirmed">%1$s is confirmed</string>
+    <string name="month_confirmed_when">%1$s: it begins on %2$s.</string>
+    <string name="month_confirmed_differs">%1$s: it begins on %2$s. You set %3$s, and the calendar keeps that until you change it.</string>
+
+    <!-- Set month start -->
+    <string name="set_month_start">Set month start</string>
+    <string name="when_does_it_begin">When does %1$s begin in %2$s?</string>
+    <string name="automatic">Use the app\'s date</string>
+    <string name="automatic_confirmed">Confirmed for %1$s.</string>
+    <string name="automatic_printed">%1$s in the official calendar.</string>
+    <string name="automatic_predicted">Predicted for %1$s. The confirmed date replaces it when it arrives.</string>
+    <string name="automatic_calculated">Calculated for %1$s by the method you chose.</string>
+    <string name="if_seen">%1$s has 29 days, because the crescent was seen on the evening of %2$s.</string>
+    <string name="if_not_seen">%1$s has 30 days, because the crescent was not seen.</string>
+    <string name="announced_differs">The confirmed date for %1$s is %2$s. The calendar keeps the date you set.</string>
+    <string name="use_announced">Use the confirmed date</string>
+    <string name="keep_mine">Keep mine</string>
+    <string name="differs_message">The confirmed date for %1$s is %2$s. You set %3$s.</string>
+    <string name="other_months_set">Other months you set</string>
+    <string name="remove">Remove</string>
+    <string name="remove_month">Remove %1$s</string>
+    <string name="about_month_start">Follow your mosque or the news here if they are ahead of the app. The calendar, events and reminders change at once, and the month is marked \"Set by you\". From the 29th day of a month, this page is about the next one. What you set stays on this phone.</string>
+    <string name="channel_question">When the next month begins</string>
+    <string name="question_title">When does %1$s begin?</string>
+    <string name="question_text">Tonight is the 29th of %2$s in %1$s. If you don\'t know, do nothing: the app predicts %3$s.</string>
+    <string name="question_text_method">Tonight is the 29th of %1$s in your calendar. If you don\'t know, do nothing: the app predicts %2$s.</string>
+    <string name="starts_tomorrow">Tomorrow, %1$s</string>
+    <string name="starts_day_after">Day after, %1$s</string>
+    <string name="answer_title">%1$s begins on %2$s</string>
+    <string name="answer_text">Set by you. The calendar, events and reminders have changed.</string>
+    <string name="undo">Undo</string>
+
+    <!-- Seeing the crescent -->
+    <string name="next_crescent">Next crescent</string>
+    <string name="by_model_note">By %1$s, seen from %2$s. A prediction, not a sighting.</string>
+    <string name="compare_models">Compare Yallop and Odeh</string>
+    <string name="new_moons">New moons by year</string>
+    <string name="month_starts_heading">When months begin</string>
+    <string name="visibility_report">Visibility report</string>
+    <string name="seen_from">Seen from</string>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="previous_new_moon">Previous new moon</string>
+    <string name="next_new_moon_button">Next new moon</string>
+    <string name="previous_year">Previous year</string>
+    <string name="next_year">Next year</string>
+
+    <string name="yallop">Yallop (1997)</string>
+    <string name="odeh">Odeh (2004)</string>
+    <string name="zone_and_meaning">%1$s: %2$s</string>
+    <string name="yallop_a">Easily visible</string>
+    <string name="yallop_b">Visible under perfect conditions</string>
+    <string name="yallop_c">May need optical aid to find it</string>
+    <string name="yallop_d">Will need optical aid to find it</string>
+    <string name="yallop_e">Not visible with a telescope</string>
+    <string name="yallop_f">Not visible, below the Danjon limit</string>
+    <string name="odeh_a">Visible by naked eye</string>
+    <string name="odeh_b">Visible by optical aid, could be seen by naked eye</string>
+    <string name="odeh_c">Visible by optical aid only</string>
+    <string name="odeh_d">Not visible even by optical aid</string>
+    <string name="state_no_sunset">The Sun does not set</string>
+    <string name="state_before_new_moon">Impossible: before the new moon</string>
+    <string name="state_moon_sets_first">Impossible: the Moon sets first</string>
+    <string name="state_not_new">No longer a new crescent</string>
+
+    <!-- Short names for columns and small labels -->
+    <string name="yallop_name">Yallop</string>
+    <string name="odeh_name">Odeh</string>
+
+    <string name="simple">Simple</string>
+    <string name="detailed">Detailed</string>
+    <string name="evening_of_date">Evening of %1$s</string>
+    <string name="next_to_watch">No new crescent to look for tonight. This is the next evening to watch, %1$s.</string>
+    <string name="on_to_next_to_watch">Go to %1$s, the next evening to watch</string>
+    <string name="back_to_next_to_watch">Go back to %1$s, the next evening to watch</string>
+    <string name="headline_easy">Easy to see by eye</string>
+    <string name="headline_perhaps">May be seen by eye</string>
+    <string name="headline_optical_first">Hard to see by eye</string>
+    <string name="headline_optical_only">Only with binoculars or a telescope</string>
+    <string name="headline_not_visible">Not expected to be seen</string>
+    <string name="headline_disagree">The models disagree</string>
+    <string name="headline_no_sunset">No sunset here</string>
+    <string name="headline_before_new_moon">No new crescent yet</string>
+    <string name="headline_moon_sets_first">The Moon sets too early</string>
+    <string name="headline_not_new">No longer a new crescent</string>
+    <string name="explain_crescent">The crescent is %1$s old at sunset, %2$s above the horizon, and sets %3$s after the Sun.</string>
+    <string name="explain_easy">With a clear sky it should be easy to find without any help.</string>
+    <string name="explain_perhaps">With a very clear sky near the horizon it can be seen without any help.</string>
+    <string name="explain_optical_first">It may have to be found with binoculars before the eye can see it. Only use them after the Sun has set.</string>
+    <string name="explain_optical_only">It is too faint for the eye alone. Only use binoculars or a telescope after the Sun has set.</string>
+    <string name="explain_not_visible">It is too thin and too close to the Sun to be seen, even with a telescope.</string>
+    <string name="next_evening_easy">On the next evening, %1$s, it should be easy to see.</string>
+    <string name="next_evening_perhaps">On the next evening, %1$s, it can be seen by eye if the sky is very clear.</string>
+    <string name="next_evening_optical">On the next evening, %1$s, binoculars may be needed.</string>
+    <plurals name="hours_old">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <string name="best_time_short">Best time</string>
+    <string name="look_between">Look between %1$s and %2$s, %3$s in all.</string>
+    <string name="where_at_best">At the best time it is %1$s.</string>
+    <string name="sky_moon">Moon, %1$s high</string>
+    <string name="sky_sun">Sun, already set</string>
+    <string name="sky_description">Picture of the sky at the best time. The Moon is %1$s.</string>
+    <string name="times">Times</string>
+    <string name="at_sunset">At sunset</string>
+    <string name="at_best_time">At the best time, %1$s</string>
+    <string name="from_to">%1$s to %2$s</string>
+    <string name="elongation_centre">Elongation, from the Earth\'s centre</string>
+    <string name="elongation_here">Elongation, from here</string>
+    <string name="explain">What %1$s means</string>
+    <string name="opened">Open</string>
+    <string name="closed">Closed</string>
+    <string name="how_worked_out">How this is worked out</string>
+    <string name="see_the_map">See the map</string>
+    <string name="worked_out">Worked out on this phone, %1$s, for %2$s, %3$s, %4$s. No internet needed.</string>
+    <string name="worked_out_elevation">Worked out on this phone, %1$s, for %2$s, %3$s, %4$s, %5$s above the horizon. No internet needed.</string>
+    <string name="summary_model">Model for summaries: %1$s</string>
+    <string name="share">Share</string>
+    <string name="share_text">Share as text</string>
+    <string name="share_pdf">Share as PDF</string>
+    <string name="save_pdf">Save as PDF</string>
+    <string name="pdf_saved">PDF saved</string>
+    <string name="pdf_failed">The PDF could not be made. Check that there is room on the phone and try again.</string>
+    <string name="report_title">Crescent visibility report</string>
+    <string name="made_by">Made with Ahilla %1$s</string>
+    <string name="assess_not_a_sighting">A prediction from the Moon\'s position, not a sighting. It does not begin a month. Weather and eyesight are not counted.</string>
+    <string name="assess_disagree">The models disagree, so treat this as a borderline evening. Yallop measures the Moon\'s height from the centre of the Earth and Odeh from where you stand, and they fitted their zones to different observations. Neither is overruled here.</string>
+    <string name="assess_no_sunset">The Sun does not set on this date here, so there is no evening to look for the crescent.</string>
+    <string name="assess_before_new_moon">The Moon has not passed the Sun yet, so there is no new crescent to see this evening.</string>
+    <string name="assess_moon_sets_first">The new moon has passed, but the Moon goes down before the Sun does, so no crescent can be seen here this evening.</string>
+    <string name="assess_not_new">The Moon is more than four days past new. The models are for the first evenings, so they are not used here.</string>
+    <string name="assess_high_latitude">This far from the equator few sightings were available to test the models, so they are less reliable here.</string>
+
+    <string name="none">None</string>
+    <string name="hours_and_minutes">%1$d h %2$d min</string>
+    <string name="with_days">%1$s (%2$s days)</string>
+    <string name="minutes">%1$d min</string>
+    <string name="arcminutes">%1$s′</string>
+    <string name="evening_measurements">%1$s high at sunset, sets %2$s later, %3$s</string>
+    <string name="score_yallop">q = %1$s</string>
+    <string name="score_odeh">V = %1$s</string>
+    <string name="time_and_utc">%1$s\n%2$s UTC</string>
+
+    <string name="conjunction">New moon (conjunction)</string>
+    <string name="about_conjunction_past">When the Moon last passed between the Earth and the Sun. It is invisible then, so this alone never begins a month.</string>
+    <string name="about_conjunction_ahead">When the Moon will next pass between the Earth and the Sun. It is still ahead at this sunset.</string>
+    <string name="sunset">Sunset</string>
+    <string name="about_sunset">When the top edge of the Sun disappears, for a level horizon.</string>
+    <string name="about_no_sunset">The Sun stays up or stays down all day.</string>
+    <string name="moonrise">Moonrise</string>
+    <string name="about_moonrise">When the top edge of the Moon appears on this date. A young crescent rises after the Sun, in daylight, so it can\'t be watched for then.</string>
+    <string name="about_no_moonrise">The Moon does not rise on this date. It rises later every day, so about one day a month goes without.</string>
+    <string name="moonset">Moonset</string>
+    <string name="about_moonset_after">The crescent can only be looked for between sunset and moonset.</string>
+    <string name="about_moonset_before">The Moon is below the horizon at sunset.</string>
+    <string name="lag">Moonset lag</string>
+    <string name="about_lag">How long the Moon stays up after sunset. A longer lag gives a darker sky to see it in.</string>
+    <string name="about_lag_before">Negative, because the Moon sets before the Sun.</string>
+    <string name="moon_age">Moon age at sunset</string>
+    <string name="age_ahead">%1$s before the new moon</string>
+    <string name="about_age">The time since the new moon. Age alone does not decide visibility: a Moon of the same age can be easy or impossible to see, depending on where it stands.</string>
+    <string name="moon_altitude">Moon altitude at sunset</string>
+    <string name="about_moon_altitude">How high the Moon\'s centre appears from here, counting the bending of light by air.</string>
+    <string name="sun_altitude">Sun altitude at sunset</string>
+    <string name="about_sun_altitude">The Sun\'s centre is already below the horizon when its top edge disappears. The bending of light is not counted.</string>
+    <string name="about_elongation">The angle between the Moon and the Sun. Below about 7° the crescent is too thin and broken to be seen by eye.</string>
+    <string name="moon_radius">Moon\'s apparent radius (semidiameter)</string>
+    <string name="about_moon_radius">Half the Moon\'s width in the sky. It is bigger when the Moon is nearer. One arcminute (′) is a sixtieth of a degree.</string>
+    <string name="looking">Looking for it</string>
+    <string name="about_when_to_look">From sunset to moonset. Never look for the Moon through binoculars or a telescope before the Sun has set.</string>
+    <string name="when_to_look">When to look</string>
+    <string name="about_best_time">The best time is four ninths of the way from sunset to moonset. Both papers use it.</string>
+    <string name="where_to_look">Where to look at the best time</string>
+    <string name="left_of_sunset">%1$s high, %2$s left of the Sun\'s direction</string>
+    <string name="right_of_sunset">%1$s high, %2$s right of the Sun\'s direction</string>
+    <string name="lit_side_down">The lit side points straight down.</string>
+    <string name="lit_side_up">The lit side points upwards.</string>
+    <string name="lit_side_left">The lit side points %1$s to the left of straight down.</string>
+    <string name="lit_side_right">The lit side points %1$s to the right of straight down.</string>
+    <string name="arcv">Arc of vision (ARCV)</string>
+    <string name="about_arcv">How much higher the Moon is than the Sun at the best time. Yallop measures it from the Earth\'s centre, Odeh from here.</string>
+    <string name="daz">Difference in azimuth (DAZ)</string>
+    <string name="about_daz">The Sun\'s direction along the horizon less the Moon\'s, at the best time.</string>
+    <string name="arcl">Arc of light (ARCL)</string>
+    <string name="about_arcl">The elongation at the best time, by each author\'s definition.</string>
+    <string name="crescent_width">Crescent width (W)</string>
+    <string name="about_width">How thick the lit part is in the middle. A wider crescent is brighter, so it can be seen lower down. This is not the share of the Moon that is lit.</string>
+    <string name="scores">Visibility scores</string>
+    <string name="about_scores">How far the arc of vision is above what a crescent of this width needs. The two scales differ and can\'t be compared with each other.</string>
+    <string name="weather">Weather</string>
+    <string name="weather_off">Weather assessment is off. Turn it on and Ahilla asks Open-Meteo, a free weather service, about the hour of sunset here. That sends it this place, to about a kilometre, but nothing else about you.</string>
+    <string name="weather_turn_on">Turn on the weather</string>
+    <string name="weather_turn_off">Turn off the weather</string>
+    <string name="weather_asking">Asking about the weather…</string>
+    <string name="weather_no_sunset">Weather assessment is unavailable, because the Sun does not set here on this date.</string>
+    <string name="weather_too_far">Weather assessment is unavailable. Forecasts reach about two weeks ahead, so try again from %1$s.</string>
+    <string name="weather_too_old">Weather assessment is unavailable. The service only goes back about three months.</string>
+    <string name="weather_limit">Weather assessment is unavailable. The free service has answered as many questions as it allows from this internet connection for now. Try again later or tomorrow.</string>
+    <string name="weather_not_reached">Weather assessment is unavailable, because the weather service can\'t be reached. Check the internet connection.</string>
+    <string name="weather_not_understood">Weather assessment is unavailable, because the weather service gave no answer that Ahilla understands.</string>
+    <string name="weather_expected">%1$s expected around %2$s.</string>
+    <string name="weather_was">%1$s around %2$s, by the weather model.</string>
+    <string name="weather_is_separate">This is a separate estimate. It does not change what the models above say about the Moon.</string>
+    <string name="weather_fetched">Fetched %1$s.</string>
+    <string name="weather_line">Weather there: %1$s, %2$s of the sky, around %3$s. The map does not count it.</string>
+    <string name="weather_credit">Weather data by Open-Meteo.com (CC BY 4.0)</string>
+    <string name="weather_url" translatable="false">https://open-meteo.com/</string>
+    <string name="clouds">Clouds</string>
+    <string name="clouds_few">Few or no clouds</string>
+    <string name="clouds_scattered">Scattered clouds</string>
+    <string name="clouds_broken">Broken clouds</string>
+    <string name="clouds_overcast">Overcast</string>
+    <string name="cloud_cover">%1$s, %2$s of the sky</string>
+    <string name="cloud_layers">Low clouds %1$s, middle %2$s, high %3$s. A young crescent is close to the horizon, where a single bank of clouds can hide it.</string>
+    <string name="unknown">unknown</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="visibility">Visibility</string>
+    <string name="kilometres">%1$s\u00A0km</string>
+    <string name="about_visibility">How far one can see near the ground.</string>
+    <string name="humidity">Humidity</string>
+    <string name="about_humidity">Moist air often makes the sky near the horizon hazier.</string>
+    <string name="haze">Dust, smoke and haze in the air</string>
+    <string name="optical_depth">Optical depth %1$s</string>
+    <string name="about_haze">How much the whole air above dims the light. Below 0.1 the sky is very clear, and at 1 it is very hazy. From the Copernicus Atmosphere Monitoring Service, CAMS.</string>
+    <string name="dust">Desert dust near the ground</string>
+    <string name="micrograms">%1$s μg/m³</string>
+    <string name="about_dust">Also from CAMS. Forecasts of dust and haze reach only a few days ahead.</string>
+    <string name="about_report">Worked out on this phone by Ahilla\'s own engine: the Moon from the ELP-2000/82 theory and the Sun from the methods in Jean Meeus, Astronomical Algorithms. Compared with NASA JPL\'s DE421 ephemeris for sample years from 1905 to 2045, angles were within 0.01° and new moons within a minute. Earlier and later dates are less certain, because the Earth\'s rotation is uneven.</string>
+
+    <string name="score_label_yallop">q value</string>
+    <string name="score_label_odeh">V value</string>
+    <string name="zone_letter">Zone %1$s</string>
+    <string name="what_this_means">What this means</string>
+    <string name="compare_agree">Both models expect about the same here this evening.</string>
+    <string name="compare_letters">The two scores are on different scales and the letters mean different things, so %1$s by Yallop and %2$s by Odeh can\'t be ranked against each other. Read the words of each.</string>
+    <string name="what_each_measures">What each model measures</string>
+    <string name="measured_from">Measured from</string>
+    <string name="earths_centre">Earth\'s centre</string>
+    <string name="from_here">Here</string>
+    <string name="about_measured_from">Seen from the ground a low Moon stands almost a degree lower than from the Earth\'s centre. That is why Odeh\'s arc of vision is smaller. Yallop measures only the crescent\'s width as it is seen from here.</string>
+    <string name="observations">Past observations used</string>
+    <string name="about_observations">Each author set the limits of the zones so that they fit these sightings and failed attempts. Different observations gave different limits, so the models can disagree about a borderline crescent.</string>
+    <string name="calculation">The calculation</string>
+    <string name="needed_height">Arc of vision needed</string>
+    <string name="about_needed_height">What a crescent of width W needs for the score 0, in degrees.\nYallop: 11.8371 − 6.3226 W + 0.7319 W² − 0.1018 W³\nOdeh: 7.1651 − 6.3226 W + 0.7319 W² − 0.1018 W³</string>
+    <string name="height_left">Above or below that</string>
+    <string name="about_height_left">The arc of vision less the arc that is needed, in degrees. Below zero the crescent is lower than it needs to be.</string>
+    <string name="score">Score</string>
+    <string name="about_score">Yallop divides what is left by 10 and calls it q. Odeh takes it as it is and calls it V.</string>
+    <string name="zone">Zone</string>
+    <string name="about_zone">Yallop: A above 0.216, B above −0.014, C above −0.160, D above −0.232, E above −0.293, otherwise F.\nOdeh: A from 5.65, B from 2, C from −0.96, otherwise D.</string>
+    <string name="common_inputs">What both start from</string>
+    <string name="other_evenings">The evenings of this new moon</string>
+    <string name="tap_an_evening">Tap an evening to compare the models on it.</string>
+    <string name="about_summary_model">Used on the map, in Tonight\'s headline and in lists. This page always shows both, and your calendar does not depend on it.</string>
+    <string name="comparison_title">Yallop and Odeh compared</string>
+    <string name="comparison_references">References</string>
+    <string name="model_to_use">Model for summaries</string>
+    <string name="yallop_zones">Yallop\'s zones</string>
+    <string name="odeh_zones">Odeh\'s zones</string>
+    <string name="about_yallop">B. D. Yallop, “A Method for Predicting the First Sighting of the New Crescent Moon”, NAO Technical Note 69, HM Nautical Almanac Office, 1997. Based on 295 observations. His q compares the arc of vision from the Earth\'s centre with what the crescent\'s width needs.</string>
+    <string name="about_odeh">M. Sh. Odeh, “New Criterion for Lunar Crescent Visibility”, Experimental Astronomy 18, 2004. Based on 737 observations, 323 of them from the Islamic Crescents\' Observation Project. His V does the same with the arc of vision as seen from the place.</string>
+    <string name="read_paper">Read the paper</string>
+    <string name="about_comparison">The letters of the two models do not mean the same: Yallop\'s B is not Odeh\'s B. Here they count as disagreeing when one expects a sighting by eye, by optical aid only or not at all, and the other does not.</string>
+
+    <string name="time_utc">%1$s UTC</string>
+    <string name="year_and_change">%1$s. Tap to type a year.</string>
+    <string name="first_visible">First visible %1$s</string>
+    <string name="not_visible_soon">Not expected by eye on the first four evenings</string>
+    <string name="about_new_moons">Each is the moment of conjunction, worked out on this phone. A new moon can\'t be seen and does not begin a month by itself. “First visible” is the first evening on which %1$s expects the crescent to be seen by eye from %2$s, without counting the weather. Tap one for the report of that evening.</string>
+    <string name="before_sunset">Before sunset here, at %1$s</string>
+    <string name="after_sunset_at">After sunset here, at %1$s</string>
+    <string name="no_sunset_that_day">The Sun does not set here that day</string>
+
+    <string name="world_map">Visibility map of the world</string>
+    <string name="map_new_moon">New moon %1$s UTC</string>
+    <string name="map_working">Working out the map</string>
+    <string name="map_description">Map of the world by %1$s for the evening of %2$s. The chosen place is described below it, and any place can also be found by name.</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
+    <string name="map_full_screen">Fill the screen with the map</string>
+    <string name="map_leave_full_screen">Leave the full screen</string>
+    <string name="map_own_place">Go to your place</string>
+    <string name="panel_open">Show more about this place</string>
+    <string name="panel_close">Show less about this place</string>
+    <string name="evening_by_model">%1$s, by %2$s</string>
+    <string name="score_name_yallop">Score, q</string>
+    <string name="score_name_odeh">Score, V</string>
+    <string name="moon_altitude_short">Moon altitude</string>
+    <string name="moon_age_short">Moon age</string>
+    <string name="elongation">Elongation</string>
+    <string name="same_evening_elsewhere">Same evening elsewhere</string>
+    <string name="add_city">Add a city</string>
+    <string name="add_city_hint">Add cities to see them next to each other. They stay here for the next evening too, and are the same on Map and Compare.</string>
+    <string name="they_disagree">They disagree</string>
+    <string name="stop_comparing">Remove %1$s</string>
+    <string name="full_report">Full report</string>
+    <string name="use_place">Always use this place</string>
+    <string name="find_city">Find a city</string>
+    <string name="map_legend_short">Colours</string>
+    <string name="map_legend">What the colours mean</string>
+    <string name="about_map">Every colour is worked out on this phone from the Moon\'s position, for the evening of this date in each place. Weather is not counted. If you turn on the weather in the full report, the place you choose here shows it separately. The ring marks the place you chose, and the orange dot your own. It is a prediction, not a sighting, and it does not begin a month.\n\nFew sightings from beyond the dashed lines, at 60° north and south, were available to test the models, so they are less reliable there.\n\nCoasts and borders are Natural Earth\'s, simplified. They are only there to find your way.</string>
+    <string name="near_city">Near %1$s</string>
+    <string name="use_location">My location</string>
+    <string name="finding_location">Finding you…</string>
+    <string name="location_denied">Ahilla has no permission to see your location. You can allow it in Android\'s settings for this app, or choose a city instead.</string>
+    <string name="location_off">Location is turned off on this phone. Turn it on and try again, or choose a city instead.</string>
+    <string name="location_not_found">Your location could not be found. Try again outside, or choose a city instead.</string>
+    <string name="choose_place">Choose a place</string>
+    <string name="search_city">City or country</string>
+    <string name="search_in">Search in %1$s</string>
+    <string name="clear_search">Clear the search</string>
+    <string name="nothing_found">No city or country found. Try another spelling, choose on the map, or type coordinates.</string>
+    <string name="type_coordinates">Coordinates</string>
+    <string name="latitude">Latitude, north positive (-90 to 90)</string>
+    <string name="longitude">Longitude, east positive (-180 to 180)</string>
+    <string name="elevation">Height above the horizon in metres (optional)</string>
+    <string name="elevation_feet">Height above the horizon in feet (optional)</string>
+    <string name="latitude_wrong">Type a number from -90 to 90</string>
+    <string name="longitude_wrong">Type a number from -180 to 180</string>
+    <string name="elevation_wrong">Type a number from 0 to %1$d</string>
+    <string name="coordinates">%1$s°, %2$s°</string>
+    <string name="about_places">34,000 cities are kept in the app, so this works without internet, and your places never leave this phone. Your location is only looked up when you tap the button, to about a few kilometres.\n\nThe height above the sea is approximate and only shown. What the predictions count is height above the horizon, which you can type with coordinates.\n\nCities from GeoNames (geonames.org), CC BY 4.0. Heights from Terrain Tiles by Mapzen and others, mostly SRTM and GMTED2010 (USGS and NASA).</string>
+    <string name="pick_on_map">Choose on the map</string>
+    <string name="pick_on_map_short">On the map</string>
+    <string name="pick_hint">Tap a city or any other spot. Drag to move, and pinch or double-tap to look closer.</string>
+    <string name="pick_map_description">Map of the world, to tap the place you want. A place can also be found by name or by coordinates on the screen before.</string>
+    <string name="use_this_place">Use this place</string>
+    <string name="places">Places</string>
+    <string name="used_everywhere">Used everywhere in Ahilla</string>
+    <string name="latitude_short">Latitude</string>
+    <string name="longitude_short">Longitude</string>
+    <string name="height_above_sea">Height above the sea</string>
+    <string name="height_above_horizon">Height above the horizon</string>
+    <string name="height_unknown">Not known here</string>
+    <string name="metres">%1$s\u00A0m</string>
+    <string name="feet">%1$s\u00A0ft</string>
+    <string name="miles">%1$s\u00A0mi</string>
+    <string name="degrees_and_arcminutes">%1$s°\u00A0%2$s′</string>
+    <string name="times_by_phone_note">Times are by this phone\'s clocks: %1$s.</string>
+    <string name="continued">%1$s (continued)</string>
+    <string name="time_zone">Time zone</string>
+    <string name="time_zone_value">%1$s, UTC%2$s</string>
+    <string name="degrees_north">%1$s\u00A0N</string>
+    <string name="degrees_south">%1$s\u00A0S</string>
+    <string name="degrees_east">%1$s\u00A0E</string>
+    <string name="degrees_west">%1$s\u00A0W</string>
+    <string name="saved_places">Saved</string>
+    <string name="recent_places">Recent</string>
+    <string name="biggest_cities">Biggest cities in %1$s</string>
+    <string name="biggest_cities_world">Biggest cities in the world</string>
+    <string name="country_row">See its cities</string>
+    <string name="default_tag">Default</string>
+    <string name="default_place">Default place</string>
+    <string name="no_default_place">None. Ahilla opens with the last place you used.</string>
+    <string name="opens_with">Ahilla opens with %1$s.</string>
+    <string name="label_and_place">%1$s: %2$s</string>
+    <string name="save_place">Save %1$s</string>
+    <string name="place_options">Options for %1$s</string>
+    <string name="save">Save</string>
+    <string name="rename">Rename</string>
+    <string name="name_for_place">Name for this place</string>
+    <string name="make_default">Make default</string>
+    <string name="stop_default">Stop using as default</string>
+    <string name="remove_saved">Remove from saved</string>
+    <string name="remove_recent">Remove from recent</string>
+
+    <!-- Ways to begin a month -->
+    <string name="ways_to_begin">Ways to begin a month</string>
+    <string name="open_methods">Compare and choose ways to begin a month</string>
+    <string name="your_calendar">Your calendar now</string>
+    <string name="calendar_follows">Follows: %1$s</string>
+    <string name="choose_method">What each method gives</string>
+    <string name="method_authority">Country or authority</string>
+    <string name="method_local">Local sighting</string>
+    <string name="method_regional">Regional sighting</string>
+    <string name="method_global">Global sighting</string>
+    <string name="method_calculated">Published calendar</string>
+    <string name="method_custom">My own limits</string>
+    <string name="method_and_detail">%1$s: %2$s</string>
+    <string name="same_as_yours">Same as your calendar.</string>
+    <plurals name="days_earlier">
+        <item quantity="one">%1$d day earlier than your calendar.</item>
+        <item quantity="other">%1$d days earlier than your calendar.</item>
+    </plurals>
+    <plurals name="days_later">
+        <item quantity="one">%1$d day later than your calendar.</item>
+        <item quantity="other">%1$d days later than your calendar.</item>
+    </plurals>
+    <string name="moved_by_known">Your calendar has another date, because a month near it was confirmed or set by you.</string>
+    <string name="reason_seen">Predicted to be seen on the 29th evening, %1$s, from %2$s: %3$s.</string>
+    <string name="reason_not_seen">Not predicted to be seen on the 29th evening, %1$s, so the month before has 30 days. The best view is from %2$s: %3$s.</string>
+    <string name="reason_met">Your limits are met on the 29th evening, %1$s, from %2$s: %3$s.</string>
+    <string name="reason_not_met">Your limits are not met on the 29th evening, %1$s, so the month before has 30 days. The best view is from %2$s: %3$s.</string>
+    <string name="reason_down">On the 29th evening, %1$s, no new crescent is above the horizon after sunset, so the month before has 30 days.</string>
+    <string name="crescent_numbers">Moon %1$s high at sunset, %2$s from the Sun, setting %3$s later</string>
+    <string name="reason_umm_al_qura">Umm al-Qura, from the printed table. It is calculated for Mecca and does not ask whether the crescent can be seen.</string>
+    <string name="reason_global_hijri">Global Hijri Calendar: a month begins everywhere at once if, on the 29th evening, the Moon is 5° high and 8° from the Sun at sunset, measured from the Earth\'s centre, anywhere in the world before midnight UTC. Later sunsets count on the American mainland if the new moon came before dawn in New Zealand. Chosen by a congress in Istanbul in 2016 and used by Muhammadiyah since 1447.</string>
+    <string name="far_north_note">The Sun may not set this far from the equator, so the sky at latitude 60° is used.</string>
+    <string name="option_authority">Country or region</string>
+    <string name="option_place">My place</string>
+    <string name="option_region">Region</string>
+    <string name="option_sighting">What counts as seen</string>
+    <string name="option_model">Visibility model</string>
+    <string name="option_published">Calendar</string>
+    <string name="option_reach">Where it must be met</string>
+    <string name="option_limits">Limits at sunset</string>
+    <string name="option_model_too">Must a model also predict a sighting?</string>
+    <string name="sighting_by_eye">With the naked eye</string>
+    <string name="sighting_once_found">With the naked eye, once found with binoculars</string>
+    <string name="sighting_optical">With binoculars or a telescope</string>
+    <string name="sighting_none">No, only my limits</string>
+    <string name="umm_al_qura">Umm al-Qura calendar</string>
+    <string name="global_hijri">Global Hijri Calendar (KHGT)</string>
+    <string name="reach_my_place">At my place</string>
+    <string name="reach_region">Anywhere in a region</string>
+    <string name="reach_world">Anywhere in the world</string>
+    <string name="region_middle_east">Middle East</string>
+    <string name="region_africa">Africa</string>
+    <string name="region_europe">Europe</string>
+    <string name="region_south_asia">Central and South Asia</string>
+    <string name="region_east_asia">East Asia and the Pacific</string>
+    <string name="region_americas">The Americas</string>
+    <string name="region_world">The whole world</string>
+    <string name="limit_none">None</string>
+    <string name="limits_why">Leave a box empty if it does not matter. Every limit that is filled in must be met. The new moon must always have passed, and the Moon must set after the Sun.</string>
+    <string name="limit_altitude">Moon\'s altitude, in degrees</string>
+    <string name="limit_elongation">Elongation from the Sun, in degrees</string>
+    <string name="limit_lag">Moonset lag, in minutes</string>
+    <string name="limit_age">Moon\'s age, in hours</string>
+    <string name="limit_wrong">Type a number from 0 to %1$d, or leave it empty</string>
+    <string name="limits_needed">Set at least one limit, or let a model decide. The new moon alone never begins a month.</string>
+    <string name="altitude_at_least">%1$s high</string>
+    <string name="elongation_at_least">%1$s from the Sun</string>
+    <string name="lag_at_least">sets %1$s min after it</string>
+    <string name="age_at_least">%1$s h old</string>
+    <string name="wait_for_confirmation">Wait for confirmation</string>
+    <string name="waits_on">Dates stay predicted until they are announced or you set them, and that date then wins. The calculation only supports it.</string>
+    <string name="waits_off">The method decides by itself and dates are marked “Calculated”. Announcements are ignored, and only dates that you set change them.</string>
+    <string name="announcements_from">Announcements from</string>
+    <string name="waits">waits for announcements from %1$s</string>
+    <string name="does_not_wait">does not wait for confirmation</string>
+    <string name="about_methods">The dates of the five other methods come from the Moon\'s position alone, so they are predictions and not sightings, and weather is not counted. The first line shows what your calendar has, with everything that was confirmed or set by you. Regional and global sighting look at cities along the western side of each area, where the crescent is easiest to see, and up to latitude 60°.\n\nWhat you choose here changes the calendar, events and reminders. Choosing a country in the calendar\'s menu goes back to following that country.</string>
+
+    <!-- Sightings log -->
+    <string name="past_sightings">Past sightings</string>
+    <string name="tap_to_choose_month">Tap to choose a month</string>
+    <string name="choose_month">Choose a month</string>
+    <string name="working_out">Working it out…</string>
+    <string name="was_it_seen">Was the crescent seen?</string>
+    <string name="no_record">No record</string>
+    <string name="reports_free_text">No record in the app. For months before Dhu al-Qa\'da 1430 the project has its reports as free text, which Ahilla can\'t sort without mistakes. You can read them on its page below.</string>
+    <string name="reports_not_fetched">No record in the app yet. This month is newer than the reports that Ahilla has. You can fetch it at the bottom of this screen.</string>
+    <string name="physically_seen">Reported as seen. The first reports with the naked eye are from the evening of %1$s.</string>
+    <string name="not_physically_seen">There is no report of seeing it with the naked eye.</string>
+    <string name="seen_with_help">With binoculars, a telescope or a camera it was first reported on the evening of %1$s.</string>
+    <string name="same_evening">%1$s: the same evening on which the model first expects it to be seen by eye somewhere.</string>
+    <plurals name="seen_later">
+        <item quantity="one">%1$s: %2$d day after the model first expects it to be seen by eye somewhere. That can come from clouds, or from nobody reporting from the right places.</item>
+        <item quantity="other">%1$s: %2$d days after the model first expects it to be seen by eye somewhere. That can come from clouds, or from nobody reporting from the right places.</item>
+    </plurals>
+    <plurals name="seen_earlier">
+        <item quantity="one">%1$s: %2$d day before the model first expects it to be seen by eye anywhere. Either the model is too strict here or the report is mistaken, and Ahilla can\'t tell which.</item>
+        <item quantity="other">%1$s: %2$d days before the model first expects it to be seen by eye anywhere. Either the model is too strict here or the report is mistaken, and Ahilla can\'t tell which.</item>
+    </plurals>
+    <string name="reports_title">Reports to ICOP</string>
+    <string name="reports_from_evening">Evening of</string>
+    <string name="reported_by_eye">Seen with the naked eye</string>
+    <string name="reported_with_optics">Seen only with binoculars or a telescope</string>
+    <string name="reported_by_camera">Only in a camera\'s pictures</string>
+    <string name="reported_by_others">Said to be seen by others</string>
+    <string name="reported_in_daylight">Seen before sunset, with instruments</string>
+    <string name="reported_not_seen">Looked for, but not seen</string>
+    <string name="reported_clouded">Not seen, sky fully cloudy</string>
+    <string name="reports_of_kind">%1$s: %2$s, from %3$s</string>
+    <string name="country_and_count">%1$s (%2$s)</string>
+    <string name="about_reports">The number of reports of each kind, by country. They come from the Islamic Crescents\' Observation Project (ICOP) of the International Astronomical Center, astronomycenter.net, and are used with permission. Observers sent them in themselves, and Ahilla has not checked them.</string>
+    <string name="open_icop">Read the full reports at ICOP</string>
+    <string name="first_days_title">Official first day by country</string>
+    <string name="began_in">Countries: %1$s</string>
+    <string name="about_first_days">As ICOP collected them, and for some countries Ahilla’s own sources below can say otherwise. Some countries follow a sighting, and others a calculated calendar.</string>
+    <string name="announcements_title">Confirmed, with a source</string>
+    <string name="about_announcements">From Ahilla\'s own list. Tap one to open its source.</string>
+    <string name="own_records_title">In your own log</string>
+    <string name="calculated_title">Calculated</string>
+    <string name="umm_al_qura_first_day">First day in the Umm al-Qura calendar</string>
+    <string name="expected_by">%1$s, first evening that it can be seen somewhere in the world:\nby eye %2$s\nwith a telescope or binoculars %3$s</string>
+    <string name="about_calculated">Worked out on this phone, not observed. The world stands for cities up to latitude 60°, and weather is not counted.</string>
+    <string name="newer_months">Newer months</string>
+    <string name="about_update">Reports of new months can be added whenever you want. Your phone then fetches them from astronomycenter.net, and they stay on it for use without internet. Nothing is fetched until you tap.</string>
+    <string name="update_reports">Update reports</string>
+    <string name="update_starting">Starting…</string>
+    <string name="updating_month">Fetching %1$s…</string>
+    <string name="updated_months">Updated: %1$s.</string>
+    <string name="nothing_new">There is nothing new. You have the latest reports.</string>
+    <string name="update_has_more">There are later months. Tap again to go on.</string>
+    <string name="update_not_reached">astronomycenter.net can\'t be reached. Check the internet connection and try again.</string>
+    <string name="update_not_understood">The website has changed, and Ahilla can\'t read it safely any more. What you already have stays.</string>
+
+    <string name="sightings_log">Sightings log</string>
+    <string name="record_sighting">Record a sighting</string>
+    <string name="correct_record">Correct a record</string>
+    <string name="what_happened">What happened?</string>
+    <string name="record_seen">The crescent was seen</string>
+    <string name="record_not_seen">Looked for, but not seen</string>
+    <string name="record_cloudy">Clouds were in the way</string>
+    <string name="record_announcement">An authority announced something</string>
+    <string name="record_evening">Evening</string>
+    <string name="hijri_that_day">That day was %1$s in your calendar. The evening belongs to the next.</string>
+    <string name="record_place">Place</string>
+    <string name="record_seen_with">Seen with</string>
+    <string name="seen_naked_eye">The naked eye</string>
+    <string name="seen_binoculars">Binoculars</string>
+    <string name="seen_telescope">A telescope</string>
+    <string name="record_authority">Who announced it?</string>
+    <string name="record_announced">Date and time of the announcement</string>
+    <string name="record_start">When it says the month begins</string>
+    <string name="month_begins_on">%1$s begins on %2$s</string>
+    <string name="not_said">Not said</string>
+    <string name="record_source">Who saw it, or where you heard it</string>
+    <string name="record_source_announcement">Where you heard it, such as a web page</string>
+    <string name="record_source_looked">Who looked</string>
+    <string name="record_note">Note (optional)</string>
+    <string name="record_save">Save</string>
+    <string name="authority_needed">Type who announced it</string>
+    <string name="about_record">A record is what you saw or heard. It never changes the calendar by itself: if it fits, you are asked first. The app sends records nowhere.</string>
+    <string name="check_record">Check this record</string>
+    <string name="impossible_before_new_moon">By calculation the Moon had not passed the Sun yet that evening, so there was no new crescent to see from %1$s.</string>
+    <string name="impossible_moon_sets_first">By calculation the Moon set before the Sun that evening, so no crescent could be seen from %1$s.</string>
+    <string name="impossible_not_new">By calculation the Moon was already more than four days old that evening.</string>
+    <string name="impossible_no_sunset">By calculation the Sun does not set that day at %1$s.</string>
+    <string name="unlikely_by_both">Yallop\'s and Odeh\'s models both say that the crescent could not be seen from %1$s that evening, even with a telescope.</string>
+    <string name="not_yet_evening">The Sun has not set yet that evening in %1$s.</string>
+    <string name="save_anyway">Save anyway</string>
+    <string name="go_back">Go back</string>
+    <string name="begin_month">Begin %1$s on %2$s?</string>
+    <string name="begin_month_why">Your record is saved. Your calendar has %1$s. If you change it, the month is marked “Set by you”, and you can undo it under “Set month start”.</string>
+    <string name="confirm_month">Confirm that %1$s begins on %2$s?</string>
+    <string name="confirm_month_why">Your record is saved. Your calendar already has this date, but not as confirmed. If you confirm it, the month is marked “Set by you”, and you can undo it under “Set month start”.</string>
+    <string name="confirm_start">Confirm</string>
+    <string name="change_calendar">Change the calendar</string>
+    <string name="leave_calendar">Leave it</string>
+    <string name="does_not_fit">Your record is saved, but your calendar stays as it is. If %1$s began on %2$s there, %3$s would have %4$d days, and a month has 29 or 30. To follow this announcement, first set when %3$s began or choose another way to begin a month.</string>
+    <string name="log_empty">Nothing is recorded yet. Write down when you or others see the crescent, look for it in vain, or hear an announcement.</string>
+    <string name="model_said">Predicted for that evening by %1$s: %2$s</string>
+    <string name="announced_by">Announced by %1$s</string>
+    <string name="announced_on">%1$s, at %2$s</string>
+    <string name="record_from">Source: %1$s</string>
+    <string name="correct">Correct</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="withdraw_why">The record no longer counts. It stays in the list of changes.</string>
+    <string name="every_change">Every change</string>
+    <string name="about_history">Nothing here can be edited or removed, so it shows what was changed and when.</string>
+    <string name="show_older">Show older changes</string>
+    <string name="change_number">No. %1$d, %2$s</string>
+    <string name="change_recorded">Recorded: %1$s</string>
+    <string name="change_corrected">Corrected no. %1$d. Now: %2$s</string>
+    <string name="change_withdrawn">Withdrew no. %1$d</string>
+    <string name="change_month_set">%1$s set to begin on %2$s (%3$s)</string>
+    <string name="change_month_undone">%1$s no longer set by you (%2$s)</string>
+    <string name="change_method">Calendar now follows: %1$s</string>
+    <string name="record_summary">%1$s, evening of %2$s</string>
+    <string name="about_log">These are records that you wrote down, not predictions by the app. Changes to the calendar\'s method and to months that you set are added by themselves. The app sends the log nowhere. Android\'s own backup includes it if you have that turned on.</string>
+    <!-- The sections at the bottom -->
+    <string name="section_home">Home</string>
+    <string name="section_tonight">Tonight</string>
+    <string name="section_map">Map</string>
+    <string name="section_compare">Compare</string>
+    <string name="section_more">More</string>
+    <string name="place_and_change">Seen from %1$s. Tap to change.</string>
+    <string name="date_and_change">Evening of %1$s. Tap to change.</string>
+    <string name="new_moon_on">New moon %1$s</string>
+
+    <!-- The calendar -->
+    <string name="follows_and_change">Months follow: %1$s. Tap to change.</string>
+    <string name="month_and_change">%1$s. Tap to choose a month.</string>
+    <string name="month_from">%1$s from the %2$s</string>
+    <string name="list_separator">,\u0020</string>
+    <string name="earlier">Earlier</string>
+    <string name="umm_al_qura_short">Umm al-Qura</string>
+    <string name="close">Close</string>
+    <string name="evening_to_look">This evening shows how long the month is. If the crescent is seen, %1$s begins the next day. If not, %2$s has 30 days.</string>
+    <string name="best_time">Best time to look</string>
+    <string name="from_place">Seen from %1$s</string>
+    <string name="from_place_by">Seen from %1$s, by %2$s. A prediction, not a sighting.</string>
+    <string name="see_map">See the map</string>
+    <string name="convert_date">Convert date</string>
+    <string name="gregorian">Gregorian</string>
+    <string name="hijri">Hijri</string>
+    <string name="gregorian_years">In %1$s and %2$s</string>
+    <string name="hijri_years_span">In %1$s and %2$s Hijri</string>
+    <string name="type_year">Type a year</string>
+    <string name="year">Year</string>
+    <string name="year_wrong">Type a year from %1$s to %2$s</string>
+
+    <!-- The year ahead -->
+    <string name="year_ahead">The year ahead</string>
+    <string name="year_ahead_detail">Ramadan, the Eids, Hajj and the next 12 months</string>
+    <string name="year_big_days">Ramadan, the Eids and Hajj</string>
+    <string name="year_months">The next 12 months</string>
+    <string name="year_as_of">As it looked on %1$s</string>
+    <string name="white_days_from">White days from %1$s</string>
+    <string name="about_year">Predicted dates come from the Moon\'s position and can be a day out until they are confirmed. The Hijri day begins at sunset the evening before, so each date here is the day after that evening.</string>
+
+    <!-- Dates in the phone's calendar -->
+    <string name="export_title">Add dates to your calendar</string>
+    <string name="export_detail">Ramadan, the Eids and more in your phone\'s calendar app</string>
+    <string name="export_detail_on">On: they are in %1$s</string>
+    <string name="export_what">What to add</string>
+    <string name="export_hajj">Hajj and the Day of Arafah</string>
+    <string name="export_new_months">First day of each Hijri month</string>
+    <plurals name="export_add">
+        <item quantity="one">Add %1$d date from the next 12 months</item>
+        <item quantity="other">Add %1$d dates from the next 12 months</item>
+    </plurals>
+    <string name="export_nothing">Choose what to add</string>
+    <string name="export_choose">Add them to which calendar?</string>
+    <string name="export_own">Ahilla\'s own calendar</string>
+    <string name="export_own_choice">Ahilla\'s own calendar\nOnly on this phone</string>
+    <string name="export_added_to">In your calendar</string>
+    <string name="export_calendar">The dates are in</string>
+    <string name="export_open">Open the calendar app</string>
+    <string name="export_remove">Remove the dates</string>
+    <string name="export_remove_detail">Only what Ahilla added</string>
+    <string name="export_remove_question">Remove every date that Ahilla added to %1$s?</string>
+    <string name="export_not_allowed">Allow access to the calendar</string>
+    <string name="export_not_allowed_detail">Without it, Ahilla cannot move or remove the dates that it added.</string>
+    <string name="export_denied">Ahilla has no permission to use your calendar, so it cannot add dates. You can allow it in Android\'s settings for this app.</string>
+    <string name="export_failed">The phone\'s calendar did not accept this. Nothing more was added. Try again, or choose another calendar.</string>
+    <string name="export_no_app">No calendar app is installed on this phone.</string>
+    <string name="export_good_to_know">Good to know</string>
+    <string name="export_moves">Dates that change</string>
+    <string name="export_moves_detail">Predicted dates say so in their name. When one is confirmed or changes, Ahilla corrects it in your calendar the next time you open Ahilla. New dates are added as the year goes on.</string>
+    <string name="export_evening">The evening before</string>
+    <string name="export_evening_detail">Each date is a whole day. The Hijri day begins at sunset the evening before.</string>
+    <string name="export_permission">Who sees them</string>
+    <string name="export_permission_detail">Everyone who shares the calendar that you choose. Ahilla needs Android\'s calendar permission for this. It only reads the names of your calendars and the entries that it added itself.</string>
+    <string name="entry_white_days">White days fasting (full moon)</string>
+    <string name="entry_predicted">%1$s (predicted)</string>
+    <string name="entry_calculated">%1$s (calculated)</string>
+    <string name="entry_predicted_detail">Predicted from the Moon\'s position. It can be a day out until it is confirmed.</string>
+    <string name="entry_calculated_detail">Worked out by the method chosen in Ahilla.</string>
+    <string name="entry_printed_detail">From the official calendar. An announcement can still change it.</string>
+    <string name="entry_set_detail">The start of this month was set by hand in Ahilla.</string>
+    <string name="entry_confirmed_detail">The start of this month is confirmed.</string>
+
+    <!-- More, and settings -->
+    <string name="settings">Settings</string>
+    <string name="group_moon">The Moon</string>
+    <string name="group_calendar">The calendar</string>
+    <string name="group_app">The app</string>
+    <string name="group_location">Location</string>
+    <string name="group_astronomy">Astronomy</string>
+    <string name="group_islamic_calendar">Islamic calendar</string>
+    <string name="past_detail">What was reported, month by month</string>
+    <string name="log_detail">What you saw or heard</string>
+    <string name="month_starts_detail">Every country side by side, with the evidence</string>
+    <string name="observing_place">Observing place</string>
+    <string name="model_detail">%1$s. It never changes the calendar.</string>
+    <string name="weather_with_reports">Weather with the reports</string>
+    <string name="weather_detail">Asks Open-Meteo about the sunset hour. That sends it your place, to about a kilometre.</string>
+    <string name="hijri_first_detail">The Hijri date becomes the big number, and the Gregorian date the small one.</string>
+    <string name="no_saved_places">None yet. Tap the star beside a place to save it.</string>
+    <string name="your_saved_places">Saved places</string>
+    <string name="show_times_in">Show times by</string>
+    <string name="clocks_of_place">The clocks of the observing place</string>
+    <string name="clocks_of_phone">This phone\'s clocks</string>
+    <string name="phone_location">Use of this phone\'s location</string>
+    <string name="phone_location_allowed">Allowed. Only looked up when you tap “Use my location”.</string>
+    <string name="phone_location_not_allowed">Not allowed. Ahilla asks when you tap “Use my location”.</string>
+    <string name="units">Units</string>
+    <string name="units_decimal_metres">Decimal degrees and metres</string>
+    <string name="units_arcminutes_metres">Degrees with minutes, and metres</string>
+    <string name="units_decimal_feet">Decimal degrees and feet</string>
+    <string name="units_arcminutes_feet">Degrees with minutes, and feet</string>
+    <string name="detailed_reports">Detailed reports</string>
+    <string name="detailed_reports_detail">Opens Tonight with every measurement, instead of the short summary.</string>
+    <string name="method_detail">%1$s. This decides when your months begin.</string>
+    <string name="authority">Authority to follow</string>
+    <string name="no_own_starts">None set by you</string>
+    <plurals name="own_starts">
+        <item quantity="one">%1$d month set by you</item>
+        <item quantity="other">%1$d months set by you</item>
+    </plurals>
+    <string name="theme">Theme</string>
+    <string name="theme_phone">Same as the phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="accessibility">Accessibility</string>
+    <string name="accessibility_detail">Ahilla follows the phone\'s text size, screen reader and animation settings. Tap to open them.</string>
+
+    <!-- About, sources and references -->
+    <string name="about_ahilla">About Ahilla</string>
+    <string name="about_sources">About, sources and references</string>
+    <string name="about_sources_detail">Yallop, Odeh, ICOP, GeoNames and others</string>
+    <string name="about_app">Version %1$s. A Hijri calendar that shows how its dates come about, with predictions of where the new crescent can be seen. It has no adverts, trackers or accounts, and works without internet.</string>
+    <string name="about_what">What it is</string>
+    <string name="about_certainty_title">Predicted, confirmed and seen</string>
+    <string name="about_certainty">“Predicted” and “Calculated” dates come from the Moon\'s position. “Confirmed” means that an authority announced the date, or for a region that a sighting was recorded. A prediction of visibility is never a sighting. If your mosque or authority says otherwise, follow them.</string>
+    <string name="data_sources">Data sources</string>
+    <string name="source_starts">Confirmed month starts</string>
+    <string name="source_starts_detail">Collected for Ahilla from announcements by each country\'s authority, each with its source. Last updated on %1$s.</string>
+    <string name="source_table">Umm al-Qura calendar</string>
+    <string name="source_table_detail">The published calendar of Saudi Arabia for 1300 to 1500 AH, kept in the app. It gives the months that lie far back or far ahead.</string>
+    <string name="source_icop">Past sightings</string>
+    <string name="source_icop_detail">Reports to the Islamic Crescents\' Observation Project (ICOP) of the International Astronomical Center, astronomycenter.net, used with permission. Observers sent them in themselves.</string>
+    <string name="source_cities">Cities</string>
+    <string name="source_cities_detail">GeoNames, under CC BY 4.0. 34,000 cities with their positions and time zones.</string>
+    <string name="source_heights">Heights above the sea</string>
+    <string name="source_heights_detail">Terrain Tiles by Mapzen and others, mostly SRTM and GMTED2010 from USGS and NASA.</string>
+    <string name="source_map">Coasts and borders</string>
+    <string name="source_map_detail">Natural Earth, in the public domain, simplified. They are only there to find your way.</string>
+    <string name="source_weather">Weather, dust and haze</string>
+    <string name="source_weather_detail">Open-Meteo, under CC BY 4.0, with data from the Copernicus Atmosphere Monitoring Service (CAMS). Only asked if you turn the weather on.</string>
+    <string name="source_font">The typeface of the titles</string>
+    <string name="source_font_detail">Amiri, by Khaled Hosny and others, under the SIL Open Font License.</string>
+    <string name="scientific_references">Scientific references</string>
+    <string name="reference_meeus">Meeus, Astronomical Algorithms</string>
+    <string name="reference_meeus_detail">Jean Meeus, Willmann-Bell. The methods for the Sun\'s position.</string>
+    <string name="reference_elp">ELP-2000/82</string>
+    <string name="reference_elp_detail">The theory of the Moon\'s motion by Michelle Chapront-Touzé and Jean Chapront. Ahilla uses its main terms.</string>
+    <string name="reference_jpl">JPL DE421</string>
+    <string name="reference_jpl_detail">NASA\'s ephemeris, which Ahilla\'s own engine was compared with. It is not in the app.</string>
+
+    <!-- Data and privacy -->
+    <string name="data_and_privacy">Data and privacy</string>
+    <string name="privacy_detail">What stays on the phone, and what goes online</string>
+    <string name="on_this_phone">On this phone</string>
+    <string name="privacy_kept">Your choices and records</string>
+    <string name="privacy_kept_detail">Settings, places, months that you set and the sightings log are kept in the app\'s own storage. Ahilla has no accounts, adverts or trackers, and sends these nowhere.</string>
+    <string name="privacy_location">Your location</string>
+    <string name="privacy_location_detail">Only looked up when you tap “Use my location”, and only roughly, to within a few kilometres. It is kept as your observing place.</string>
+    <string name="privacy_calendar">Your phone\'s calendar</string>
+    <string name="privacy_calendar_detail">Only used if you add dates to it. Ahilla then reads the names of your calendars and the entries that it added, and nothing else in them. If the calendar belongs to an account, that account copies the dates like any other entry.</string>
+    <string name="privacy_backup">Android\'s backup</string>
+    <string name="privacy_backup_detail">If you have it turned on in the phone\'s settings, it includes Ahilla\'s settings, places and log.</string>
+    <string name="online">Online</string>
+    <string name="privacy_starts_detail">Ahilla downloads this public list from GitHub, at most every six hours while you use it. If reminders are on, it also looks in the background around the start of a month. The list is the same for everyone and nothing about you is sent, though the website sees your internet address, as with any download.</string>
+    <string name="privacy_weather_detail">Off until you turn it on. It then sends Open-Meteo the coordinates of the place, to about a kilometre, and the date. Turning it off deletes the answers that were kept.</string>
+    <string name="privacy_past_detail">When you tap “Update reports”, Ahilla reads the newest public pages of astronomycenter.net.</string>
+    <string name="privacy_sharing">Sharing</string>
+    <string name="privacy_sharing_detail">A report leaves the phone only when you share it, to the app that you choose. It names the place that it is for.</string>
+    <string name="your_choices">Your choices</string>
+    <string name="forget_places">Forget recent places</string>
+    <string name="forget_places_detail">Your saved places and the one in use stay.</string>
+    <string name="forget_places_question">Forget the places that you used lately? The ones that you saved stay.</string>
+    <string name="forget">Forget</string>
+    <string name="android_settings">Android\'s settings for Ahilla</string>
+    <string name="android_settings_detail">Permissions, notifications and storage. Clearing the storage there deletes everything that Ahilla keeps.</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+
+    <!-- The guide. Names of buttons and screens in it must be spelled as they are above: GuideTest checks that. -->
+    <string name="guide">How to use Ahilla</string>
+    <string name="guide_detail">What each screen does, step by step</string>
+    <string name="guide_open">Open “%1$s”</string>
+    <string name="guide_start">First steps</string>
+    <string name="guide_set_up">Set up Ahilla</string>
+    <string name="guide_set_up_words">1. Tap the line under the name Ahilla on Home, and choose the country that your months follow.\n2. Tap <b>More</b>, then <b>Places</b>, and choose your town. Sunset, moonset and crescent times are worked out for it.\n3. For reminders, tap <b>More</b>, then <b>Reminders</b>, and turn them on.</string>
+    <string name="guide_buttons">The five buttons at the bottom</string>
+    <string name="guide_buttons_words"><b>Home</b> is the calendar, with festivals and fasting days.\n<b>Tonight</b> says whether the new crescent can be seen from your place.\n<b>Map</b> shows where in the world it can be seen.\n<b>Compare</b> puts the two prediction methods side by side.\n<b>More</b> has everything else, such as reminders, the date converter and settings.</string>
+    <string name="guide_calendar">The calendar</string>
+    <string name="guide_reading">What the days show</string>
+    <string name="guide_reading_words">The big number is the Gregorian date, and the small circle holds the Hijri date. With <b>Hijri months first</b> turned on in the settings, they change places.\n\nA filled circle is today. A red number is a festival, a fasting day or the first day of a Hijri month. The thin red line shows where a new Hijri month begins.</string>
+    <string name="guide_moving">Finding a day or a month</string>
+    <string name="guide_moving_words">Swipe the calendar sideways, or tap the arrows, to change the month.\nTap the name of the month to go to any month or year.\nTap the small calendar at the top right to come back to today.\nTap a day for its sunset, its Moon and more buttons.\nTap an event in the list to find it in the calendar.</string>
+    <string name="guide_labels">How sure each date is</string>
+    <string name="guide_labels_words"><b>Confirmed</b>: the authority that you follow announced it. For the Eastern Hemisphere, a sighting was recorded.\n<b>Official calendar</b>: it is in Saudi Arabia\'s printed calendar.\n<b>Predicted</b>: worked out from the Moon\'s position. It can be a day out until it is confirmed.\n<b>Calculated</b>: decided by a calculation that you chose, without waiting for an announcement.\n<b>Set by you</b>: you entered the date.\n<b>Umm al-Qura</b>: a month far back or far ahead, from the printed calendar.</string>
+    <string name="guide_crescent">Looking for the crescent</string>
+    <string name="guide_tonight">Tonight</string>
+    <string name="guide_tonight_words">It says in plain words whether the crescent can be seen, when to look and where. If there is nothing to see tonight, it shows the next evening to watch.\n\n<b>Detailed</b> shows every measurement. Tap the i beside one to read what it means.\n\nThe two buttons at the top change the place and the evening.\n\nNever look for the Moon through binoculars or a telescope before the Sun has set.</string>
+    <string name="guide_map">Map</string>
+    <string name="guide_map_words">Drag to move the map, and pinch to zoom. Tap <b>Colours</b> to see what the colours mean.\n\nTap a place to see its result, or tap the magnifying glass to search for one. The dots above the map change the evening.</string>
+    <string name="guide_compare">Compare</string>
+    <string name="guide_compare_words">Yallop (1997) and Odeh (2004) are two published ways to predict whether a crescent can be seen. They can disagree about a borderline evening.\n\nTheir letters do not mean the same, so read the words beside them. Tap <b>Add a city</b> to compare up to 8 other places.\n\nPredictions do not count clouds or eyesight. They only change your calendar if you choose a method that uses them.</string>
+    <string name="guide_share">Share a report</string>
+    <string name="guide_share_words">Tap the share button at the top right of Tonight or Compare. You can send the report as text or as a PDF, or save the PDF on this phone.</string>
+    <string name="guide_tasks">How to</string>
+    <string name="guide_mosque">Enter the date your mosque announced</string>
+    <string name="guide_mosque_words">1. Open <b>Set month start</b>, under More.\n2. Choose the date on which the month begins. The calendar, events and reminders change at once.\n3. To undo it, choose <b>Use the app\'s date</b>.\n\nFrom the 29th day of a month, that screen is about the next month.</string>
+    <string name="guide_reminding">Get reminders</string>
+    <string name="guide_reminding_words">1. Open <b>Reminders</b>, under More, and turn on the switch.\n2. Allow notifications if Android asks.\n3. Tick what you want to be reminded of.\n4. Tap <b>Time</b> to change when reminders come.</string>
+    <string name="guide_year">Plan the year ahead</string>
+    <string name="guide_year_words">Open <b>The year ahead</b>, under More. It shows the next Ramadan, Eids and Hajj, and when each of the next 12 months begins.\n\nTap a date to see it in the calendar. The share button at the top right sends the list as text or as a PDF.</string>
+    <string name="guide_export">Put the dates in your phone\'s calendar</string>
+    <string name="guide_export_words">1. Open <b>Add dates to your calendar</b>, under More.\n2. Choose what to add, and tap the button below the choices.\n3. Allow access to your calendar, and choose which one gets the dates. If your family shares it, they see them too.\n\nPredicted dates say so in their name. Once they are confirmed, Ahilla corrects them when you next open it. To take them out again, tap <b>Remove the dates</b>.</string>
+    <string name="guide_birthday">Find a birthday in the Hijri calendar</string>
+    <string name="guide_birthday_words">1. Open <b>Date converter</b>, under More.\n2. Tap <b>Gregorian date</b> and choose the birthday.\n3. Tick <b>It was after sunset</b> if the birth was in the evening, because the Hijri day begins at sunset.\n4. Read the Hijri date, and the next times it falls.</string>
+    <string name="guide_saving">Save your places</string>
+    <string name="guide_saving_words">1. Open <b>Places</b>, under More, and find a city, use your location, or choose on the map.\n2. Tap the star to save it.\n3. Tap the star again to rename the place, or to make it the one that Ahilla opens with.</string>
+    <string name="guide_recording">Write down a sighting</string>
+    <string name="guide_recording_words">1. Open <b>Sightings log</b>, under More, and tap <b>Record a sighting</b>.\n2. Say what happened, and check the evening and the place.\n3. Tap <b>Save</b>.\n\nTap a record to correct or withdraw it. A record never changes your calendar without asking you.</string>
+    <string name="guide_method">Choose another way to begin months</string>
+    <string name="guide_method_words">1. Open <b>Ways to begin a month</b>, under More.\n2. Compare the dates that each way gives, and select one.\n3. With <b>Wait for confirmation</b> on, announcements win. With it off, the calculation decides.</string>
+    <string name="guide_bigger">Make the Hijri date the big number</string>
+    <string name="guide_bigger_words">Turn on <b>Hijri months first</b> in the settings. The Gregorian date then moves to the small circle.</string>
+    <string name="guide_problems">If something looks wrong</string>
+    <string name="guide_other_date">A date differs from my mosque\'s</string>
+    <string name="guide_other_date_words">Check which country is chosen under the name Ahilla on Home. If it is right, follow your mosque and enter its date with <b>Set month start</b>.</string>
+    <string name="guide_other_times">The times look wrong</string>
+    <string name="guide_other_times_words">Check the place at the top of Tonight. In the settings, <b>Show times by</b> chooses between the clocks of that place and this phone\'s.</string>
+    <string name="guide_silent">No reminders come</string>
+    <string name="guide_silent_words">Open <b>Reminders</b>. If Android blocks notifications for Ahilla, it says so and has a button to change that. While the phone sleeps, a reminder can be up to an hour late.</string>
+    <string name="guide_no_place">My location is not found</string>
+    <string name="guide_no_place_words">Turn on location on the phone and try again outside, or search for your city instead.</string>
+    <string name="guide_no_weather">The weather is unavailable</string>
+    <string name="guide_no_weather_words">It needs internet, and forecasts only reach about two weeks ahead.</string>
+</resources>

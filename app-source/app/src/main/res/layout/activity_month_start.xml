@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    android:id="@+id/question"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginVertical="8dp"
+                    android:accessibilityHeading="true"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/differs"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:textColor="@color/predicted" />
+
+                <RadioButton
+                    android:id="@+id/automatic"
+                    style="@style/RadioChoice" />
+
+                <RadioButton
+                    android:id="@+id/if_seen"
+                    style="@style/RadioChoice" />
+
+                <RadioButton
+                    android:id="@+id/if_not_seen"
+                    style="@style/RadioChoice" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/others_card"
+                style="@style/Card">
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/other_months_set" />
+
+                <LinearLayout
+                    android:id="@+id/others"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Note"
+                android:text="@string/about_month_start" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

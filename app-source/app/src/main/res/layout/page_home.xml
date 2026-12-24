@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<app.hijricalendar.home.HomeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/home"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/calendar"
+            layout="@layout/part_calendar" />
+
+        <!-- HomeLayout decides the height. -->
+        <include
+            android:id="@+id/event_area"
+            layout="@layout/part_events"
+            android:layout_width="match_parent"
+            android:layout_height="0dp" />
+    </LinearLayout>
+</app.hijricalendar.home.HomeLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/ChoiceRow">
+
+    <TextView
+        android:id="@+id/label"
+        style="@style/ChoiceLabel" />
+
+    <TextView
+        android:id="@+id/value"
+        style="@style/ChoiceValue"
+        android:textSize="16sp" />
+</LinearLayout>

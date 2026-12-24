@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <LinearLayout
+        android:id="@+id/viewing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/night_sky"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/place_chip"
+            style="@style/ChipText"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip"
+            android:drawableStart="@drawable/ic_pin"
+            android:drawablePadding="6dp"
+            android:paddingHorizontal="12dp" />
+
+        <LinearLayout
+            android:id="@+id/year_chip"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/chip_space"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/previous"
+                style="@style/BarButton"
+                android:contentDescription="@string/previous_year"
+                android:src="@drawable/ic_previous" />
+
+            <TextView
+                android:id="@+id/year"
+                style="@style/ChipText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityLiveRegion="polite"
+                android:background="?android:selectableItemBackground"
+                android:gravity="center"
+                android:textAlignment="gravity" />
+
+            <ImageButton
+                android:id="@+id/next"
+                style="@style/BarButton"
+                android:contentDescription="@string/next_year"
+                android:src="@drawable/ic_next" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <LinearLayout style="@style/Card">
+
+                <LinearLayout
+                    android:id="@+id/new_moons"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/divider"
+                    android:orientation="vertical"
+                    android:showDividers="middle" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/about"
+                style="@style/Note" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar">
+
+        <ImageButton
+            android:id="@+id/share"
+            style="@style/BarButton"
+            android:layout_gravity="end"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/share"
+            android:src="@drawable/ic_share" />
+    </Toolbar>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/follows"
+                style="@style/ChoiceLabel"
+                android:layout_marginHorizontal="4dp"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/year_big_days" />
+
+                <LinearLayout
+                    android:id="@+id/big_days"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/divider"
+                    android:orientation="vertical"
+                    android:showDividers="middle|end" />
+
+                <TextView
+                    android:id="@+id/open_calendar_copy"
+                    style="@style/LinkRow"
+                    android:text="@string/export_title" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/year_months" />
+
+                <LinearLayout
+                    android:id="@+id/months"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/divider"
+                    android:orientation="vertical"
+                    android:showDividers="middle" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Note"
+                android:text="@string/about_year" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

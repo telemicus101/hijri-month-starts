@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="16dp">
+
+    <TextView
+        style="@style/ChoiceLabel"
+        android:labelFor="@+id/latitude"
+        android:text="@string/latitude" />
+
+    <EditText
+        android:id="@+id/latitude"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        android:inputType="numberDecimal|numberSigned"
+        android:minHeight="48dp" />
+
+    <TextView
+        style="@style/ChoiceLabel"
+        android:labelFor="@+id/longitude"
+        android:text="@string/longitude" />
+
+    <EditText
+        android:id="@+id/longitude"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        android:inputType="numberDecimal|numberSigned"
+        android:minHeight="48dp" />
+
+    <TextView
+        android:id="@+id/elevation_label"
+        style="@style/ChoiceLabel"
+        android:labelFor="@+id/elevation"
+        android:text="@string/elevation" />
+
+    <EditText
+        android:id="@+id/elevation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        android:inputType="numberDecimal"
+        android:minHeight="48dp" />
+</LinearLayout>

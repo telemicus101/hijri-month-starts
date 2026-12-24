@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/part_section_bar" />
+
+    <ScrollView
+        android:id="@+id/compare_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/place"
+                style="@style/ChoiceLabel"
+                android:layout_marginBottom="10dp"
+                android:textColor="@color/primary" />
+
+            <LinearLayout
+                android:id="@+id/model_cards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/yallop_card"
+                    layout="@layout/part_model_card" />
+
+                <include
+                    android:id="@+id/odeh_card"
+                    layout="@layout/part_model_card" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/what_this_means" />
+
+                <TextView
+                    android:id="@+id/reason"
+                    style="@style/Outcome"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/meaning"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:lineSpacingMultiplier="1.1" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/assess_not_a_sighting"
+                    android:textColor="@color/primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/measurements"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                style="@style/Card"
+                android:paddingHorizontal="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ChoiceLabel"
+                            android:accessibilityHeading="true"
+                            android:text="@string/other_evenings"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/new_moon"
+                            style="@style/Note" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/previous_new_moon"
+                        style="@style/RowButton"
+                        android:contentDescription="@string/previous_new_moon"
+                        android:src="@drawable/ic_previous" />
+
+                    <ImageButton
+                        android:id="@+id/next_new_moon"
+                        style="@style/RowButton"
+                        android:contentDescription="@string/next_new_moon_button"
+                        android:src="@drawable/ic_next" />
+                </LinearLayout>
+
+                <include layout="@layout/part_outcome_columns" />
+
+                <LinearLayout
+                    android:id="@+id/evenings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginVertical="6dp"
+                    android:text="@string/tap_an_evening"
+                    android:textColor="@color/primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:paddingStart="16dp"
+                android:paddingEnd="0dp">
+
+                <include layout="@layout/part_other_places" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:accessibilityHeading="true"
+                    android:text="@string/model_to_use"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/about_summary_model" />
+
+                <LinearLayout style="@style/Tabs">
+
+                    <TextView
+                        android:id="@+id/use_yallop"
+                        style="@style/Tab"
+                        android:text="@string/yallop_name" />
+
+                    <TextView
+                        android:id="@+id/use_odeh"
+                        style="@style/Tab"
+                        android:text="@string/odeh_name" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/yallop_zones" />
+
+                <LinearLayout
+                    android:id="@+id/yallop_zones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_margin="16dp"
+                    android:text="@string/about_yallop" />
+
+                <TextView
+                    android:id="@+id/open_yallop"
+                    style="@style/LinkRow"
+                    android:text="@string/read_paper" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/odeh_zones" />
+
+                <LinearLayout
+                    android:id="@+id/odeh_zones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_margin="16dp"
+                    android:text="@string/about_odeh" />
+
+                <TextView
+                    android:id="@+id/open_odeh"
+                    style="@style/LinkRow"
+                    android:text="@string/read_paper" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Note"
+                android:text="@string/about_comparison" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

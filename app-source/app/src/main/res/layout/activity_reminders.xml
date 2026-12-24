@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <LinearLayout style="@style/Card">
+
+                <Switch
+                    android:id="@+id/reminders_on"
+                    style="@style/Choice"
+                    android:layout_marginHorizontal="16dp"
+                    android:text="@string/reminders_on"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/next_reminder"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/blocked"
+                style="@style/Card">
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/notifications_blocked"
+                    android:textColor="@color/predicted" />
+
+                <Button
+                    android:id="@+id/open_settings"
+                    style="?android:borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/open_settings"
+                    android:textAllCaps="false"
+                    android:textColor="@color/confirmed" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <LinearLayout
+                    android:id="@+id/time_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/reminders_time" />
+
+                    <TextView
+                        android:id="@+id/time"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/remind_ramadan_and_eids"
+                    style="@style/Choice"
+                    android:text="@string/remind_ramadan_and_eids" />
+
+                <CheckBox
+                    android:id="@+id/remind_white_days"
+                    style="@style/Choice"
+                    android:text="@string/remind_white_days" />
+
+                <CheckBox
+                    android:id="@+id/remind_ashura"
+                    style="@style/Choice"
+                    android:text="@string/remind_ashura" />
+
+                <CheckBox
+                    android:id="@+id/remind_arafah"
+                    style="@style/Choice"
+                    android:text="@string/remind_arafah" />
+
+                <CheckBox
+                    android:id="@+id/remind_ask_month_start"
+                    style="@style/Choice"
+                    android:text="@string/remind_ask_month_start" />
+
+                <CheckBox
+                    android:id="@+id/remind_month_confirmed"
+                    style="@style/Choice"
+                    android:text="@string/remind_month_confirmed" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Note"
+                android:text="@string/about_reminders" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

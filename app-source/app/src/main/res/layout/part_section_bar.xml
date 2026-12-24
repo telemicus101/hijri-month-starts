@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The title of a page about the Moon, with the place and the evening that it is about. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/section_bar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/night_sky"
+    android:orientation="vertical"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="52dp"
+        android:orientation="horizontal"
+        android:paddingEnd="4dp">
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/BarButton"
+            android:contentDescription="@string/go_back"
+            android:src="@drawable/ic_previous" />
+
+        <TextView
+            android:id="@+id/page_title"
+            style="@style/BarTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1" />
+
+        <!-- Each page shows the ones that it has a use for. -->
+        <ImageButton
+            android:id="@+id/change_place"
+            style="@style/BarButton"
+            android:contentDescription="@string/find_city"
+            android:src="@drawable/ic_search"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/share"
+            style="@style/BarButton"
+            android:contentDescription="@string/share"
+            android:src="@drawable/ic_share"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/viewing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <TextView
+            android:id="@+id/place_chip"
+            style="@style/ChipText"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip"
+            android:drawableStart="@drawable/ic_pin"
+            android:drawablePadding="6dp"
+            android:paddingHorizontal="12dp" />
+
+        <LinearLayout
+            android:id="@+id/evening_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/chip_space"
+            android:background="@drawable/bg_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/previous"
+                style="@style/BarButton"
+                android:contentDescription="@string/previous_day"
+                android:src="@drawable/ic_previous" />
+
+            <TextView
+                android:id="@+id/date_button"
+                style="@style/ChipText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityLiveRegion="polite"
+                android:background="?android:selectableItemBackground"
+                android:gravity="center"
+                android:textAlignment="gravity" />
+
+            <ImageButton
+                android:id="@+id/next"
+                style="@style/BarButton"
+                android:contentDescription="@string/next_day"
+                android:src="@drawable/ic_next" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

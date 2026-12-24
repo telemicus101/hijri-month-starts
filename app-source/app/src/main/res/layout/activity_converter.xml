@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <LinearLayout style="@style/Card">
+
+                <LinearLayout
+                    android:id="@+id/gregorian_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/gregorian_date" />
+
+                    <TextView
+                        android:id="@+id/gregorian"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/hijri_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/hijri_date" />
+
+                    <TextView
+                        android:id="@+id/hijri"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/after_sunset"
+                    style="@style/Choice"
+                    android:text="@string/after_sunset" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/after_sunset_why" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/next_times_card"
+                style="@style/Card">
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/next_times" />
+
+                <LinearLayout
+                    android:id="@+id/next_times"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Note"
+                android:text="@string/about_converter" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

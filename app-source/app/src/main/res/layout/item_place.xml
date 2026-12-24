@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:descendantFocusability="blocksDescendants"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingStart="4dp">
+
+    <ImageButton
+        android:id="@+id/star"
+        style="@style/RowButton" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingVertical="6dp">
+
+        <TextView
+            android:id="@+id/place_name"
+            style="@style/ChoiceLabel"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/place_detail"
+            style="@style/ChoiceLabel"
+            android:alpha="0.8"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/default_tag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="@string/default_tag"
+        android:textColor="@color/event_text"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/options"
+        style="@style/RowButton"
+        android:src="@drawable/ic_options" />
+</LinearLayout>

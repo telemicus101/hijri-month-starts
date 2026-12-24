@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What is known about the place that is marked on the map. The part called more is only there when it is opened. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="12dp">
+
+    <View
+        android:id="@+id/panel_handle"
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_handle" />
+
+    <LinearLayout
+        android:id="@+id/panel_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/place"
+                style="@style/ChoiceLabel"
+                android:accessibilityLiveRegion="polite"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/model"
+                style="@style/ChoiceLabel"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/expand"
+            style="@style/RowButton"
+            android:src="@drawable/ic_up" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/outcome"
+        style="@style/Outcome" />
+
+    <TextView
+        android:id="@+id/measurements"
+        style="@style/ChoiceLabel"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/weather"
+        style="@style/ChoiceLabel"
+        android:layout_marginTop="8dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/more"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/numbers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout style="@style/BigNumberBox">
+
+                    <TextView
+                        android:id="@+id/score_name"
+                        style="@style/Note"
+                        android:text="@string/score_name_yallop"
+                        android:textColor="@color/primary" />
+
+                    <TextView
+                        android:id="@+id/score"
+                        style="@style/BigNumber"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/BigNumberBox">
+
+                    <TextView
+                        style="@style/Note"
+                        android:text="@string/moon_altitude_short"
+                        android:textColor="@color/primary" />
+
+                    <TextView
+                        android:id="@+id/altitude"
+                        style="@style/BigNumber"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/BigNumberBox">
+
+                    <TextView
+                        style="@style/Note"
+                        android:text="@string/lag"
+                        android:textColor="@color/primary" />
+
+                    <TextView
+                        android:id="@+id/lag"
+                        style="@style/BigNumber"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout style="@style/BigNumberBox">
+
+                    <TextView
+                        style="@style/Note"
+                        android:text="@string/moon_age_short"
+                        android:textColor="@color/primary" />
+
+                    <TextView
+                        android:id="@+id/age"
+                        style="@style/BigNumber"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/BigNumberBox">
+
+                    <TextView
+                        style="@style/Note"
+                        android:text="@string/elongation"
+                        android:textColor="@color/primary" />
+
+                    <TextView
+                        android:id="@+id/elongation"
+                        style="@style/BigNumber"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/BigNumberBox">
+
+                    <TextView
+                        style="@style/Note"
+                        android:text="@string/best_time_short"
+                        android:textColor="@color/primary" />
+
+                    <TextView
+                        android:id="@+id/best_time"
+                        style="@style/BigNumber"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/position"
+            style="@style/ChoiceLabel"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/new_moon"
+            style="@style/ChoiceLabel" />
+
+        <TextView
+            style="@style/Note"
+            android:layout_marginTop="8dp"
+            android:text="@string/assess_not_a_sighting"
+            android:textColor="@color/primary" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:background="@color/divider" />
+
+        <include layout="@layout/part_other_places" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/links"
+        style="@style/ButtonPair"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/open_report"
+            style="@style/SheetButton.Main"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/full_report" />
+
+        <Button
+            android:id="@+id/compare"
+            style="@style/SheetButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/section_compare" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/use_place"
+        style="@style/LinkRow"
+        android:gravity="center"
+        android:text="@string/use_place"
+        android:textAlignment="gravity" />
+</LinearLayout>

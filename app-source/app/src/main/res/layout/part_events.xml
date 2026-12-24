@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface">
+
+    <ListView
+        android:id="@+id/events"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="@null"
+        android:nestedScrollingEnabled="true"
+        android:scrollbarStyle="outsideOverlay" />
+
+    <include
+        android:id="@+id/sticky_header"
+        layout="@layout/item_month_header"
+        android:importantForAccessibility="noHideDescendants" />
+
+    <TextView
+        android:id="@+id/earlier"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="end|top"
+        android:background="?android:selectableItemBackground"
+        android:drawableStart="@drawable/ic_up"
+        android:drawablePadding="4dp"
+        android:drawableTint="@color/confirmed"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:text="@string/earlier"
+        android:textColor="@color/confirmed"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="invisible" />
+</FrameLayout>

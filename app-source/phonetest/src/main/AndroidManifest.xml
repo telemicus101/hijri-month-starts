@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="app.hijricalendar.dusk" />
+    </queries>
+
+    <application android:label="Ahilla phone tests">
+        <uses-library android:name="android.test.runner" />
+    </application>
+
+    <!-- It tests itself as far as Android knows, so it needs no key in common with the app. -->
+    <instrumentation
+        android:name="androidx.test.runner.AndroidJUnitRunner"
+        android:targetPackage="app.hijricalendar.phonetest" />
+</manifest>

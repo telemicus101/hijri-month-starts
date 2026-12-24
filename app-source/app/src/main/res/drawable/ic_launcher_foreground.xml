@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The new crescent, with the rest of the Moon faintly lit by the Earth. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#24F4EAF2"
+        android:pathData="M30,54a24,24 0 1 1 48,0a24,24 0 1 1 -48,0z" />
+    <path android:pathData="M62.00,31.37A24,24 0 1 1 33.10,65.80A22.5,22.5 0 1 0 62.00,31.37z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="72" android:startY="36" android:endX="50" android:endY="80">
+                <item android:color="#FFF8EA" android:offset="0" />
+                <item android:color="#FBDDAA" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

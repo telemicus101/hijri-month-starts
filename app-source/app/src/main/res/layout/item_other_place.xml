@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One of the compared places: what one model says there in words, or both in letters -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:selectableItemBackground"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/city"
+            style="@style/ChoiceLabel" />
+
+        <TextView
+            android:id="@+id/city_note"
+            style="@style/Note"
+            android:textColor="@color/predicted"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/city_outcome"
+        style="@style/Outcome"
+        android:layout_marginTop="0dp"
+        android:maxWidth="190dp" />
+
+    <TextView
+        android:id="@+id/city_outcome_2"
+        style="@style/Outcome"
+        android:layout_marginTop="0dp"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/remove_city"
+        style="@style/RowButton"
+        android:src="@drawable/ic_close" />
+</LinearLayout>

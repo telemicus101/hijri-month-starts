@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <Button
+                android:id="@+id/record"
+                style="@style/MainButton"
+                android:text="@string/record_sighting" />
+
+            <TextView
+                android:id="@+id/empty"
+                style="@style/ChoiceLabel"
+                android:layout_marginBottom="12dp"
+                android:text="@string/log_empty" />
+
+            <LinearLayout
+                android:id="@+id/records"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/history_card"
+                style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/every_change" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/about_history" />
+
+                <LinearLayout
+                    android:id="@+id/history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/show_older"
+                    style="@style/LinkRow"
+                    android:text="@string/show_older" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Note"
+                android:text="@string/about_log" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
