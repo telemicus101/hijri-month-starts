@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/row_line"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="16dp"
+        android:background="@color/divider" />
+
+    <TextView
+        android:id="@+id/topic_title"
+        style="@style/FoldTitle"
+        android:paddingVertical="8dp"
+        android:textSize="16sp"
+        android:textStyle="normal" />
+
+    <LinearLayout
+        android:id="@+id/topic_contents"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/topic_words"
+            style="@style/ChoiceLabel"
+            android:lineSpacingMultiplier="1.15"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="8dp"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/topic_button"
+            style="@style/LinkRow" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <app.hijricalendar.sighting.MapView
+            android:id="@+id/map"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/pick_map_description" />
+
+        <LinearLayout
+            android:id="@+id/map_buttons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|top"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/zoom_in"
+                style="@style/MapButton"
+                android:contentDescription="@string/zoom_in"
+                android:src="@drawable/ic_zoom_in" />
+
+            <ImageButton
+                android:id="@+id/zoom_out"
+                style="@style/MapButton"
+                android:contentDescription="@string/zoom_out"
+                android:src="@drawable/ic_zoom_out" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp">
+
+        <TextView
+            android:id="@+id/picked_name"
+            style="@style/ChoiceLabel"
+            android:accessibilityLiveRegion="polite"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/picked_detail"
+            style="@style/ChoiceLabel" />
+
+        <TextView
+            style="@style/Note"
+            android:layout_marginVertical="8dp"
+            android:text="@string/pick_hint" />
+
+        <Button
+            android:id="@+id/use_picked"
+            style="@style/MainButton"
+            android:text="@string/use_this_place" />
+    </LinearLayout>
+</LinearLayout>

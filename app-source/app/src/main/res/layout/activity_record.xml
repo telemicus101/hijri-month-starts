@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/what_happened" />
+
+                <RadioButton
+                    android:id="@+id/seen"
+                    style="@style/RadioChoice"
+                    android:text="@string/record_seen" />
+
+                <RadioButton
+                    android:id="@+id/not_seen"
+                    style="@style/RadioChoice"
+                    android:text="@string/record_not_seen" />
+
+                <RadioButton
+                    android:id="@+id/cloudy"
+                    style="@style/RadioChoice"
+                    android:text="@string/record_cloudy" />
+
+                <RadioButton
+                    android:id="@+id/announcement"
+                    style="@style/RadioChoice"
+                    android:text="@string/record_announcement" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <LinearLayout
+                    android:id="@+id/evening_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/record_evening" />
+
+                    <TextView
+                        android:id="@+id/evening"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/evening_hijri"
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="4dp" />
+
+                <LinearLayout
+                    android:id="@+id/place_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/record_place" />
+
+                    <TextView
+                        android:id="@+id/place"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/seen_with_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/record_seen_with" />
+
+                    <TextView
+                        android:id="@+id/seen_with"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/authority_box"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="8dp">
+
+                    <TextView
+                        android:id="@+id/authority_label"
+                        style="@style/ChoiceLabel"
+                        android:labelFor="@+id/authority"
+                        android:text="@string/record_authority" />
+
+                    <EditText
+                        android:id="@+id/authority"
+                        style="@style/TextBox"
+                        android:inputType="textCapWords"
+                        android:maxLength="120" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/announced_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/record_announced" />
+
+                    <TextView
+                        android:id="@+id/announced"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/start_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/record_start" />
+
+                    <TextView
+                        android:id="@+id/start"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/source_box"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="8dp">
+
+                    <TextView
+                        android:id="@+id/source_label"
+                        style="@style/ChoiceLabel"
+                        android:labelFor="@+id/source"
+                        android:text="@string/record_source" />
+
+                    <EditText
+                        android:id="@+id/source"
+                        style="@style/TextBox"
+                        android:inputType="textCapSentences"
+                        android:maxLength="120" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/note_box"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="8dp">
+
+                    <TextView
+                        android:id="@+id/note_label"
+                        style="@style/ChoiceLabel"
+                        android:labelFor="@+id/note"
+                        android:text="@string/record_note" />
+
+                    <EditText
+                        android:id="@+id/note"
+                        style="@style/TextBox"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:maxLength="500" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/save"
+                style="@style/MainButton"
+                android:text="@string/record_save" />
+
+            <TextView
+                style="@style/Note"
+                android:text="@string/about_record" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/weather"
+    style="@style/Card">
+
+    <TextView
+        style="@style/CardTitle"
+        android:text="@string/weather" />
+
+    <TextView
+        android:id="@+id/weather_summary"
+        style="@style/ChoiceLabel"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
+        android:accessibilityLiveRegion="polite" />
+
+    <LinearLayout
+        android:id="@+id/weather_values"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/weather_credit"
+        style="@style/LinkRow"
+        android:text="@string/weather_credit" />
+
+    <TextView
+        android:id="@+id/weather_switch"
+        style="@style/LinkRow" />
+</LinearLayout>

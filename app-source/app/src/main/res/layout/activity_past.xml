@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar" />
+
+    <ScrollView
+        android:id="@+id/page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface_dim">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="@dimen/content_top"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_month_bar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/previous"
+                    style="@style/MonthButton"
+                    android:contentDescription="@string/previous_month"
+                    android:src="@drawable/ic_previous" />
+
+                <LinearLayout
+                    android:id="@+id/month_button"
+                    style="@style/StepperMiddle"
+                    android:background="?android:selectableItemBackground"
+                    android:minHeight="48dp">
+
+                    <TextView
+                        android:id="@+id/month"
+                        style="@style/StepperTitle" />
+
+                    <TextView
+                        style="@style/StepperNote"
+                        android:text="@string/tap_to_choose_month" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/next"
+                    style="@style/MonthButton"
+                    android:contentDescription="@string/next_month"
+                    android:src="@drawable/ic_next" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/was_it_seen" />
+
+                <TextView
+                    android:id="@+id/verdict"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/reports_title" />
+
+                <LinearLayout
+                    android:id="@+id/reports"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/about_reports" />
+
+                <TextView
+                    android:id="@+id/open_icop"
+                    style="@style/LinkRow"
+                    android:text="@string/open_icop" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/first_days_title" />
+
+                <LinearLayout
+                    android:id="@+id/first_days"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/no_first_days"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/no_record" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/about_first_days" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/announcements_card"
+                style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/announcements_title" />
+
+                <LinearLayout
+                    android:id="@+id/announcements"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/about_announcements" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/own_card"
+                style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/own_records_title" />
+
+                <LinearLayout
+                    android:id="@+id/own_records"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/calculated_title" />
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/conjunction" />
+
+                <TextView
+                    android:id="@+id/new_moon"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/umm_al_qura_first_day" />
+
+                <TextView
+                    android:id="@+id/table_start"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/predicted"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/about_calculated" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <LinearLayout
+                    android:id="@+id/place_row"
+                    style="@style/ChoiceRow">
+
+                    <TextView
+                        style="@style/ChoiceLabel"
+                        android:text="@string/seen_from" />
+
+                    <TextView
+                        android:id="@+id/place"
+                        style="@style/ChoiceValue" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/model"
+                    style="@style/Note"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <LinearLayout
+                    android:id="@+id/evenings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/newer_months" />
+
+                <TextView
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/about_update" />
+
+                <Button
+                    android:id="@+id/update"
+                    style="@style/MainButton"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/update_reports" />
+
+                <TextView
+                    android:id="@+id/update_status"
+                    style="@style/ChoiceLabel"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

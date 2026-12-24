@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="sections" type="id" />
+    <item name="root" type="id" />
+    <item name="open_new_moons" type="id" />
+    <item name="open_past" type="id" />
+    <item name="open_log" type="id" />
+    <item name="open_methods" type="id" />
+    <item name="open_month_starts" type="id" />
+    <item name="open_month_start" type="id" />
+    <item name="open_year" type="id" />
+    <item name="open_calendar_copy" type="id" />
+    <item name="add_dates" type="id" />
+    <item name="choose_calendar" type="id" />
+    <item name="open_calendar" type="id" />
+    <item name="remove_dates" type="id" />
+    <item name="allow_calendar" type="id" />
+    <item name="open_converter" type="id" />
+    <item name="open_reminders" type="id" />
+    <item name="open_place" type="id" />
+    <item name="open_settings_screen" type="id" />
+    <item name="choose_model" type="id" />
+    <item name="choose_country" type="id" />
+    <item name="weather_choice" type="id" />
+    <item name="hijri_first" type="id" />
+    <item name="commemorations" type="id" />
+    <item name="choose_default_place" type="id" />
+    <item name="open_saved_places" type="id" />
+    <item name="choose_clocks" type="id" />
+    <item name="open_location_permission" type="id" />
+    <item name="choose_units" type="id" />
+    <item name="detailed_reports" type="id" />
+    <item name="choose_theme" type="id" />
+    <item name="open_accessibility" type="id" />
+    <item name="open_privacy" type="id" />
+    <item name="open_guide" type="id" />
+    <item name="open_about" type="id" />
+    <item name="forget_places" type="id" />
+    <item name="open_android_settings" type="id" />
+</resources>

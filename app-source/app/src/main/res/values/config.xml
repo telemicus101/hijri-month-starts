@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        The https address of month-starts.json, the list of officially announced month starts.
+        If this is empty, the app never goes online and uses the copy it was built with.
+    -->
+    <string name="month_starts_url" translatable="false">https://raw.githubusercontent.com/telemicus101/hijri-month-starts/main/month-starts.json</string>
+    <string name="yallop_url" translatable="false">https://astronomycenter.net/pdf/yallop_1997.pdf</string>
+    <string name="odeh_url" translatable="false">https://astronomycenter.net/pdf/2006_cri.pdf</string>
+    <string name="geonames_url" translatable="false">https://www.geonames.org/</string>
+    <string name="terrain_tiles_url" translatable="false">https://registry.opendata.aws/terrain-tiles/</string>
+    <string name="natural_earth_url" translatable="false">https://www.naturalearthdata.com/</string>
+    <string name="amiri_url" translatable="false">https://github.com/aliftype/amiri</string>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="16dp">
+
+        <TextView
+            style="@style/ChoiceLabel"
+            android:layout_marginBottom="12dp"
+            android:text="@string/limits_why" />
+
+        <TextView
+            style="@style/ChoiceLabel"
+            android:labelFor="@+id/altitude"
+            android:text="@string/limit_altitude" />
+
+        <EditText
+            android:id="@+id/altitude"
+            style="@style/TextBox"
+            android:inputType="numberDecimal" />
+
+        <TextView
+            style="@style/ChoiceLabel"
+            android:labelFor="@+id/elongation"
+            android:text="@string/limit_elongation" />
+
+        <EditText
+            android:id="@+id/elongation"
+            style="@style/TextBox"
+            android:inputType="numberDecimal" />
+
+        <TextView
+            style="@style/ChoiceLabel"
+            android:labelFor="@+id/lag"
+            android:text="@string/limit_lag" />
+
+        <EditText
+            android:id="@+id/lag"
+            style="@style/TextBox"
+            android:inputType="numberDecimal" />
+
+        <TextView
+            style="@style/ChoiceLabel"
+            android:labelFor="@+id/age"
+            android:text="@string/limit_age" />
+
+        <EditText
+            android:id="@+id/age"
+            style="@style/TextBox"
+            android:inputType="numberDecimal" />
+    </LinearLayout>
+</ScrollView>

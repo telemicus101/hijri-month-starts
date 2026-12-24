@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="day_height">48dp</dimen>
+    <dimen name="event_height">36dp</dimen>
+    <dimen name="event_big_height">64dp</dimen>
+    <dimen name="content_top">16dp</dimen>
+    <dimen name="card_corner">4dp</dimen>
+    <dimen name="chip_space">8dp</dimen>
+</resources>

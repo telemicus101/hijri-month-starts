@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Card"
+    android:paddingVertical="0dp">
+
+    <TextView
+        android:id="@+id/group_title"
+        style="@style/FoldTitle" />
+
+    <LinearLayout
+        android:id="@+id/group_facts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="8dp" />
+</LinearLayout>

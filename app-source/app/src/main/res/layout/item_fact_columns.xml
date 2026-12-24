@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names above two columns of measurements -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:orientation="horizontal"
+    android:paddingEnd="48dp"
+    android:paddingBottom="4dp"
+    android:paddingStart="0dp">
+
+    <TextView
+        android:id="@+id/value"
+        style="@style/FactValue"
+        android:textColor="@color/primary" />
+
+    <TextView
+        android:id="@+id/value_2"
+        style="@style/FactValue"
+        android:textColor="@color/primary" />
+</LinearLayout>

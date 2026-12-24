@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ripple_row"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:minWidth="44dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/month"
+            style="@style/ChoiceLabel"
+            android:layout_width="wrap_content"
+            android:textColor="@color/primary" />
+
+        <TextView
+            android:id="@+id/day"
+            style="@style/MonthTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/distance"
+            style="@style/Note"
+            android:textColor="@color/primary" />
+
+        <TextView
+            android:id="@+id/time"
+            style="@style/ChoiceLabel"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/time_utc"
+            style="@style/ChoiceLabel" />
+
+        <TextView
+            android:id="@+id/sunset"
+            style="@style/ChoiceLabel" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/letter"
+                style="@style/Outcome"
+                android:layout_marginEnd="8dp"
+                android:layout_marginTop="0dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp" />
+
+            <TextView
+                android:id="@+id/first_visible"
+                style="@style/ChoiceLabel" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

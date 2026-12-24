@@ -1,0 +1,3 @@
+# This public copy of the source leaves out the reports of the Islamic Crescents' Observation Project (ICOP),
+# because the permission to use them covers only the finished app. The README, "Left out of this public copy", tells more.
+m 1448-7

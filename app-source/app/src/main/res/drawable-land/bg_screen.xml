@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sideways, the dusk sky frames the page, because the system bars and the camera can be on any side. -->
+<color xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/night_sky" />

@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Ahilla" parent="Theme.Ahilla.Base">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorAccent">@color/secondary</item>
+        <item name="android:windowBackground">@color/surface_dim</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_status_bar</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+    </style>
+    <style name="Theme.Ahilla.Base" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Toolbar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">?android:actionBarSize</item>
+        <item name="android:background">@color/night_sky</item>
+        <item name="android:contentInsetStart">20dp</item>
+        <item name="android:popupTheme">@style/ToolbarMenu</item>
+        <item name="android:subtitleTextAppearance">@style/ToolbarSubtitle</item>
+        <item name="android:subtitleTextColor">@color/on_toolbar</item>
+        <item name="android:theme">@style/ToolbarIcons</item>
+        <item name="android:titleTextAppearance">@style/ToolbarTitle</item>
+        <item name="android:titleTextColor">@color/on_toolbar</item>
+    </style>
+
+    <style name="MonthButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?android:selectableItemBackgroundBorderless</item>
+        <item name="android:tint">@color/month_button</item>
+    </style>
+
+    <!-- The converter and reminders screens -->
+    <style name="Card">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">8dp</item>
+    </style>
+    <style name="ChoiceRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?android:selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">8dp</item>
+    </style>
+    <style name="ChoiceLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="ChoiceValue" parent="ChoiceLabel">
+        <item name="android:drawableEnd">@drawable/ic_edit</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- For check boxes and switches -->
+    <style name="Choice" parent="ChoiceLabel">
+        <item name="android:layout_marginHorizontal">10dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="RadioChoice" parent="Choice">
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="Note" parent="ChoiceLabel">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- The screens about seeing the crescent -->
+    <style name="CardTitle" parent="ChoiceLabel">
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:layout_marginHorizontal">16dp</item>
+        <item name="android:layout_marginVertical">8dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="LinkRow" parent="ChoiceLabel">
+        <item name="android:background">?android:selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textColor">@color/confirmed</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- Its colour is set in code. See SightingText.kt. -->
+    <style name="Outcome" parent="ChoiceLabel">
+        <item name="android:background">@drawable/bg_outcome</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:paddingVertical">4dp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- Always over the map, which looks the same in light and dark -->
+    <style name="MapButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_map_button</item>
+        <item name="android:tint">@color/night_text</item>
+    </style>
+    <!-- The ways to choose a place, next to each other -->
+    <style name="PlaceButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginHorizontal">4dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:clickable">true</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:drawableTint">@color/primary</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?android:selectableItemBackground</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">12dp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="RowButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?android:selectableItemBackgroundBorderless</item>
+        <item name="android:tint">@color/primary</item>
+    </style>
+    <style name="TextBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:importantForAutofill">no</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="MainButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:backgroundTint">@color/secondary</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/on_secondary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="StepperMiddle">
+        <item name="android:accessibilityLiveRegion">polite</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">5dp</item>
+    </style>
+    <style name="StepperTitle">
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:textColor">@color/on_secondary_container</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="StepperNote" parent="StepperTitle">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="Certainty">
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">2dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:drawablePadding">2dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="EventLabel">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/on_secondary_container</item>
+    </style>
+    <style name="EventLabel.Big">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+    <style name="ToolbarMenu" parent="Theme.Ahilla.Base">
+        <item name="android:colorAccent">@color/secondary</item>
+    </style>
+    <style name="ToolbarIcons" parent="android:ThemeOverlay.Material.Dark.ActionBar" />
+    <style name="ToolbarTitle" parent="android:TextAppearance.Material.Widget.Toolbar.Title">
+        <item name="android:fontFamily">@font/amiri</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="ToolbarSubtitle" parent="android:TextAppearance.Material.Widget.Toolbar.Subtitle">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <!-- The top of the sections, which looks like the toolbar of the other screens -->
+    <style name="BarTitle">
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:fontFamily">@font/amiri</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/on_toolbar</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="BarButton" parent="MonthButton">
+        <item name="android:tint">@color/bar_button</item>
+    </style>
+    <style name="ChipText">
+        <item name="android:clickable">true</item>
+        <item name="android:drawableTint">@color/on_toolbar</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">@color/on_toolbar</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- The panels that come up from the bottom -->
+    <style name="Sheet" parent="Theme.Ahilla">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/SheetMotion</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+    <style name="SheetMotion">
+        <item name="android:windowEnterAnimation">@anim/sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sheet_out</item>
+    </style>
+    <style name="SheetButton">
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="SheetButton.Main">
+        <item name="android:background">@drawable/bg_button_main</item>
+        <item name="android:textColor">@color/on_secondary</item>
+    </style>
+    <style name="Choosable">
+        <item name="android:background">@drawable/bg_choice</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:textColor">@color/choice_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- Two or three choices next to each other, of which one is open -->
+    <style name="Tabs">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_tabs</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">3dp</item>
+    </style>
+    <style name="Tab">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_tab</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- The heading of a card that opens and closes. See Fold. -->
+    <style name="FoldTitle" parent="ChoiceLabel">
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:background">?android:selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:drawableTint">@color/primary</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="FactValue">
+        <item name="android:layout_width">80dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">viewEnd</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="BigNumberBox">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="BigNumber" parent="ChoiceLabel">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="ModelRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="ModelName" parent="ChoiceLabel">
+        <item name="android:layout_width">96dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style>
+    <style name="OutcomeColumn">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="ButtonPair">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="MonthTitle">
+        <item name="android:fontFamily">@font/amiri</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+</resources>
