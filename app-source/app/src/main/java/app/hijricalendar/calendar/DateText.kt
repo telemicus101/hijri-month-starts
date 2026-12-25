@@ -53,6 +53,8 @@ class DateText(context: Context) {
     ).withDecimalStyle(DecimalStyle.of(locale))
     private val localTime = DateTimeFormatter.ofPattern(bestPattern(if (is24Hour) "Hm" else "hma"), locale)
         .withDecimalStyle(DecimalStyle.of(locale))
+    private val longDate = DateTimeFormatter.ofPattern(bestPattern("dMMMMy"), locale)
+        .withDecimalStyle(DecimalStyle.of(locale))
     private val fullDate = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)
         .withDecimalStyle(DecimalStyle.of(locale))
 
@@ -113,6 +115,9 @@ class DateText(context: Context) {
         maximumFractionDigits = digits
     }.format(value)
     fun percent(part: Double): String = percents.format(part)
+    /** For example "14 March 1975". */
+    fun long(date: LocalDate): String = longDate.format(date)
+    fun weekday(date: LocalDate): String = date.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, locale)
     fun full(date: LocalDate): String = fullDate.format(date)
 
     /** A page's own month, for example "December 2026", or "Rajab 1448" if Hijri comes first. */

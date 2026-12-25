@@ -22,12 +22,21 @@
     <color name="night_sky">#241733</color>
     <color name="night_text">#F4EAF2</color>
     <color name="moon_lit">#FBE9C8</color>
+    <color name="on_moon">#241733</color>
     <color name="moon_dark">#5A4668</color>
+
+    <!-- The four Sacred Months in antique gold, and Ramadan in emerald. Lines and icons, then words, then what is behind them. -->
+    <color name="sacred">#BF9140</color>
+    <color name="sacred_text">#7A5A14</color>
+    <color name="sacred_tint">#FAF3E4</color>
+    <color name="ramadan">#3C8A6C</color>
+    <color name="ramadan_text">#17614A</color>
+    <color name="ramadan_tint">#EAF4EE</color>
 
     <color name="confirmed">#5B3F6E</color>
     <color name="predicted">#8F4E14</color>
-    <color name="event_gradient_start">#4A2550</color>
-    <color name="event_gradient_end">#A8405A</color>
+    <color name="event_gradient_start">#432757</color>
+    <color name="event_gradient_end">#7E5CAB</color>
     <color name="on_toolbar">#F4EAF2</color>
     <color name="day_outline">#B9AEC2</color>
     <!-- The bottom sections and the place and date at the top, always on the night sky -->
@@ -47,6 +56,30 @@
     <color name="looking_dark">#4A2A58</color>
     <!-- Behind choices next to each other -->
     <color name="tabs">#DDD4E4</color>
+    <!-- Behind the line that says what the marks mean -->
+    <color name="legend">#E7DFEA</color>
+    <!-- Behind the numbers of the Moon and between them, the same in light and dark -->
+    <color name="moon_numbers">#2EFFFFFF</color>
+    <color name="moon_numbers_line">#33FFFFFF</color>
+    <!-- Occasions, in soft violet -->
+    <color name="occasion">#CDBCE6</color>
+    <color name="occasion_pale">#E7DDF3</color>
+    <color name="on_occasion">#38235C</color>
+    <color name="occasion_text">#6B4A9C</color>
+    <!-- Where a month of the other calendar begins -->
+    <color name="month_line">#8C6B4A9C</color>
+    <!-- How sure a date is. Always a label with a dot, never a ring -->
+    <color name="status_confirmed">#3B8A3E</color>
+    <color name="status_confirmed_text">#235C26</color>
+    <color name="status_confirmed_fill">#E3F1E2</color>
+    <color name="status_predicted">#D9822B</color>
+    <color name="status_predicted_text">#874608</color>
+    <color name="status_predicted_fill">#FCEBD6</color>
+    <color name="status_provisional">#8A8592</color>
+    <color name="status_provisional_text">#55505E</color>
+    <color name="status_provisional_fill">#E9E6EC</color>
+    <!-- Around boxes to type in -->
+    <color name="box_line">#8D7F99</color>
 
     <!-- What the crescent models say, always behind white words. The same in light and dark. -->
     <color name="zone_easy">#2E6B4F</color>

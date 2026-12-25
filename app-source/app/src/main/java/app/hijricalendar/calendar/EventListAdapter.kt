@@ -1,6 +1,6 @@
 package app.hijricalendar.calendar
 
-import android.content.Context
+import android.app.Activity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,15 +8,18 @@ import android.widget.BaseAdapter
 import android.widget.LinearLayout
 import android.widget.TextView
 import app.hijricalendar.R
+import app.hijricalendar.months.showSpecialMonth
+import app.hijricalendar.months.withMonthSign
 import app.hijricalendar.showCertainty
 import java.time.LocalDate
 
 /** Fills the list of events under the calendar. */
-class EventListAdapter(context: Context) : BaseAdapter() {
-    private val inflater = LayoutInflater.from(context)
-    private val resources = context.resources
-    private val text = DateText(context)
-    private val palette = DayPalette(context)
+class EventListAdapter(private val activity: Activity) : BaseAdapter() {
+    private val inflater = LayoutInflater.from(activity)
+    private val resources = activity.resources
+    private val text = DateText(activity)
+    private val palette = DayPalette(activity)
+    private val surface = activity.getColor(R.color.surface)
 
     private var rows: List<ListRow> = emptyList()
     private var today: LocalDate = LocalDate.MIN
@@ -69,15 +72,14 @@ class EventListAdapter(context: Context) : BaseAdapter() {
         holder.weekday.text = text.weekdayShort(day.date.dayOfWeek)
         holder.number.text = text.dayNumber(if (hijriFirst) day.hijri.day else day.date.dayOfMonth)
         holder.number.setTextColor(colors.text)
-        holder.number.background.mutate().apply {
-            setTint(colors.fill)
-            alpha = if (colors.fill == 0) 0 else 255
-        }
-        holder.otherDate.text = resources.getString(
-            R.string.date_and_distance,
-            if (hijriFirst) text.dayAndMonth(day.date) else text.hijri(day.hijri),
-            text.distanceInSentence(today, day.date),
-        )
+        // Without a colour of its own the circle still hides the line of time behind it.
+        holder.number.background.mutate().setTint(if (colors.fill == 0) surface else colors.fill)
+        // The first day of such a month says so in words, and the others have its sign.
+        holder.begins.showSpecialMonth(activity, day.hijri.month.takeIf { day.hijri.day == 1 })
+        val hijri = text.hijri(day.hijri)
+        holder.hijri.text = if (day.hijri.day == 1) hijri else activity.withMonthSign(hijri, day.hijri.month, holder.hijri.textSize)
+        holder.otherDate.text =
+            resources.getString(R.string.date_and_distance, text.dayAndMonth(day.date), text.distanceInSentence(today, day.date))
         holder.certainty.showCertainty(day.certainty)
         bindEvents(holder.events, day)
     }
@@ -107,6 +109,8 @@ class EventListAdapter(context: Context) : BaseAdapter() {
     private class DayHolder(row: View) {
         val weekday: TextView = row.findViewById(R.id.weekday)
         val number: TextView = row.findViewById(R.id.day_number)
+        val begins: TextView = row.findViewById(R.id.day_begins)
+        val hijri: TextView = row.findViewById(R.id.hijri_line)
         val otherDate: TextView = row.findViewById(R.id.other_date)
         val certainty: TextView = row.findViewById(R.id.certainty)
         val events: LinearLayout = row.findViewById(R.id.day_events)

@@ -36,6 +36,7 @@
                 android:background="?android:selectableItemBackground"
                 android:drawableEnd="@drawable/ic_down"
                 android:drawableTint="@color/on_toolbar"
+                android:focusedByDefault="true"
                 android:gravity="center_vertical"
                 android:minHeight="32dp"
                 android:paddingStart="20dp"
@@ -65,7 +66,7 @@
         android:clickable="true"
         android:focusable="true"
         android:orientation="vertical"
-        android:paddingBottom="12dp">
+        android:paddingBottom="10dp">
 
         <app.hijricalendar.moon.MoonArcView
             android:id="@+id/moon"
@@ -75,6 +76,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="20dp">
@@ -129,6 +131,119 @@
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
+
+        <!-- The Moon in three numbers. See MoonNumbers.kt. -->
+        <LinearLayout
+            android:id="@+id/moon_numbers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_moon_numbers"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout style="@style/MoonNumber">
+
+                <app.hijricalendar.moon.MoonView
+                    android:id="@+id/strip_moon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/strip_lit"
+                        style="@style/MoonNumberValue" />
+
+                    <TextView
+                        style="@style/MoonNumberLabel"
+                        android:text="@string/illuminated" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="24dp"
+                android:background="@color/moon_numbers_line" />
+
+            <LinearLayout style="@style/MoonNumber">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_today"
+                    android:tint="@color/moon_lit" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/strip_day"
+                        style="@style/MoonNumberValue" />
+
+                    <TextView
+                        style="@style/MoonNumberLabel"
+                        android:text="@string/lunar_cycle" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="24dp"
+                android:background="@color/moon_numbers_line" />
+
+            <LinearLayout style="@style/MoonNumber">
+
+                <app.hijricalendar.moon.MoonView
+                    android:id="@+id/strip_next_moon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/strip_next"
+                        style="@style/MoonNumberValue" />
+
+                    <TextView
+                        android:id="@+id/strip_next_when"
+                        style="@style/MoonNumberLabel" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- One line about the month, which opens more about it. See Greeting.kt. -->
+        <TextView
+            android:id="@+id/greeting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="-6dp"
+            android:autoSizeMaxTextSize="16sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeTextType="uniform"
+            android:background="?android:selectableItemBackground"
+            android:fontFamily="@font/amiri"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:minHeight="30dp"
+            android:textColor="@color/moon_lit"
+            android:textSize="16sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -137,7 +252,7 @@
         android:layout_marginTop="8dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="20dp"
+        android:paddingStart="12dp"
         android:paddingEnd="8dp">
 
         <LinearLayout
@@ -152,7 +267,7 @@
                 style="@style/MonthTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="?android:selectableItemBackground"
+                android:background="@drawable/bg_month_choice"
                 android:drawableEnd="@drawable/ic_down"
                 android:drawablePadding="4dp"
                 android:drawableTint="@color/primary"
@@ -163,6 +278,7 @@
                 android:id="@+id/subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
                 android:textAlignment="viewStart"
                 android:textColor="@color/primary"
                 android:textSize="12sp" />
@@ -196,4 +312,26 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="8dp"
         android:layout_marginTop="4dp" />
+
+    <!-- Under the days, so that the days stay where they are from month to month. -->
+    <LinearLayout
+        android:id="@+id/special_months"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="-11dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical" />
+
+    <app.hijricalendar.calendar.LegendView
+        android:id="@+id/calendar_legend"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_legend"
+        android:gravity="center_horizontal"
+        android:lineSpacingExtra="2dp"
+        android:textColor="@color/on_surface"
+        android:textSize="12sp" />
 </LinearLayout>

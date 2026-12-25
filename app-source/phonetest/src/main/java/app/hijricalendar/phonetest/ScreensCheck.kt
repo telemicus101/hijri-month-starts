@@ -1,5 +1,6 @@
 package app.hijricalendar.phonetest
 
+import android.graphics.Point
 import android.graphics.Rect
 import android.os.SystemClock
 import androidx.test.uiautomator.By
@@ -171,10 +172,102 @@ class ScreensCheck {
         Phone.picture("march-1995")
         Phone.tap(Phone.id("title"))
         Phone.tap("Hijri")
-        Phone.tap("Ramadān")
+        // Its sign stands in front of it.
+        Phone.tap(By.textEndsWith("Ramadān").clickable(true))
         Phone.waitFor("Ramadan of that year") { Phone.text("subtitle").takeIf { "Ramadān" in it } }
         Phone.tap(Phone.id("go_to_today"))
         Phone.waitFor("today") { if ("1995" !in Phone.text("title") && "1415" !in Phone.text("subtitle")) true else null }
+    }
+
+    /** The marks of Sacred Months and Ramadan, and everything that a day says about itself. */
+    @Test
+    fun marksAndDetails() {
+        fun label(words: String) = By.pkg(APP).descStartsWith(words)
+        Phone.picture("marks-today")
+        for ((words, source) in listOf("Ramadan – Blessed Month" to "2:183", "Sacred Month – Dhul-Hijjah" to "9:36")) {
+            // In a month of six weeks the label can be below the screen.
+            for (month in 1..14) if (Phone.isOnThePage(label(words))) break else Calendar.step("next")
+            Phone.picture("marks-${words.substringAfterLast(' ')}")
+            Phone.scrollAndTap(label(words))
+            Phone.tap("In the Qur'an")
+            assertTrue(source in Phone.find(Phone.id("section_words")).text)
+            Phone.picture("about-${words.substringAfterLast(' ')}")
+            Phone.back()
+            Phone.waitUntilGone(Phone.id("month_info_name"))
+            Phone.scrollToTop()
+        }
+        // The Day of Arafah: closed, open, and what its status means.
+        Phone.tap(By.pkg(APP).desc(Pattern.compile(".*Day of Arafah.*")))
+        Phone.find(Phone.id("toggle_details"))
+        assertFalse("The details wait to be asked for", Phone.has(Phone.id("detail_month")))
+        Phone.tap(Phone.id("toggle_details"))
+        Phone.find(Phone.id("detail_month"))
+        Phone.picture("day-details")
+        assertTrue("1348" in Phone.scrollTo(Phone.id("detail_references")).text)
+        Phone.scrollAndTap(Phone.id("day_certainty_area"))
+        Phone.find(By.text("How sure is this date?"))
+        Phone.picture("status")
+        Phone.back()
+        Phone.waitUntilGone(By.text("How sure is this date?"))
+        Phone.scrollAndTap(Phone.id("toggle_details"))
+        Phone.waitUntilGone(Phone.id("detail_month"))
+        Phone.back()
+        Phone.waitUntilGone(Phone.id("toggle_details"))
+
+        Phone.more("Date converter")
+        for ((box, typed) in listOf("day" to "10", "year" to "1995")) Phone.find(Phone.id(box)).text = typed
+        Phone.waitFor("an answer from 1995") { Phone.device.findObject(Phone.id("answer"))?.text?.takeIf { "141" in it } }
+        Phone.picture("converter-1995")
+    }
+
+    /** Swipes and long presses, the greeting under the Moon, and the page of a month that it opens. */
+    @Test
+    fun gesturesAndGreeting() {
+        val pager = Phone.find(Phone.id("pager")).visibleBounds
+        val title = Phone.text("title")
+        fun swipe(isToNext: Boolean) {
+            val (right, left) = pager.right - 60 to pager.left + 60
+            Phone.device.swipe(if (isToNext) right else left, pager.centerY(), if (isToNext) left else right, pager.centerY(), 12)
+        }
+        swipe(isToNext = true)
+        val next = Phone.waitFor("the next month") { Phone.text("title").takeIf { it != title } }
+        swipe(isToNext = false)
+        Phone.waitFor("this month again") { Phone.text("title").takeIf { it == title } }
+        Phone.tap(Phone.id("next"))
+        Phone.waitFor("the same month by the arrow") { Phone.text("title").takeIf { it == next } }
+        Phone.tap(Phone.id("previous"))
+        Phone.waitFor("this month by the arrow") { Phone.text("title").takeIf { it == title } }
+
+        // Held, and then moved: the panel opens, and the month behind it stays.
+        val day = Phone.find(Phone.id("pager")).findObjects(By.desc(Pattern.compile(".*\\d{4}.*")))[10].visibleBounds
+        Phone.device.swipe(arrayOf(Point(day.centerX(), day.centerY()), Point(day.centerX(), day.centerY())), 200)
+        Phone.find(Phone.id("detail_month"))
+        Phone.picture("held-day")
+        Phone.back()
+        Phone.waitUntilGone(Phone.id("detail_month"))
+        assertEquals(title, Phone.text("title"))
+        Phone.tap(Phone.id("go_to_today"))
+
+        val greeting = Phone.text("greeting")
+        assertTrue(greeting.isNotBlank())
+        Phone.picture("greeting")
+        Phone.tap(Phone.id("greeting"))
+        Phone.find(Phone.id("month_info_name"))
+        Phone.scrollAndTap(By.text("View references"))
+        Phone.picture("month-references")
+        Phone.rotate(isSideways = true)
+        Phone.find(Phone.id("month_info_name"))
+        Phone.rotate(isSideways = false)
+        Phone.find(Phone.id("month_info_name"))
+        Phone.back()
+        Phone.waitUntilGone(Phone.id("month_info_name"))
+
+        Phone.more("Settings")
+        Phone.scrollAndTap(By.text("Greeting for the month"))
+        Phone.backToCalendar()
+        Phone.section("Home")
+        Phone.waitUntilGone(Phone.id("greeting"))
+        Phone.picture("greeting-off")
     }
 
     /** Every method in turn: the calendar must follow it, and give the old dates back afterwards. */
@@ -208,7 +301,7 @@ class ScreensCheck {
             Phone.backToCalendar()
             assertTrue("The main screen names $title, not ${Calendar.follows()}", Calendar.follows().startsWith(title))
             val now = Calendar.read(months = 2)
-            assertTrue("Dates are marked as calculated by $title", now.any { it.startsWith("Marked") && "Calculated" in it })
+            assertTrue("Dates are marked as provisional by $title", now.any { it.startsWith("Marked") && "Provisional" in it })
         }
         openMethods()
         choose("Country or authority")
@@ -465,7 +558,7 @@ class ScreensCheck {
     @Test
     fun yearAhead() {
         Phone.more("The year ahead")
-        Phone.find(By.text("Ramadan begins"))
+        Phone.find(By.textEndsWith("Ramadan begins"))
         Phone.picture("year")
         savePdf("year")
         Phone.scrollTo(By.text("The next 12 months"))

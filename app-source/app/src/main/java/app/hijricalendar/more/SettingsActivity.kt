@@ -116,6 +116,9 @@ class SettingsActivity : RowsScreen() {
         switch(R.id.hijri_first, R.string.hijri_first, getString(R.string.hijri_first_detail), settings.hijriFirst) {
             settings.hijriFirst = it
         }
+        switch(R.id.show_greeting, R.string.show_greeting, getString(R.string.show_greeting_detail), settings.showGreeting) {
+            settings.showGreeting = it
+        }
         switch(R.id.commemorations, R.string.show_commemorations, "", settings.showCommemorations) {
             settings.showCommemorations = it
         }

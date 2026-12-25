@@ -35,6 +35,8 @@ class GuideActivity : RowsScreen() {
         group(R.string.guide_calendar)
         topic(R.string.guide_reading, R.string.guide_reading_words)
         topic(R.string.guide_moving, R.string.guide_moving_words)
+        topic(R.string.guide_months, R.string.guide_months_words)
+        topic(R.string.guide_moon, R.string.guide_moon_words)
         topic(R.string.guide_labels, R.string.guide_labels_words)
 
         group(R.string.guide_crescent)

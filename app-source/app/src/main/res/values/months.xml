@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    What there is to know about the twelve months. See months/MonthInfo.kt.
+    The texts are summaries, not translations. Look a source up in the book itself before adding it, give its number,
+    and say whether a hadith is authentic, sound, weak or fabricated. A test checks that the references are complete.
+-->
+<resources>
+    <string name="about_month">About %s</string>
+    <string name="in_the_quran">In the Qur\'an</string>
+    <string name="in_the_hadith">In the hadith</string>
+    <string name="in_history">In history</string>
+    <string name="scholars_differ">Where scholars differ</string>
+    <string name="not_established">Not established</string>
+    <string name="view_references">View references</string>
+
+    <string name="greeting_new_year">A new Hijri year begins, in a Sacred Month</string>
+    <string name="greeting_sacred">We are currently in one of the four Sacred Months</string>
+    <string name="greeting_sacred_month">%s – one of the four Sacred Months</string>
+    <string name="greeting_safar">Safar – no month brings bad luck</string>
+    <string name="greeting_rabi_al_awwal">The month the Prophet ﷺ came to Madinah</string>
+    <string name="greeting_rabi_al_akhir">Rabi\' al-Akhir – the fourth month of the year</string>
+    <string name="greeting_jumada_al_ula">Jumada al-Ula – the fifth month of the year</string>
+    <string name="greeting_jumada_al_akhirah">Jumada al-Akhirah – Rajab comes next</string>
+    <string name="greeting_shaban">Sha\'ban – the month preceding Ramadan</string>
+    <string name="greeting_ramadan">Ramadan Mubarak</string>
+    <string name="greeting_ramadan_month">Ramadan – the month of fasting</string>
+    <string name="greeting_eid">Eid Mubarak</string>
+    <string name="greeting_shawwal">Shawwal – six more days of fasting</string>
+    <string name="greeting_hajj">The days of Hajj and sacrifice</string>
+
+    <string name="name_muharram">Muharram</string>
+    <string name="about_muharram">Muharram opens the Hijri year. It is the last of the three Sacred Months that follow each other, after Dhul-Qa\'dah and Dhul-Hijjah. In the Sacred Months (al-Ashhur al-Hurum) fighting was forbidden, and Muslims take extra care to avoid wrongdoing.</string>
+    <string name="muharram_quran"><b>Surah At-Tawbah 9:36</b>\nThe number of months with Allah is twelve, and four of them are sacred, so do not wrong yourselves in them.</string>
+    <string name="muharram_hadith"><b>Authentic</b> · Sahih Muslim 1163\nAfter Ramadan, the best fasting is in Allah\'s month, Muharram.\n\n<b>Authentic</b> · Sahih al-Bukhari 2004, Sahih Muslim 1130 and 1162\nThe Prophet ﷺ fasted Ashura, the tenth, because Musa had fasted it, and told others to. Fasting it is hoped to atone for the sins of the year before.\n\n<b>Authentic</b> · Sahih Muslim 1134\nHe ﷺ intended to fast the ninth as well if he lived to the next year.\n\n<b>Authentic</b> · Sahih al-Bukhari 4662, Sahih Muslim 1679\nThe Prophet ﷺ named the four: three in a row, Dhul-Qa\'dah, Dhul-Hijjah and Muharram, and Rajab, between Jumada and Sha\'ban.</string>
+    <string name="muharram_history"><b>The first month of the calendar</b>\nUnder \'Umar, the Companions agreed to count the years from the Hijrah and to begin each year with Muharram, when people return from the Hajj. The Hijrah itself was in Rabi\' al-Awwal.\n\n<b>The death of al-Husayn, 61 AH</b>\nThe Prophet\'s grandson, may Allah be pleased with him, was killed at Karbala on the tenth of Muharram.</string>
+    <string name="muharram_differ"><b>Spending more on one\'s family on Ashura</b>\nIbn \'Uyaynah said that he had tried it for many years and seen only good. Ahmad did not accept the hadith about it, and al-\'Uqayli called it unreliable.</string>
+    <string name="muharram_not_established"><b>Special prayers, bathing, kohl or dyeing the hair on Ashura</b>\n<b>Fabricated.</b> Ibn Taymiyyah wrote that neither the Prophet ﷺ nor his Companions taught any of this.\n\n<b>Fasting the last day of the old year and the first of the new</b>\n<b>Fabricated.</b> Ibn \'Arraq lists the hadith that promises fifty years of atonement for it among the invented ones.</string>
+    <string name="muharram_references"><b>Qur\'an</b>\n9:36\n\n<b>Hadith</b>\nSahih al-Bukhari 2004, 4662. Sahih Muslim 1130, 1134, 1162, 1163, 1679.\n\n<b>Scholars</b>\nIbn Kathir, al-Bidayah wa\'n-Nihayah. Ibn Taymiyyah, Majmu\' al-Fatawa. Ibn \'Arraq, Tanzih ash-Shari\'ah. Al-Maqrizi, al-Khitat.</string>
+
+    <string name="name_safar">Safar</string>
+    <string name="about_safar">Safar follows Muharram. It is an ordinary month: it brings no bad luck, and no worship is special to it.</string>
+    <string name="safar_hadith"><b>Authentic</b> · Sahih al-Bukhari 5757, Sahih Muslim 2220\nThe Prophet ﷺ said that there is no evil omen, and no “safar”. Some scholars explain this as the belief that the month is unlucky, and others as a belief about an illness.\n\n<b>Sound</b> · Jami\' at-Tirmidhi 761\nWhoever fasts three days of a month should fast the 13th, 14th and 15th. This holds for every month.</string>
+    <string name="safar_history"><b>The expedition to al-Abwa, 2 AH</b>\nThe first that the Prophet ﷺ led himself, according to Ibn Ishaq. It ended without fighting.</string>
+    <string name="safar_not_established"><b>Safar as a month of misfortune</b>\nA belief from before Islam, which the hadith rejects.\n\n<b>Prayers on the last Wednesday of Safar</b>\nNo authentic source. Ibn \'Ashur and others called them baseless.</string>
+    <string name="safar_references"><b>Hadith</b>\nSahih al-Bukhari 5757. Sahih Muslim 2220. Jami\' at-Tirmidhi 761.\n\n<b>Scholars</b>\nIbn Rajab, Lata\'if al-Ma\'arif. Ibn Ishaq, quoted by al-Bukhari and in Ibn Hisham\'s Sirah.</string>
+
+    <string name="name_rabi_al_awwal">Rabi\' al-Awwal</string>
+    <string name="about_rabi_al_awwal">Rabi\' al-Awwal is the third month. In it the Prophet ﷺ reached Madinah at the end of the Hijrah, and in it he died. Most historians place his birth in it too.</string>
+    <string name="rabi_al_awwal_quran"><b>Surah At-Tawbah 9:40</b>\nAllah helped His Messenger ﷺ when he was driven out of Makkah, one of two in the cave, and sent down His calm. The verse is about the Hijrah and does not name the month.</string>
+    <string name="rabi_al_awwal_hadith"><b>Authentic</b> · Sahih al-Bukhari 3906\nThe Prophet ﷺ arrived among the Banu \'Amr ibn \'Awf, at the edge of Madinah, on a Monday in Rabi\' al-Awwal.\n\n<b>Authentic</b> · Sahih Muslim 1162\nAsked about fasting on Mondays, the Prophet ﷺ said that he was born on that day and received revelation on it.</string>
+    <string name="rabi_al_awwal_history"><b>The arrival in Madinah, 1 AH</b>\nHe ﷺ stayed at Quba first and founded its mosque. Reports give different days of the month.\n\n<b>The Prophet\'s death, 11 AH</b>\nHe ﷺ died on a Monday in this month. Scholars agree on that, but not on the day of the month.</string>
+    <string name="rabi_al_awwal_differ"><b>The date of his birth ﷺ</b>\nIt was a Monday, and by most accounts the Year of the Elephant. Scholars name the 2nd, 8th, 9th, 10th and 12th of this month among others. The 12th, from Ibn Ishaq, is the best known.\n\n<b>Celebrating the Mawlid</b>\nThe first generations did not mark it. Al-Suyuti and Ibn Hajar allowed it as thanks to Allah, if nothing forbidden is done. Al-Fakihani and al-Shatibi considered it an innovation.</string>
+    <string name="rabi_al_awwal_not_established"><b>Wonders on the night of his birth</b>\nThe stories that the palace of Kisra shook and the fire of the Magians went out are widely told, but not reliably established.\n\n<b>A special prayer, fast or virtue</b>\nNone is established for this month. Whatever is good in every month is good in this one too.</string>
+    <string name="rabi_al_awwal_references"><b>Qur\'an</b>\n9:40\n\n<b>Hadith</b>\nSahih al-Bukhari 3906. Sahih Muslim 1162.\n\n<b>Scholars</b>\nIbn Rajab, Lata\'if al-Ma\'arif. Ibn Hajar, Fath al-Bari. Al-Suyuti, Husn al-Maqsid. Al-Shatibi, al-I\'tisam.</string>
+
+    <string name="name_rabi_al_akhir">Rabi\' al-Akhir</string>
+    <string name="about_rabi_al_akhir">Rabi\' al-Akhir, also called Rabi\' ath-Thani, is the fourth month. It is an ordinary month: no worship is special to it.</string>
+    <string name="rabi_al_akhir_hadith"><b>Sound</b> · Jami\' at-Tirmidhi 761\nWhoever fasts three days of a month should fast the 13th, 14th and 15th. This holds for every month.\n\n<b>Authentic</b> · Sahih Muslim 1162\nAsked about fasting on Mondays, the Prophet ﷺ said that he was born on that day and received revelation on it.</string>
+    <string name="rabi_al_akhir_history"><b>The expedition to Buhran, 3 AH</b>\nIbn Ishaq writes that the Prophet ﷺ stayed there through Rabi\' al-Akhir and Jumada al-Ula, and returned without fighting. Ibn Sa\'d dates it to Jumada al-Ula.</string>
+    <string name="rabi_al_akhir_not_established"><b>A special prayer, fast or virtue</b>\nNone is established for this month. Whatever is good in every month is good in this one too.</string>
+    <string name="rabi_al_akhir_references"><b>Hadith</b>\nSahih Muslim 1162. Jami\' at-Tirmidhi 761.\n\n<b>Scholars</b>\nIbn Ishaq, in Ibn Hisham\'s Sirah. Ibn Sa\'d, at-Tabaqat al-Kubra.</string>
+
+    <string name="name_jumada_al_ula">Jumada al-Ula</string>
+    <string name="about_jumada_al_ula">Jumada al-Ula is the fifth month. It is an ordinary month: no worship is special to it. The battle of Mu\'tah took place in it.</string>
+    <string name="jumada_al_ula_hadith"><b>Authentic</b> · Sahih al-Bukhari 4262\nThe Prophet ﷺ told of the deaths of Zayd, Ja\'far and Ibn Rawahah at Mu\'tah before the news arrived, with tears in his eyes. Then one of Allah\'s swords, Khalid, took the banner.\n\n<b>Sound</b> · Jami\' at-Tirmidhi 761\nWhoever fasts three days of a month should fast the 13th, 14th and 15th. This holds for every month.</string>
+    <string name="jumada_al_ula_history"><b>The battle of Mu\'tah, 8 AH</b>\nA Muslim army met the Byzantines and their allies in what is now Jordan. Its three commanders were killed one after another, and Khalid ibn al-Walid brought the army home.</string>
+    <string name="jumada_al_ula_not_established"><b>A special prayer, fast or virtue</b>\nNone is established for this month. Whatever is good in every month is good in this one too.</string>
+    <string name="jumada_al_ula_references"><b>Hadith</b>\nSahih al-Bukhari 4262. Jami\' at-Tirmidhi 761.\n\n<b>Scholars</b>\nIbn Ishaq, in Ibn Hisham\'s Sirah. Ibn Hajar, Fath al-Bari.</string>
+
+    <string name="name_jumada_al_akhirah">Jumada al-Akhirah</string>
+    <string name="about_jumada_al_akhirah">Jumada al-Akhirah, also called Jumada ath-Thaniyah, is the sixth month. It is an ordinary month: no worship is special to it. Rajab, a Sacred Month, follows it.</string>
+    <string name="jumada_al_akhirah_hadith"><b>Authentic</b> · Sahih al-Bukhari 4358\nThe Prophet ﷺ sent \'Amr ibn al-\'As to lead the army of Dhat as-Salasil. \'Amr then asked whom he loved most, and he named \'A\'ishah, and of the men her father, Abu Bakr.\n\n<b>Sound</b> · Jami\' at-Tirmidhi 761\nWhoever fasts three days of a month should fast the 13th, 14th and 15th. This holds for every month.</string>
+    <string name="jumada_al_akhirah_history"><b>The expedition of Dhat as-Salasil, 8 AH</b>\nIbn Sa\'d dates it to this month.\n\n<b>The death of Abu Bakr, 13 AH</b>\nThe first caliph, may Allah be pleased with him, died in the last third of this month. Most give the 22nd, and Ibn Ishaq the 21st.</string>
+    <string name="jumada_al_akhirah_not_established"><b>A special prayer, fast or virtue</b>\nNone is established for this month. Whatever is good in every month is good in this one too.</string>
+    <string name="jumada_al_akhirah_references"><b>Hadith</b>\nSahih al-Bukhari 4358. Jami\' at-Tirmidhi 761.\n\n<b>Scholars</b>\nIbn Sa\'d, at-Tabaqat al-Kubra. Ibn Kathir, al-Bidayah wa\'n-Nihayah.</string>
+
+    <string name="name_rajab">Rajab</string>
+    <string name="about_rajab">Rajab stands apart from the other three Sacred Months, between Jumada al-Akhirah and Sha\'ban. In the Sacred Months (al-Ashhur al-Hurum) fighting was forbidden, and Muslims take extra care to avoid wrongdoing.</string>
+    <string name="rajab_quran"><b>Surah At-Tawbah 9:36</b>\nThe number of months with Allah is twelve, and four of them are sacred, so do not wrong yourselves in them.</string>
+    <string name="rajab_hadith"><b>Authentic</b> · Sahih al-Bukhari 4662, Sahih Muslim 1679\nThe Prophet ﷺ named the four: three in a row, Dhul-Qa\'dah, Dhul-Hijjah and Muharram, and Rajab, between Jumada and Sha\'ban.</string>
+    <string name="rajab_history"><b>The expedition to Tabuk, 9 AH</b>\nThe last that the Prophet ﷺ led. Ibn Hajar writes that all agree it was in Rajab.</string>
+    <string name="rajab_differ"><b>Fasting in Rajab</b>\nMany scholars recommend some fasting in all four Sacred Months. The hadith for it, Sunan Abi Dawud 2428, is disputed. Others disliked singling out Rajab.\n\n<b>The Night Journey</b>\nThe journey is certain (Surah Al-Isra 17:1), but its date is not. The 27th of Rajab is one of several views.</string>
+    <string name="rajab_not_established"><b>Virtues of fasting or praying on certain days</b>\nIbn Hajar found no authentic hadith that singles out Rajab for this.\n\n<b>Salat ar-Ragha\'ib, on the first Friday night</b>\n<b>Fabricated.</b> Al-Nawawi rejected the prayer and its hadith.\n\n<b>“O Allah, bless us in Rajab and Sha\'ban”</b>\n<b>Weak.</b> The words are a good wish, but the report from the Prophet ﷺ, Musnad Ahmad 2346, is not sound.</string>
+    <string name="rajab_references"><b>Qur\'an</b>\n9:36, 17:1\n\n<b>Hadith</b>\nSahih al-Bukhari 4662. Sahih Muslim 1679. Sunan Abi Dawud 2428, disputed. Musnad Ahmad 2346, weak.\n\n<b>Scholars</b>\nIbn Hajar, Tabyin al-\'Ajab and Fath al-Bari. Al-Nawawi, al-Majmu\' and al-Adhkar. Ibn Rajab, Lata\'if al-Ma\'arif.</string>
+
+    <string name="name_shaban">Sha\'ban</string>
+    <string name="about_shaban">Sha\'ban comes before Ramadan. The Prophet ﷺ fasted more in it than in any other month except Ramadan, so many use it to prepare.</string>
+    <string name="shaban_quran"><b>Surah Al-Baqarah 2:144</b>\nThe verse that turned the prayer towards the Kaaba. It does not name the month, but most historians place it in Sha\'ban.</string>
+    <string name="shaban_hadith"><b>Authentic</b> · Sahih al-Bukhari 1969, Sahih Muslim 1156\n\'A\'ishah said that she never saw the Prophet ﷺ fast a whole month but Ramadan, nor fast more in any month than in Sha\'ban.\n\n<b>Authentic</b> · Sahih al-Bukhari 1914, Sahih Muslim 1082\nDo not go ahead of Ramadan by fasting a day or two before it, unless it is a fast that you usually keep.</string>
+    <string name="shaban_history"><b>The change of the qiblah, 2 AH</b>\nIbn Kathir writes that most place it in the middle of Sha\'ban, and others in Rajab.</string>
+    <string name="shaban_differ"><b>The middle night of Sha\'ban</b>\nAl-Bukhari weakened the report in Jami\' at-Tirmidhi 739, and other reports are disputed too. Ibn Taymiyyah and others still accepted that the night has merit. Ibn Rajab writes that scholars of Syria honoured it, while most scholars of the Hijaz objected.\n\n<b>Fasting in the second half</b>\nSunan Abi Dawud 2337 forbids it. At-Tirmidhi called that hadith authentic, and Ahmad rejected it. Most scholars allow such fasting, and the Shafi\'is discourage starting it then.</string>
+    <string name="shaban_not_established"><b>A special prayer and fast for the 15th</b>\n<b>Very weak or fabricated.</b> Sunan Ibn Majah 1388 has a narrator accused of inventing hadiths. Ibn Rajab writes that no prayer on that night is established from the Prophet ﷺ or his Companions.</string>
+    <string name="shaban_references"><b>Qur\'an</b>\n2:144\n\n<b>Hadith</b>\nSahih al-Bukhari 1914, 1969. Sahih Muslim 1082, 1156. Sunan Abi Dawud 2337, disputed. Jami\' at-Tirmidhi 739, weak. Sunan Ibn Majah 1388, very weak.\n\n<b>Scholars</b>\nIbn Rajab, Lata\'if al-Ma\'arif. Ibn Kathir, al-Bidayah wa\'n-Nihayah. Ibn Taymiyyah, Iqtida\' as-Sirat al-Mustaqim.</string>
+
+    <string name="name_ramadan">Ramadan</string>
+    <string name="about_ramadan">Ramadan is the month in which the Qur\'an was revealed. Muslims fast from dawn to sunset throughout it, which is one of the five pillars of Islam, and seek Laylat al-Qadr in its last ten nights.</string>
+    <string name="ramadan_quran"><b>Surah Al-Baqarah 2:183–185</b>\nFasting is prescribed for the believers. Those who are ill or travelling make up the days later. Ramadan is the month in which the Qur\'an was sent down.\n\n<b>Surah Al-Qadr 97:1–5</b>\nIt was sent down on Laylat al-Qadr, a night better than a thousand months.</string>
+    <string name="ramadan_hadith"><b>Authentic</b> · Sahih al-Bukhari 38, Sahih Muslim 760\nWhoever fasts Ramadan with faith, hoping for its reward, is forgiven their past sins.\n\n<b>Authentic</b> · Sahih al-Bukhari 1899, Sahih Muslim 1079\nWhen Ramadan comes, the gates of heaven are opened, the gates of Hell are closed and the devils are chained.\n\n<b>Authentic</b> · Sahih al-Bukhari 2017\nLook for Laylat al-Qadr in the odd nights of the last ten.\n\n<b>Authentic</b> · Sahih al-Bukhari 1782, Sahih Muslim 1256\nAn \'umrah in Ramadan equals a Hajj in reward.</string>
+    <string name="ramadan_history"><b>The battle of Badr, 2 AH</b>\nOn the 17th of Ramadan, by the best-known account. The Qur\'an speaks of it in Surah Al \'Imran 3:123.\n\n<b>The conquest of Makkah, 8 AH</b>\nThe Prophet ﷺ left Madinah for it in Ramadan with ten thousand people (Sahih al-Bukhari 4276).</string>
+    <string name="ramadan_differ"><b>Which night is Laylat al-Qadr</b>\nIbn Hajar counted more than forty views. He preferred an odd night of the last ten that changes from year to year. Many hope most for the 27th.\n\n<b>The number of rak\'ahs in Tarawih</b>\nMost jurists say twenty, and Malik\'s school is known for thirty-six. Others prefer eleven with Witr. Ibn Taymiyyah held that there is no fixed number.</string>
+    <string name="ramadan_not_established"><b>“Its beginning is mercy, its middle forgiveness and its end freedom from the Fire”</b>\n<b>Weak.</b> Ibn Khuzaymah, who recorded it (1887), doubted it himself, and Abu Hatim rejected it.</string>
+    <string name="ramadan_references"><b>Qur\'an</b>\n2:183–185, 3:123, 97:1–5\n\n<b>Hadith</b>\nSahih al-Bukhari 38, 1782, 1899, 2017, 4276. Sahih Muslim 760, 1079, 1256. Sahih Ibn Khuzaymah 1887, weak.\n\n<b>Scholars</b>\nIbn Hajar, Fath al-Bari. Ibn Abi Hatim, al-\'Ilal. Al-Bayhaqi, Dala\'il an-Nubuwwah.</string>
+
+    <string name="name_shawwal">Shawwal</string>
+    <string name="about_shawwal">Shawwal begins with Eid al-Fitr, when fasting ends. Six days of fasting later in the month follow the example of the hadith. It is also the first of the months of the Hajj.</string>
+    <string name="shawwal_quran"><b>Surah Al-Baqarah 2:185</b>\nComplete the number of days, and glorify Allah for having guided you.</string>
+    <string name="shawwal_hadith"><b>Authentic</b> · Sahih Muslim 1164\nFasting Ramadan and then six days of Shawwal is like fasting all the time.\n\n<b>Authentic</b> · Sahih al-Bukhari 1990\nFasting on the day of Eid itself is forbidden.\n\n<b>Authentic</b> · Sahih Muslim 1423\n\'A\'ishah said that the Prophet ﷺ married her in Shawwal. People before Islam thought it an unlucky month for weddings.</string>
+    <string name="shawwal_history"><b>The battle of Uhud, 3 AH</b>\nIn the middle of Shawwal by most accounts, though the day is disputed.\n\n<b>The battle of Hunayn, 8 AH</b>\nIbn Sa\'d writes that the Prophet ﷺ set out from Makkah on the 6th of Shawwal. The Qur\'an speaks of it in Surah At-Tawbah 9:25.</string>
+    <string name="shawwal_differ"><b>How to fast the six days</b>\nThe Shafi\'is prefer them in a row straight after Eid, and the Hanafis spread over the month. Malik disliked joining them to Ramadan, so that nobody would think them required.</string>
+    <string name="shawwal_not_established"><b>Shawwal as an unlucky month for marriage</b>\nA belief from before Islam, which \'A\'ishah answered with her own marriage. Al-Nawawi called it baseless.</string>
+    <string name="shawwal_references"><b>Qur\'an</b>\n2:185, 9:25\n\n<b>Hadith</b>\nSahih al-Bukhari 1990. Sahih Muslim 1164, 1423.\n\n<b>Scholars</b>\nAl-Nawawi, Sharh Sahih Muslim. Ibn Sa\'d, at-Tabaqat al-Kubra. Ibn Kathir, al-Bidayah wa\'n-Nihayah.</string>
+
+    <string name="name_dhul_qadah">Dhul-Qa\'dah</string>
+    <string name="about_dhul_qadah">Dhul-Qa\'dah is the first of the three Sacred Months that follow each other, before Dhul-Hijjah and Muharram. It is also one of the months of the Hajj. In the Sacred Months (al-Ashhur al-Hurum) fighting was forbidden, and Muslims take extra care to avoid wrongdoing.</string>
+    <string name="dhul_qadah_quran"><b>Surah At-Tawbah 9:36</b>\nThe number of months with Allah is twelve, and four of them are sacred, so do not wrong yourselves in them.\n\n<b>Surah Al-Baqarah 2:197</b>\nThe Hajj is in well-known months. Scholars count Dhul-Qa\'dah among them.</string>
+    <string name="dhul_qadah_hadith"><b>Authentic</b> · Sahih al-Bukhari 4662, Sahih Muslim 1679\nThe Prophet ﷺ named the four: three in a row, Dhul-Qa\'dah, Dhul-Hijjah and Muharram, and Rajab, between Jumada and Sha\'ban.\n\n<b>Authentic</b> · Sahih al-Bukhari 1778, Sahih Muslim 1253\nThe Prophet ﷺ made four \'umrahs, all of them in Dhul-Qa\'dah except the one with his Hajj.</string>
+    <string name="dhul_qadah_history"><b>The treaty of al-Hudaybiyah, 6 AH</b>\nThe Prophet ﷺ came for \'umrah and was turned back, and made peace with Quraysh. Al-Nawawi writes that all agree on the month and year.\n\n<b>The \'umrah of the next year, 7 AH</b>\nAs the treaty allowed, the Muslims entered Makkah for three days.</string>
+    <string name="dhul_qadah_differ"><b>The best time for \'umrah</b>\nMany scholars prefer Ramadan, because of the hadith that it equals a Hajj (Sahih al-Bukhari 1782). Ibn al-Qayyim left the question open, because the Prophet ﷺ himself chose Dhul-Qa\'dah.</string>
+    <string name="dhul_qadah_not_established"><b>A special prayer, fast or virtue</b>\nNone is established for this month. Whatever is good in every month is good in this one too.</string>
+    <string name="dhul_qadah_references"><b>Qur\'an</b>\n2:197, 9:36\n\n<b>Hadith</b>\nSahih al-Bukhari 1778, 1782, 4662. Sahih Muslim 1253, 1679.\n\n<b>Scholars</b>\nAl-Nawawi, al-Majmu\'. Ibn al-Qayyim, Zad al-Ma\'ad.</string>
+
+    <string name="name_dhul_hijjah">Dhul-Hijjah</string>
+    <string name="about_dhul_hijjah">Dhul-Hijjah is the month of the Hajj, the Day of Arafah and Eid al-Adha, and the second of the three Sacred Months that follow each other. In the Sacred Months (al-Ashhur al-Hurum) fighting was forbidden, and Muslims take extra care to avoid wrongdoing.</string>
+    <string name="dhul_hijjah_quran"><b>Surah Al-Hajj 22:27–28</b>\nCall people to the Hajj, so that they come and remember Allah\'s name on known days.\n\n<b>Surah Al-Fajr 89:1–2</b>\nAllah swears by ten nights. Most commentators say that they are the first ten of Dhul-Hijjah.\n\n<b>Surah At-Tawbah 9:36</b>\nThe number of months with Allah is twelve, and four of them are sacred, so do not wrong yourselves in them.</string>
+    <string name="dhul_hijjah_hadith"><b>Authentic</b> · Sahih al-Bukhari 969\nNo good deeds are better than those done in the first ten days.\n\n<b>Authentic</b> · Sahih Muslim 1348 and 1162\nOn no other day does Allah free more people from the Fire than on the Day of Arafah. For those not on the Hajj, fasting it is hoped to atone for two years.\n\n<b>Authentic</b> · Sahih Muslim 1977\nWhoever means to sacrifice should leave their hair and nails uncut from the start of the month until they have done so.\n\n<b>Authentic</b> · Sahih Muslim 1141\nThe days of Tashreeq, after Eid, are days of eating, drinking and remembering Allah.</string>
+    <string name="dhul_hijjah_history"><b>The Farewell Hajj, 10 AH</b>\nThe Prophet\'s only Hajj after the Hijrah. The verse “Today I have perfected your religion for you” (Surah Al-Ma\'idah 5:3) came down on it, at Arafah, on a Friday (Sahih al-Bukhari 45).</string>
+    <string name="dhul_hijjah_differ"><b>Whether the sacrifice is required</b>\nMost scholars call it a strongly recommended Sunnah. Abu Hanifah held that it is required of those who can afford it.</string>
+    <string name="dhul_hijjah_not_established"><b>The reward of a hundred freed slaves for each day\'s fast</b>\n<b>Fabricated.</b> Ibn Hajar was certain of it. The authentic hadiths about these days are enough.</string>
+    <string name="dhul_hijjah_references"><b>Qur\'an</b>\n5:3, 9:36, 22:27–28, 89:1–2\n\n<b>Hadith</b>\nSahih al-Bukhari 45, 969. Sahih Muslim 1141, 1162, 1348, 1977.\n\n<b>Scholars</b>\nIbn Kathir, Tafsir. Al-Nawawi, al-Majmu\'. Ibn \'Arraq, Tanzih ash-Shari\'ah.</string>
+</resources>

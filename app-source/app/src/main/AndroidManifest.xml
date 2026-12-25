@@ -107,7 +107,8 @@
         <activity
             android:name=".converter.ConverterActivity"
             android:label="@string/date_converter"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".months.MonthStartActivity"
             android:label="@string/set_month_start"

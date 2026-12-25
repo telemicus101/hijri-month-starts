@@ -46,6 +46,12 @@ class DateConverter(private val today: LocalDate, rule: MonthRule, confirmed: Ma
     fun toGregorian(date: HijriDate): LocalDate =
         startOf(date.month).plusDays(date.day.coerceAtMost(lengthOf(date.month)) - 1L)
 
+    /** The next [day] of the month with this [number], from today on. */
+    fun next(number: Int, day: Int): LocalDate {
+        val thisYear = HijriMonth(toHijri(today).month.year, number)
+        return listOf(thisYear, thisYear + 12).map { toGregorian(HijriDate(it, day)) }.first { it >= today }
+    }
+
     /**
      * The next [count] days, from today on, with the same Hijri day and month as [date]. There are
      * fewer, or none, if that is too many years ahead to predict.

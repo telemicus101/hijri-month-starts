@@ -84,6 +84,7 @@ class MonthStartActivity : Screen() {
             } else {
                 getString(R.string.question_title, text.hijriMonth(month))
             }
+        findViewById<TextView>(R.id.special_month).showSpecialMonth(this, month)
         val before = text.hijriMonthName(month - 1)
 
         showOption(R.id.automatic, getString(R.string.automatic), describe(automatic), set == null) { choose(month, null) }

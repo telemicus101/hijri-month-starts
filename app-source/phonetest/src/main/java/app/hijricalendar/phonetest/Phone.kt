@@ -97,11 +97,17 @@ object Phone {
     /** Finds something further up or down the page. A slow phone can still be drawing the page, so it looks again. */
     fun scrollTo(selector: BySelector): UiObject2 = waitFor(selector.toString()) { lookAlongThePage(selector) }
 
+    /**
+     * What a finger would scroll. On the calendar that is the whole page, because of its list only a few lines may be
+     * showing, and a swipe that short is a tap on whatever is there.
+     */
+    private fun page(): UiObject2? = device.findObject(id("home").scrollable(true)) ?: device.findObject(By.pkg(APP).scrollable(true))
+
     private fun lookAlongThePage(selector: BySelector): UiObject2? {
         for (direction in listOf(Direction.DOWN, Direction.UP)) {
             device.findObject(selector)?.let { return it }
             for (step in 1..15) {
-                val page = device.findObject(By.pkg(APP).scrollable(true)) ?: return device.findObject(selector)
+                val page = page() ?: return device.findObject(selector)
                 val goesOn = runCatching { page.scroll(direction, 0.6f) }.getOrDefault(false)
                 device.findObject(selector)?.let { return it }
                 if (!goesOn) break
@@ -110,9 +116,16 @@ object Phone {
         return device.findObject(selector)
     }
 
+    /** Whether it is there now or after one swipe up. Leaves the page at its top. */
+    fun isOnThePage(selector: BySelector): Boolean {
+        if (has(selector)) return true
+        page()?.let { runCatching { it.scroll(Direction.DOWN, 0.6f) } }
+        return has(selector).also { scrollToTop() }
+    }
+
     fun scrollToTop() {
         for (step in 1..15) {
-            val page = device.findObject(By.pkg(APP).scrollable(true)) ?: return
+            val page = page() ?: return
             if (!runCatching { page.scroll(Direction.UP, 0.8f) }.getOrDefault(false)) return
         }
     }

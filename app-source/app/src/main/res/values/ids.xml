@@ -23,6 +23,7 @@
     <item name="choose_country" type="id" />
     <item name="weather_choice" type="id" />
     <item name="hijri_first" type="id" />
+    <item name="show_greeting" type="id" />
     <item name="commemorations" type="id" />
     <item name="choose_default_place" type="id" />
     <item name="open_saved_places" type="id" />

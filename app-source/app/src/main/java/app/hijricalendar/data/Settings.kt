@@ -89,6 +89,11 @@ class Settings(private val context: Context) {
         get() = LocalTime.ofSecondOfDay(preferences.getInt("reminder_time", 19 * 3600).toLong())
         set(value) = preferences.edit().putInt("reminder_time", value.toSecondOfDay()).apply()
 
+    /** Whether a line under the Moon says something about the Hijri month. */
+    var showGreeting: Boolean
+        get() = preferences.getBoolean("show_greeting", true)
+        set(value) = preferences.edit().putBoolean("show_greeting", value).apply()
+
     /** Whether to show the days that Sunni scholars differ on. See HijriEvent.isCommemoration. */
     var showCommemorations: Boolean
         get() = preferences.getBoolean("show_commemorations", true)

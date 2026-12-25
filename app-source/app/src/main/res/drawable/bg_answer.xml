@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sky just after sunset, like the top of the calendar. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="8dp" />
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/dusk_middle"
+        android:endColor="@color/dusk_low"
+        android:startColor="@color/night_sky" />
+</shape>

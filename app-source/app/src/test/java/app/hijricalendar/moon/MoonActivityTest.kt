@@ -26,7 +26,8 @@ import org.robolectric.annotation.Config
 class MoonActivityTest {
     private val controller = Robolectric.buildActivity(MoonActivity::class.java).setup()
     private val activity get() = controller.get()
-    private val title get() = activity.findViewById<TextView>(R.id.month).text.toString()
+    /** Without the room for the sign of a Sacred Month or Ramadan. */
+    private val title get() = activity.findViewById<TextView>(R.id.month).text.trim().toString()
     private val nextMonth = UmmAlQuraTable.monthOf(LocalDate.now()) + 1
 
     @After

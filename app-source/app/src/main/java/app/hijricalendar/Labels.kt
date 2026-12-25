@@ -50,13 +50,56 @@ val Certainty.label: Int
         Certainty.PREDICTED -> R.string.predicted
     }
 
-/** Marks a date as confirmed, printed or predicted. */
-fun TextView.showCertainty(certainty: Certainty) {
-    setText(certainty.label)
-    // Whatever comes from a calculation must not look like something that was confirmed.
-    val isWorkedOut = certainty == Certainty.PREDICTED || certainty == Certainty.CALCULATED
-    setTextColor(context.getColor(if (isWorkedOut) R.color.predicted else R.color.on_secondary_container))
-    setBackgroundResource(if (isWorkedOut) R.drawable.bg_predicted else R.drawable.bg_confirmed)
-    val icon = if (certainty == Certainty.CONFIRMED) R.drawable.ic_check else 0
-    setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0)
+/** How sure a date is, in the three steps that the calendar shows. The reason behind it is in [Certainty.reason]. */
+enum class Status(val title: Int, val words: Int, val dot: Int, val text: Int, val fill: Int) {
+    CONFIRMED(
+        R.string.confirmed, R.string.status_confirmed_words,
+        R.color.status_confirmed, R.color.status_confirmed_text, R.color.status_confirmed_fill,
+    ),
+    PREDICTED(
+        R.string.predicted, R.string.status_predicted_words,
+        R.color.status_predicted, R.color.status_predicted_text, R.color.status_predicted_fill,
+    ),
+    PROVISIONAL(
+        R.string.provisional, R.string.status_provisional_words,
+        R.color.status_provisional, R.color.status_provisional_text, R.color.status_provisional_fill,
+    ),
 }
+
+/** Only what an authority announced, or for a region a recorded sighting, is ever confirmed. */
+val Certainty.status: Status
+    get() = when (this) {
+        Certainty.CONFIRMED -> Status.CONFIRMED
+        Certainty.PREDICTED -> Status.PREDICTED
+        Certainty.SET_BY_PERSON, Certainty.PRINTED, Certainty.CALCULATED, Certainty.UMM_AL_QURA -> Status.PROVISIONAL
+    }
+
+/** A sentence or two on where the date comes from. */
+val Certainty.reason: Int
+    get() = when (this) {
+        Certainty.CONFIRMED -> R.string.status_confirmed_words
+        Certainty.PREDICTED -> R.string.status_predicted_words
+        Certainty.SET_BY_PERSON -> R.string.reason_set_by_you
+        Certainty.PRINTED -> R.string.reason_printed
+        Certainty.CALCULATED -> R.string.reason_calculated
+        Certainty.UMM_AL_QURA -> R.string.reason_far_away
+    }
+
+/** Marks a date as confirmed, predicted or provisional. */
+fun TextView.showCertainty(certainty: Certainty) = showStatus(certainty.status)
+
+/** A label with a dot, so that it is never mistaken for the rings that mark months. */
+fun TextView.showStatus(status: Status) {
+    setText(status.title)
+    setTextColor(context.getColor(status.text))
+    setBackgroundResource(R.drawable.bg_status)
+    background.mutate().setTint(context.getColor(status.fill))
+    val dot = context.getDrawable(R.drawable.bg_circle)!!.mutate().apply {
+        setTint(context.getColor(status.dot))
+        val size = (textSize * DOT_SIZE).toInt()
+        setBounds(0, 0, size, size)
+    }
+    setCompoundDrawablesRelative(dot, null, null, null)
+}
+
+private const val DOT_SIZE = 0.7f

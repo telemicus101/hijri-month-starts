@@ -24,6 +24,9 @@ class MonthPagerView(context: Context, attrs: AttributeSet?) : ViewGroup(context
     var onPageChanged: (Int) -> Unit = {}
     var onDayClick: (LocalDate) -> Unit = {}
 
+    /** Called when a finger rests on a day. */
+    var onDayLongClick: (LocalDate) -> Unit = {}
+
     /** The number of the current page in the model. */
     var page = 0
         private set
@@ -34,7 +37,7 @@ class MonthPagerView(context: Context, attrs: AttributeSet?) : ViewGroup(context
     private val pages: MutableList<MonthGridView> = run {
         val text = DateText(context)
         val palette = DayPalette(context)
-        MutableList(3) { MonthGridView(context, text, palette) { onDayClick(it) }.also(::addView) }
+        MutableList(3) { MonthGridView(context, text, palette, { onDayClick(it) }, ::holdDay).also(::addView) }
     }
 
     /** How far the pages have moved towards the next month: -1 is the previous month, 1 is the next. */
@@ -50,6 +53,9 @@ class MonthPagerView(context: Context, attrs: AttributeSet?) : ViewGroup(context
     private var downY = 0f
     private var dragStart = 0f
     private var dragging = false
+
+    /** True after a finger rested on a day, until it is lifted. What opened then must not move with the finger. */
+    private var isHeld = false
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private val flingSpeed = FLING_DP_PER_SECOND * resources.displayMetrics.density
 
@@ -166,12 +172,18 @@ class MonthPagerView(context: Context, attrs: AttributeSet?) : ViewGroup(context
 
     // Touch
 
+    private fun holdDay(date: LocalDate) {
+        isHeld = true
+        parent.requestDisallowInterceptTouchEvent(true)
+        onDayLongClick(date)
+    }
+
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> startTouch(event)
             MotionEvent.ACTION_MOVE -> {
                 val dx = abs(event.x - downX)
-                if (!dragging && dx > touchSlop && dx > abs(event.y - downY)) startDrag(event)
+                if (!dragging && !isHeld && dx > touchSlop && dx > abs(event.y - downY)) startDrag(event)
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> endTouch()
         }
@@ -184,7 +196,7 @@ class MonthPagerView(context: Context, attrs: AttributeSet?) : ViewGroup(context
         velocityTracker?.addMovement(event)
         when (event.actionMasked) {
             MotionEvent.ACTION_MOVE -> {
-                if (!dragging && abs(event.x - downX) > touchSlop) startDrag(event)
+                if (!dragging && !isHeld && abs(event.x - downX) > touchSlop) startDrag(event)
                 if (dragging) drag(event)
             }
             MotionEvent.ACTION_UP -> {
@@ -204,6 +216,7 @@ class MonthPagerView(context: Context, attrs: AttributeSet?) : ViewGroup(context
 
     private fun startTouch(event: MotionEvent) {
         finishAnimation()
+        isHeld = false
         downX = event.x
         downY = event.y
         velocityTracker?.recycle()

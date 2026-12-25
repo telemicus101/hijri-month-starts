@@ -18,7 +18,11 @@ class DayCellView(context: Context) : View(context) {
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = dp(2f)
-        color = context.getColor(R.color.primary)
+        color = context.getColor(R.color.tertiary)
+    }
+    private val markLine = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = dp(MARK_WIDTH)
     }
     private val mainText = textPaint(16.5f)
     private val otherText = textPaint(10f).apply { typeface = Typeface.DEFAULT_BOLD }
@@ -26,17 +30,21 @@ class DayCellView(context: Context) : View(context) {
     private var main = ""
     private var other = ""
     private var colors: DayColors? = null
+    private var mark: MonthMark? = null
+    private var hijriIsMain = false
 
     init {
         setBackgroundResource(R.drawable.ripple_day)
     }
 
     /** [main] is the big number, and [other] is the date in the other calendar, in the small circle. */
-    fun bind(main: String, other: String, colors: DayColors, outlineColor: Int) {
+    fun bind(main: String, other: String, colors: DayColors, outlineColor: Int, mark: MonthMark?, hijriIsMain: Boolean) {
         this.main = main
         this.other = other
         this.colors = colors
         outline.color = outlineColor
+        this.mark = mark
+        this.hijriIsMain = hijriIsMain
         invalidate()
     }
 
@@ -55,6 +63,12 @@ class DayCellView(context: Context) : View(context) {
             canvas.drawCircle(badgeX, badgeY, badgeRadius, outline)
         }
         drawNumber(canvas, other, colors.other, otherText, badgeX, badgeY, badgeRadius)
+        mark?.let {
+            markLine.color = it.line
+            // Around the Hijri date, whichever of the two that is. Inside the ring of the selected day, so that both are seen.
+            if (!hijriIsMain) canvas.drawCircle(badgeX, badgeY, badgeRadius, markLine)
+            else canvas.drawCircle(centerX, centerY, if (isSelected) dp(13f) else dp(16f), markLine)
+        }
     }
 
     private fun drawNumber(
@@ -76,4 +90,8 @@ class DayCellView(context: Context) : View(context) {
     }
 
     private fun dp(value: Float) = value * resources.displayMetrics.density
+
+    private companion object {
+        const val MARK_WIDTH = 1.2f
+    }
 }

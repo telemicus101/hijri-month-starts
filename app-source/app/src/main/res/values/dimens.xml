@@ -6,4 +6,7 @@
     <dimen name="content_top">16dp</dimen>
     <dimen name="card_corner">4dp</dimen>
     <dimen name="chip_space">8dp</dimen>
+    <dimen name="label_overlap">24dp</dimen>
+    <!-- How far above the greeting under the Moon a tap still counts for it. -->
+    <dimen name="greeting_reach">12dp</dimen>
 </resources>

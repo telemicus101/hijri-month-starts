@@ -24,37 +24,214 @@
             android:paddingTop="@dimen/content_top"
             android:paddingBottom="16dp">
 
+            <LinearLayout
+                style="@style/Tabs"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/to_hijri"
+                    style="@style/SwitchTab"
+                    android:text="@string/to_hijri" />
+
+                <TextView
+                    android:id="@+id/to_gregorian"
+                    style="@style/SwitchTab"
+                    android:text="@string/to_gregorian" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
+
+                <LinearLayout
+                    android:id="@+id/boxes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="60dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ChoiceLabel"
+                            android:labelFor="@+id/day"
+                            android:text="@string/day" />
+
+                        <EditText
+                            android:id="@id/day"
+                            style="@style/NumberBox"
+                            android:imeOptions="actionNext"
+                            android:inputType="number"
+                            android:maxLength="2" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ChoiceLabel"
+                            android:labelFor="@+id/month"
+                            android:text="@string/month" />
+
+                        <FrameLayout style="@style/DateBox">
+
+                            <Spinner
+                                android:id="@id/month"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@null"
+                                android:minHeight="52dp"
+                                android:popupBackground="@color/surface"
+                                android:saveEnabled="false" />
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center_vertical|end"
+                                android:layout_marginEnd="6dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_down"
+                                android:tint="@color/primary" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="82dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ChoiceLabel"
+                            android:labelFor="@+id/year"
+                            android:text="@string/year" />
+
+                        <EditText
+                            android:id="@id/year"
+                            style="@style/NumberBox"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLength="4" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <app.hijricalendar.converter.WrappingRow
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp">
+
+                    <TextView
+                        android:id="@+id/quick_today"
+                        style="@style/QuickDate"
+                        android:text="@string/today" />
+
+                    <TextView
+                        android:id="@+id/quick_tomorrow"
+                        style="@style/QuickDate"
+                        android:text="@string/tomorrow" />
+
+                    <TextView
+                        android:id="@+id/quick_ramadan"
+                        style="@style/QuickDate"
+                        android:text="@string/next_ramadan" />
+
+                    <TextView
+                        android:id="@+id/quick_eid_al_fitr"
+                        style="@style/QuickDate"
+                        android:text="@string/next_eid_al_fitr" />
+
+                    <TextView
+                        android:id="@+id/quick_eid_al_adha"
+                        style="@style/QuickDate"
+                        android:text="@string/next_eid_al_adha" />
+                </app.hijricalendar.converter.WrappingRow>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_answer"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="18dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/answer_label"
+                        style="@style/AnswerText" />
+
+                    <TextView
+                        android:id="@+id/answer"
+                        style="@style/AnswerText"
+                        android:fontFamily="@font/amiri"
+                        android:textColor="@color/moon_lit"
+                        android:textIsSelectable="true"
+                        android:textSize="30sp" />
+
+                    <TextView
+                        android:id="@+id/answer_detail"
+                        style="@style/AnswerText"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/answer_buttons"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/copy"
+                        style="@style/AnswerButton">
+
+                        <TextView
+                            style="@style/AnswerWord"
+                            android:drawableStart="@drawable/ic_copy"
+                            android:text="@string/copy" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/share"
+                        style="@style/AnswerButton"
+                        android:layout_marginStart="10dp">
+
+                        <TextView
+                            style="@style/AnswerWord"
+                            android:drawableStart="@drawable/ic_share"
+                            android:text="@string/share" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/answer_month"
+                style="@style/SpecialMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="-12dp" />
+
             <LinearLayout style="@style/Card">
-
-                <LinearLayout
-                    android:id="@+id/gregorian_row"
-                    style="@style/ChoiceRow">
-
-                    <TextView
-                        style="@style/ChoiceLabel"
-                        android:text="@string/gregorian_date" />
-
-                    <TextView
-                        android:id="@+id/gregorian"
-                        style="@style/ChoiceValue" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/hijri_row"
-                    style="@style/ChoiceRow">
-
-                    <TextView
-                        style="@style/ChoiceLabel"
-                        android:text="@string/hijri_date" />
-
-                    <TextView
-                        android:id="@+id/hijri"
-                        style="@style/ChoiceValue" />
-                </LinearLayout>
 
                 <CheckBox
                     android:id="@+id/after_sunset"
                     style="@style/Choice"
+                    android:saveEnabled="false"
                     android:text="@string/after_sunset" />
 
                 <TextView

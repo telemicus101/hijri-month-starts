@@ -36,6 +36,14 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/special_month"
+                    style="@style/SpecialMonth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="-12dp" />
+
+                <TextView
                     android:id="@+id/differs"
                     style="@style/ChoiceLabel"
                     android:layout_marginHorizontal="16dp"

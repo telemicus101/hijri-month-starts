@@ -1,18 +1,25 @@
 package app.hijricalendar.home
 
 import android.app.Activity
+import android.text.TextUtils
 import android.view.View
 import android.widget.TextView
 import app.hijricalendar.R
 import app.hijricalendar.calendar.CalendarDay
 import app.hijricalendar.calendar.DateText
+import app.hijricalendar.calendar.reference
 import app.hijricalendar.calendar.title
 import app.hijricalendar.data.ObservingPlace
 import app.hijricalendar.data.Settings
+import app.hijricalendar.hijri.HijriEvent
+import app.hijricalendar.hijri.SpecialMonth
+import app.hijricalendar.months.showMonth
 import app.hijricalendar.moon.CrescentSky
 import app.hijricalendar.moon.Evenings
+import app.hijricalendar.reason
 import app.hijricalendar.sections.Sheet
 import app.hijricalendar.showCertainty
+import app.hijricalendar.sighting.MethodText
 import app.hijricalendar.sighting.fullName
 import app.hijricalendar.sighting.label
 import app.hijricalendar.sighting.showOutcome
@@ -25,15 +32,24 @@ class DaySheet(
     today: LocalDate,
     place: ObservingPlace,
     private val text: DateText,
+    showsDetails: Boolean = false,
 ) : Sheet(activity, R.layout.sheet_day) {
     val date: LocalDate = day.date
+    var showsDetails = showsDetails
+        private set
 
     init {
         val resources = activity.resources
         findViewById<TextView>(R.id.day_hijri).text = text.hijri(day.hijri)
         findViewById<TextView>(R.id.day_gregorian).text =
             resources.getString(R.string.date_and_distance, text.full(day.date), text.distanceInSentence(today, day.date))
-        findViewById<TextView>(R.id.day_certainty).showCertainty(day.certainty)
+        findViewById<TextView>(R.id.day_certainty).apply {
+            showCertainty(day.certainty)
+            contentDescription = resources.getString(R.string.status_and_meaning, text)
+        }
+        // The label is lower than a finger, so the room around it belongs to it too.
+        findViewById<View>(R.id.day_certainty_area).setOnClickListener { StatusSheet(activity).show() }
+        findViewById<TextView>(R.id.day_special_month).showMonth(activity, day.hijri.month)
         findViewById<View>(R.id.close).setOnClickListener { dismiss() }
 
         val next = text.hijriMonthName(day.hijri.month + 1)
@@ -46,7 +62,39 @@ class DaySheet(
             visibility = if (lines.isEmpty()) View.GONE else View.VISIBLE
             this.text = lines.joinToString("\n")
         }
+        fillDetails(day)
+        showDetails()
+        findViewById<View>(R.id.toggle_details).setOnClickListener {
+            this.showsDetails = !this.showsDetails
+            showDetails()
+        }
         showMoon(day, place)
+    }
+
+    private fun fillDetails(day: CalendarDay) {
+        findViewById<TextView>(R.id.detail_month).text = activity.getString(
+            R.string.detail_month_words, text.dayNumber(day.hijri.month.number), text.dayNumber(day.hijri.day),
+        )
+        findViewById<TextView>(R.id.detail_method).text = MethodText(activity).title()
+        findViewById<TextView>(R.id.detail_status).setText(day.certainty.reason)
+
+        val ofMonth = when (SpecialMonth.of(day.hijri.month)) {
+            SpecialMonth.SACRED -> R.string.sacred_reference
+            // The first day already says it.
+            SpecialMonth.RAMADAN -> R.string.ramadan_reference.takeIf { HijriEvent.RAMADAN_START !in day.events }
+            null -> null
+        }
+        val references = (day.events.map { it.reference } + listOfNotNull(ofMonth)).map(activity::getText)
+        findViewById<View>(R.id.references).visibility = if (references.isEmpty()) View.GONE else View.VISIBLE
+        findViewById<TextView>(R.id.detail_references).text = references.reduceOrNull { all, next -> TextUtils.concat(all, "\n\n", next) }
+    }
+
+    private fun showDetails() {
+        findViewById<View>(R.id.details).visibility = if (showsDetails) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.toggle_details).apply {
+            setText(if (showsDetails) R.string.fewer_details else R.string.more_details)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (showsDetails) R.drawable.ic_up else R.drawable.ic_down, 0)
+        }
     }
 
     private fun showMoon(day: CalendarDay, place: ObservingPlace) {
