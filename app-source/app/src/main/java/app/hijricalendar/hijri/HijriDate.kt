@@ -22,6 +22,7 @@ data class HijriMonth(val year: Int, val number: Int) : Comparable<HijriMonth> {
         const val SHABAN = 8
         const val RAMADAN = 9
         const val SHAWWAL = 10
+        const val DHU_AL_QADA = 11
         const val DHU_AL_HIJJA = 12
     }
 }

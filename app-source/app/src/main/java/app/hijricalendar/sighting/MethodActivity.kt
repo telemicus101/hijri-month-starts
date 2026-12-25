@@ -28,6 +28,7 @@ import app.hijricalendar.hijri.Sighting
 import app.hijricalendar.hijri.SightingRule
 import app.hijricalendar.hijri.UmmAlQuraTable
 import app.hijricalendar.labels
+import app.hijricalendar.months.withMonthSign
 import app.hijricalendar.moon.VisibilityModel
 import app.hijricalendar.reminders.Reminders
 import app.hijricalendar.showCertainty
@@ -112,7 +113,7 @@ class MethodActivity : SightingScreen(R.layout.activity_method) {
 
     private fun showMonth(newMonth: HijriMonth) {
         month = newMonth.coerceIn(firstMonth, lastMonth)
-        findViewById<TextView>(R.id.month).text = dates.hijriMonth(month)
+        findViewById<TextView>(R.id.month).apply { text = withMonthSign(dates.hijriMonth(month), month, textSize) }
         findViewById<View>(R.id.previous).isEnabled = month > firstMonth
         findViewById<View>(R.id.next).isEnabled = month < lastMonth
         val number = ++request

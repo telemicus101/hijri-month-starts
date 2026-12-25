@@ -150,7 +150,7 @@ class MethodAndLogTest {
             assertEquals(method == MonthMethod.AUTHORITY, card.findViewById<RadioButton>(R.id.name).isChecked)
         }
         activity.findViewById<View>(R.id.next).performClick()
-        await { activity.textOf(R.id.month) == dates.hijriMonth(nextMonth + 1) }
+        await { activity.textOf(R.id.month).trim() == dates.hijriMonth(nextMonth + 1) }
     }
 
     @Test

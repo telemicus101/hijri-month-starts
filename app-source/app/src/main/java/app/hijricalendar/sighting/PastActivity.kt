@@ -30,6 +30,7 @@ import app.hijricalendar.hijri.Sighting
 import app.hijricalendar.hijri.SightingRule
 import app.hijricalendar.hijri.UmmAlQuraTable
 import app.hijricalendar.labels
+import app.hijricalendar.months.withMonthSign
 import app.hijricalendar.moon.CrescentSky
 import app.hijricalendar.moon.Evenings
 import app.hijricalendar.moon.Sky
@@ -122,7 +123,7 @@ class PastActivity : SightingScreen(R.layout.activity_past) {
     }
 
     override fun show() {
-        findViewById<TextView>(R.id.month).text = dates.hijriMonth(month)
+        findViewById<TextView>(R.id.month).apply { text = withMonthSign(dates.hijriMonth(month), month, textSize) }
         findViewById<View>(R.id.previous).isEnabled = month > firstMonth
         findViewById<View>(R.id.next).isEnabled = month < lastMonth
         val newMoon = newMoonOf(month)

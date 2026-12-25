@@ -23,6 +23,7 @@ import app.hijricalendar.sections.showSections
 import app.hijricalendar.useToolbar
 import app.hijricalendar.label
 import app.hijricalendar.labels
+import app.hijricalendar.months.withMonthSign
 import app.hijricalendar.showCertainty
 import app.hijricalendar.sighting.MethodActivity
 import app.hijricalendar.sighting.openPage
@@ -102,7 +103,7 @@ class MoonActivity : Screen() {
 
     private fun showMonth(newMonth: HijriMonth) {
         month = newMonth.coerceIn(firstMonth, lastMonth)
-        findViewById<TextView>(R.id.month).text = text.hijriMonth(month)
+        findViewById<TextView>(R.id.month).apply { text = withMonthSign(this@MoonActivity.text.hijriMonth(month), month, textSize) }
         findViewById<View>(R.id.previous).isEnabled = month > firstMonth
         findViewById<View>(R.id.next).isEnabled = month < lastMonth
         val cards = findViewById<LinearLayout>(R.id.countries)

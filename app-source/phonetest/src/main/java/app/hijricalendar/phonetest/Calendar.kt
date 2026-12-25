@@ -7,13 +7,23 @@ import java.util.regex.Pattern
 object Calendar {
     private fun days(): List<String> = Phone.waitFor("the days of the month") {
         val pager = Phone.device.findObject(Phone.id("pager")) ?: return@waitFor null
-        pager.findObjects(By.desc(Pattern.compile(".*\\d{4}.*"))).mapNotNull { it.contentDescription }
+        // Before 2.9 the days did not say which kind of month they are in.
+        pager.findObjects(By.desc(Pattern.compile(".*\\d{4}.*"))).mapNotNull { it.contentDescription?.replace(KIND_OF_MONTH, "") }
             .takeIf { it.size >= 28 }
     }
 
+    private val KIND_OF_MONTH = Regex(", (Sacred Month|Ramadan)(?=,|$)")
+
     /** Confirmed, predicted and so on, as far as the list of events shows them. */
-    private fun marks(): List<String> = Phone.waitFor("the list of events") {
-        Phone.device.findObjects(Phone.id("certainty")).mapNotNull { it.text }.distinct().takeIf { it.isNotEmpty() }
+    private fun marks(): List<String> {
+        // Six weeks and two labels can leave the list below the edge of the screen.
+        val isScrolled = !Phone.has(Phone.id("certainty"))
+        if (isScrolled) Phone.scrollTo(Phone.id("certainty"))
+        val marks = Phone.waitFor("the list of events") {
+            Phone.device.findObjects(Phone.id("certainty")).mapNotNull { it.text }.distinct().takeIf { it.isNotEmpty() }
+        }
+        if (isScrolled) Phone.scrollToTop()
+        return marks
     }
 
     fun follows(): String = Phone.waitFor("what the calendar follows") {

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <TextView
+        android:id="@+id/section_title"
+        style="@style/FoldTitle"
+        android:minHeight="48dp"
+        android:paddingHorizontal="0dp"
+        android:textColor="@color/primary"
+        android:textSize="15sp" />
+
+    <!-- The sign for "peace be upon him" is taller than the letters, and must not push its line away from the others. -->
+    <TextView
+        android:id="@+id/section_words"
+        style="@style/ChoiceLabel"
+        android:fallbackLineSpacing="false"
+        android:lineSpacingExtra="3dp"
+        android:paddingBottom="14dp" />
+</LinearLayout>

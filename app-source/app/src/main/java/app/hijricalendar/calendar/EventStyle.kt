@@ -33,6 +33,30 @@ val HijriEvent.style: EventStyle
         FIRST_OF_MONTH -> EventStyle.REGULAR
     }
 
+/** Where the Qur'an or the hadith speaks of the day, with the source first. It is a summary and not a translation. */
+val HijriEvent.reference: Int
+    get() = when (this) {
+        ISLAMIC_NEW_YEAR -> R.string.source_new_year
+        TASUA -> R.string.source_tasua
+        ASHURA -> R.string.source_ashura
+        MAWLID -> R.string.source_mawlid
+        ISRA_MIRAJ -> R.string.source_isra_miraj
+        MID_SHABAN -> R.string.source_mid_shaban
+        RAMADAN_START -> R.string.source_ramadan
+        LAST_TEN_NIGHTS -> R.string.source_last_ten_nights
+        LAYLAT_AL_QADR -> R.string.source_laylat_al_qadr
+        EID_AL_FITR -> R.string.source_eid_al_fitr
+        SIX_DAYS_OF_SHAWWAL -> R.string.source_six_days
+        TEN_DAYS_OF_DHU_AL_HIJJA -> R.string.source_ten_days
+        HAJJ_BEGINS -> R.string.source_hajj
+        DAY_OF_ARAFAH -> R.string.source_arafah
+        ARAFAH_FASTING -> R.string.source_arafah_fasting
+        EID_AL_ADHA -> R.string.source_eid_al_adha
+        TASHREEQ -> R.string.source_tashreeq
+        WHITE_DAY -> R.string.source_white_days
+        FIRST_OF_MONTH -> R.string.source_new_month
+    }
+
 fun HijriEvent.title(resources: Resources, date: HijriDate, text: DateText): String = when (this) {
     ISLAMIC_NEW_YEAR -> resources.getString(R.string.event_islamic_new_year, text.year(date.month.year))
     EID_AL_FITR -> resources.getString(R.string.event_eid_al_fitr, text.year(date.month.year))

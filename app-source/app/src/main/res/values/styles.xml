@@ -184,7 +184,7 @@
         <item name="android:paddingVertical">2dp</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:drawablePadding">2dp</item>
+        <item name="android:drawablePadding">5dp</item>
         <item name="android:gravity">center_vertical</item>
     </style>
 
@@ -317,6 +317,68 @@
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+    <!-- The date converter -->
+    <style name="DateBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/bg_box</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+    <style name="NumberBox" parent="DateBox">
+        <item name="android:importantForAutofill">no</item>
+        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="android:selectAllOnFocus">true</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+    <style name="QuickDate">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_quick_date</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:textColor">@color/on_secondary_container</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <!-- Dark on cream, to stand out from the dusk behind them -->
+    <style name="AnswerButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_answer_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingVertical">6dp</item>
+    </style>
+    <style name="AnswerWord">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:drawableTint">@color/on_moon</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/on_moon</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="AnswerText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:textColor">@color/night_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="SwitchTab" parent="Tab">
+        <item name="android:background">@drawable/bg_switch</item>
+        <item name="android:textColor">@color/choice_text</item>
+    </style>
     <style name="BigNumberBox">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -350,6 +412,44 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:baselineAligned">false</item>
         <item name="android:orientation">horizontal</item>
+    </style>
+    <!-- The label of a Sacred Month or Ramadan. Its colours are set in code. See SpecialMonths.kt. -->
+    <style name="SpecialMonth">
+        <item name="android:background">?android:selectableItemBackground</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- One of the numbers under the arc of the Moon. See MoonNumbers.kt. -->
+    <style name="MoonNumber">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="MoonNumberLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/night_text</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="MoonNumberValue" parent="MoonNumberLabel">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- The heading of a source, or of a part of a day's details -->
+    <style name="SourceTitle" parent="ChoiceLabel">
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:layout_marginBottom">2dp</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textStyle">bold</item>
     </style>
     <style name="MonthTitle">
         <item name="android:fontFamily">@font/amiri</item>

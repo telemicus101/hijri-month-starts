@@ -13,12 +13,17 @@ Natural Earth's (public domain), packed by `tools/world.py`. `tools/heights.py` 
 - Shows a month with both dates on every day, and a list of the Sunni festivals and fasting days.
 - Follows Morocco, Saudi Arabia, Egypt, Indonesia, the UK (Wifaqul Ulama), or the whole Eastern Hemisphere
   (a sighting anywhere in Europe, Africa, Asia or Oceania). Each month is marked **Confirmed** (announced,
-  or for the region a recorded sighting, with a link to the source), **Official calendar** (printed Umm al-Qura date) or **Predicted**.
+  or for the region a recorded sighting, with a link to the source), **Predicted** (from the Moon's position) or **Provisional**
+  (from a printed calendar or a calculation, or set by you). A tapped day says which of these it is.
+- Marks the four Sacred Months with a thin gold ring around the Hijri date, and Ramadan, which is not one of them, with a green one.
+  Burgundy is only today and the selected day, and violet is an occasion. A tap on the label of the month tells about it.
+- Says of every occasion where the Qur'an or the hadith speaks of it, as a summary and with the number to look it up by.
+- Shows how much of the Moon is lit, the day of its cycle and its next main phase, for today or the selected day.
 - Can put Hijri first: whole Hijri months, with the Gregorian dates in the small circles.
 - Lets you set when a month begins, for example after hearing it at the mosque. On the 29th evening it can
-  ask you, with two buttons. What you set is marked **Set by you** and can be undone.
+  ask you, with two buttons. What you set is marked **Provisional** and can be undone.
 - Shows any month from 1884 to 2076. Around today it follows the chosen country or method, and further away the printed Umm al-Qura calendar, marked as such.
-- Converts dates between the calendars, and shows when a birthday or anniversary next falls.
+- Converts dates between the calendars as they are typed, copies or shares the answer, and shows when a birthday or anniversary next falls.
 - Shows **the year ahead**: the next Ramadan, Eids and Hajj, and when each of the next 12 months begins. It can be shared as text or PDF.
 - Adds the dates that you choose to a calendar of the phone, marked as predicted until they are confirmed, and corrects them there.
 - Can remind you the evening before Ramadan, the Eids, the white days, Ashura and Arafah, and tell you
@@ -34,7 +39,7 @@ Natural Earth's (public domain), packed by `tools/world.py`. `tools/heights.py` 
 - Lists the new moons of any year from 1800 to 2199 with the first evening on which the crescent is expected to be seen by eye.
 - Compares ways to begin a month side by side: a country's authority, local, regional or global sighting, a published
   calendar (Umm al-Qura, or the Global Hijri Calendar), or your own limits. The calendar can follow any of them, and
-  either waits for confirmation or marks its dates **Calculated**.
+  either waits for confirmation or marks its dates **Provisional**.
 - Shows **past sightings**: for every month since Muharram 1419 what the models work out, for months since Dhu al-Qa'da 1430
   also what was reported to the Islamic Crescents' Observation Project (ICOP), and where the month officially began on which day.
   A button fetches the reports of newer months.
@@ -57,7 +62,7 @@ Three files hold other people's data, and there is no permission to publish them
 | `app/src/test/resources/yallop-1997-table-4.csv` | Yallop's Table 4, whose rights HM Nautical Almanac Office reserves |
 | `app/src/test/resources/odeh-2004-table-6.csv` | Odeh's Table VI |
 
-The tests that need them are skipped. With the three files in place, all of them run. The finished app, `Ahilla-2.8.apk`, has the reports.
+The tests that need them are skipped. With the three files in place, all of them run. The finished app, `Ahilla-2.10.apk`, has the reports.
 The key that signs the releases is not here either.
 
 ## Build it
@@ -126,7 +131,14 @@ Everything is under `app/src/main/java/app/hijricalendar/`.
 | The year ahead | `hijri/YearAhead.kt`, `year/YearActivity.kt` |
 | Dates in the phone's calendar: which, and what they say | `export/CalendarEntries.kt`, `export/CalendarCopy.kt` |
 | Reading and writing the phone's calendars | `export/PhoneCalendars.kt` |
-| The date converter | `converter/DateConverter.kt` |
+| The date converter | `converter/DateConverter.kt`, and what counts as a date in `converter/TypedDate.kt` |
+| Which months are marked | `hijri/SpecialMonth.kt`, `months/SpecialMonths.kt` |
+| What is said about each of the twelve months | `res/values/months.xml`, `months/MonthInfo.kt`, `months/MonthDrawer.kt`. Look a source up in the book itself before adding it |
+| The greeting under the Moon | `months/Greeting.kt` |
+| Confirmed, Predicted and Provisional, and the reasons behind them | `Status` and `Certainty.reason` in `Labels.kt` |
+| The source of an occasion | `HijriEvent.reference` in `calendar/EventStyle.kt`. Check a source in the book itself before adding it |
+| The colours and rings of the days, and the line that explains them | `calendar/DayColors.kt`, `calendar/DayCellView.kt`, `calendar/LegendView.kt` |
+| The numbers under the arc of the Moon | `home/MoonNumbers.kt` |
 | Colours, for light and dark | `res/values/colors.xml`, `res/values-night/colors.xml` |
 | The address the announced dates come from | `res/values/config.xml` |
 

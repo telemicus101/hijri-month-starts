@@ -4,8 +4,13 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import app.hijricalendar.R
+import app.hijricalendar.hijri.SpecialMonth
+import app.hijricalendar.months.look
 import java.time.LocalDate
 
 /** One month as rows of seven days. The 42 cells are created once and reused for every month. */
@@ -14,9 +19,22 @@ class MonthGridView(
     private val text: DateText,
     private val palette: DayPalette,
     private val onDayClick: (LocalDate) -> Unit,
+    private val onDayLongClick: (LocalDate) -> Unit,
 ) : ViewGroup(context) {
 
-    private val cells = List(MAX_WEEKS * DAYS) { DayCellView(context).also(::addView) }
+    private val cells = List(MAX_WEEKS * DAYS) {
+        DayCellView(context).also { cell ->
+            addView(cell)
+            // Screen readers say what holding a day does.
+            val action = AccessibilityAction(AccessibilityAction.ACTION_LONG_CLICK.id, resources.getString(R.string.more_details))
+            cell.accessibilityDelegate = object : AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.addAction(action)
+                }
+            }
+        }
+    }
     private val rowHeight = resources.getDimensionPixelSize(R.dimen.day_height)
 
     /** Goes around the first days of a month of the other calendar, to show where it takes over. */
@@ -26,6 +44,7 @@ class MonthGridView(
         color = palette.monthLine
     }
     private val monthLinePath = Path()
+
     private var monthChanges = emptyList<Int>()
 
     var page: CalendarPage? = null
@@ -52,17 +71,24 @@ class MonthGridView(
             cell.bind(
                 main = if (model.hijriFirst) hijri else gregorian,
                 other = if (model.hijriFirst) gregorian else hijri,
-                colors = palette.colorsFor(day, isToday, isSelected),
+                colors = palette.colorsFor(day, isToday, isSelected, model.hijriFirst),
                 outlineColor = palette.outline,
+                mark = palette.markOf(day),
+                hijriIsMain = model.hijriFirst,
             )
             cell.isSelected = isSelected
             cell.contentDescription = buildList {
                 if (isToday) add(resources.getString(R.string.today))
                 val dates = listOf(text.full(day.date), text.hijri(day.hijri))
                 addAll(if (model.hijriFirst) dates.reversed() else dates)
+                SpecialMonth.of(day.hijri.month)?.let { add(resources.getString(it.look.name)) }
                 day.events.forEach { add(it.title(resources, day.hijri, text)) }
             }.joinToString()
             cell.setOnClickListener { onDayClick(day.date) }
+            cell.setOnLongClickListener {
+                onDayLongClick(day.date)
+                true
+            }
         }
     }
 

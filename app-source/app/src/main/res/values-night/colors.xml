@@ -17,6 +17,12 @@
     <color name="event_text">#F59BB0</color>
 
     <color name="night_sky">#1A1026</color>
+    <color name="sacred">#B08F4C</color>
+    <color name="sacred_text">#E2C27C</color>
+    <color name="sacred_tint">#262019</color>
+    <color name="ramadan">#48987A</color>
+    <color name="ramadan_text">#86D3B5</color>
+    <color name="ramadan_tint">#182724</color>
     <color name="confirmed">#CDB3DE</color>
     <color name="predicted">#F0B57E</color>
     <color name="day_outline">#6B5C78</color>
@@ -24,6 +30,21 @@
     <color name="divider">#3A2C47</color>
     <color name="dusk_middle">#351D3D</color>
     <color name="dusk_low">#64304A</color>
+    <color name="legend">#2A1F35</color>
+    <color name="occasion">#6B5196</color>
+    <color name="occasion_pale">#3B2D55</color>
+    <color name="on_occasion">#F3ECFC</color>
+    <color name="occasion_text">#C9B0EC</color>
+    <color name="month_line">#8CC9B0EC</color>
+    <color name="status_confirmed">#6CBF6F</color>
+    <color name="status_confirmed_text">#A5DBA6</color>
+    <color name="status_confirmed_fill">#1B2D1D</color>
+    <color name="status_predicted">#E59A4C</color>
+    <color name="status_predicted_text">#F3BE86</color>
+    <color name="status_predicted_fill">#36240F</color>
+    <color name="status_provisional">#A19BAA</color>
+    <color name="status_provisional_text">#CBC6D2</color>
+    <color name="status_provisional_fill">#2C2833</color>
     <color name="tabs">#33253F</color>
     <color name="looking_dark">#6B4A80</color>
 </resources>

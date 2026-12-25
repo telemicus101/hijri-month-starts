@@ -9,6 +9,7 @@ import app.hijricalendar.calendar.CalendarModel
 import app.hijricalendar.calendar.DateText
 import app.hijricalendar.hijri.HijriMonth
 import app.hijricalendar.hijri.UmmAlQuraTable
+import app.hijricalendar.months.withMonthSign
 import app.hijricalendar.sections.Sheet
 import java.time.LocalDate
 import java.time.YearMonth
@@ -75,7 +76,9 @@ class MonthSheet(
         findViewById<View>(R.id.previous_year).isEnabled = year > years.first
         findViewById<View>(R.id.next_year).isEnabled = year < years.last
         for (number in 1..12) (months.getChildAt(number - 1) as TextView).apply {
-            text = if (isHijri) this@MonthSheet.text.hijriMonthNames[number - 1] else this@MonthSheet.text.gregorianMonthName(number)
+            val names = this@MonthSheet.text
+            text = if (isHijri) HijriMonth(year, number).let { activity.withMonthSign(names.hijriMonthName(it), it, textSize) }
+            else names.gregorianMonthName(number)
             isSelected = if (isHijri) shownHijri == HijriMonth(year, number) else shown == YearMonth.of(year, number)
         }
     }

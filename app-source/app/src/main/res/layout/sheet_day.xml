@@ -28,19 +28,97 @@
         style="@style/ChoiceLabel" />
 
     <TextView
-        android:id="@+id/day_certainty"
-        style="@style/Certainty"
+        android:id="@+id/day_special_month"
+        style="@style/SpecialMonth"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" />
+        android:layout_marginStart="-8dp"
+        android:layout_marginBottom="-12dp" />
+
+    <!-- Says what the label means when tapped -->
+    <FrameLayout
+        android:id="@+id/day_certainty_area"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?android:selectableItemBackground"
+        android:minHeight="48dp">
+
+        <TextView
+            android:id="@+id/day_certainty"
+            style="@style/Certainty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/day_about"
         style="@style/ChoiceLabel"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="4dp"
         android:lineSpacingExtra="3dp"
-        android:textColor="@color/event_text"
+        android:textColor="@color/occasion_text"
         android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/toggle_details"
+        style="@style/SheetButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:drawablePadding="6dp"
+        android:drawableTint="@color/primary"
+        android:text="@string/more_details" />
+
+    <LinearLayout
+        android:id="@+id/details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/SourceTitle"
+            android:text="@string/detail_month" />
+
+        <TextView
+            android:id="@+id/detail_month"
+            style="@style/ChoiceLabel"
+            android:lineSpacingExtra="2dp" />
+
+        <TextView
+            style="@style/SourceTitle"
+            android:text="@string/detail_method" />
+
+        <TextView
+            android:id="@+id/detail_method"
+            style="@style/ChoiceLabel"
+            android:lineSpacingExtra="2dp" />
+
+        <TextView
+            style="@style/SourceTitle"
+            android:text="@string/detail_status" />
+
+        <TextView
+            android:id="@+id/detail_status"
+            style="@style/ChoiceLabel"
+            android:lineSpacingExtra="2dp" />
+
+        <LinearLayout
+            android:id="@+id/references"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SourceTitle"
+                android:text="@string/detail_references" />
+
+            <TextView
+                android:id="@+id/detail_references"
+                style="@style/ChoiceLabel"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"

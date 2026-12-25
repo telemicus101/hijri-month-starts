@@ -16,6 +16,7 @@ import app.hijricalendar.MainActivity
 import app.hijricalendar.MinuteTimer
 import app.hijricalendar.R
 import app.hijricalendar.calendar.CalendarModel
+import app.hijricalendar.calendar.CalendarPage
 import app.hijricalendar.calendar.EventListAdapter
 import app.hijricalendar.calendar.ListRow
 import app.hijricalendar.calendar.MonthPagerView
@@ -27,13 +28,19 @@ import app.hijricalendar.data.MonthStartsStore
 import app.hijricalendar.data.OwnMonthStarts
 import app.hijricalendar.data.calendarBasis
 import app.hijricalendar.data.currentPlace
+import app.hijricalendar.hijri.HijriDate
 import app.hijricalendar.hijri.HijriMonth
+import app.hijricalendar.hijri.SpecialMonth
 import app.hijricalendar.hijri.UmmAlQuraTable
 import app.hijricalendar.labels
+import app.hijricalendar.months.MonthDrawer
+import app.hijricalendar.months.MonthSection
 import app.hijricalendar.months.MonthStartActivity
+import app.hijricalendar.months.greetingFor
+import app.hijricalendar.months.showSpecialMonth
 import app.hijricalendar.moon.MoonView
 import app.hijricalendar.moon.Sky
-import app.hijricalendar.moon.describeMoon
+import app.hijricalendar.moon.phaseName
 import app.hijricalendar.more.SettingsActivity
 import app.hijricalendar.reminders.Reminders
 import app.hijricalendar.sections.Page
@@ -67,12 +74,16 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
     private val moonNext: TextView = findViewById(R.id.moon_next)
     private val arabicDate: TextView = findViewById(R.id.arabic_date)
     private val hijriDate: TextView = findViewById(R.id.hijri_date)
+    private val greeting: TextView = findViewById(R.id.greeting)
+    private val specialMonths: LinearLayout = findViewById(R.id.special_months)
+    private val moonNumbers = MoonNumbers(findViewById(R.id.moon_numbers), dates)
     private val adapter = EventListAdapter(activity)
     private val stickyHeader: StickyHeader
 
     private var question: AlertDialog? = null
     private var daySheet: DaySheet? = null
     private var monthSheet: MonthSheet? = null
+    private var monthDrawer: MonthDrawer? = null
     private val timer = MinuteTimer(::onMinute)
     private var selected: LocalDate? = state?.getString(STATE_SELECTED)?.let(LocalDate::parse) ?: dateToOpen
 
@@ -90,7 +101,10 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
 
         val opened = state?.getString(STATE_SHOWN)?.let(LocalDate::parse) ?: selected
         showEverything(opened ?: model.today, listAt = selected ?: model.today)
-        state?.getString(STATE_SHEET)?.let(LocalDate::parse)?.let(::showDay)
+        state?.getString(STATE_SHEET)?.let(LocalDate::parse)?.let { showDay(it, state.getBoolean(STATE_DETAILS)) }
+        state?.getIntArray(STATE_MONTH)?.let { (year, number) ->
+            openMonth(HijriMonth(year, number), state.getStringArray(STATE_SECTIONS).orEmpty().mapTo(HashSet(), MonthSection::valueOf))
+        }
         Reminders.refresh(activity)
         // Finding the first place takes a moment, so it must not wait for the first tap on a day.
         if (settings.observingPlace == null) activity.applicationContext.let { thread { currentPlace(it) } }
@@ -106,12 +120,18 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
     override fun save(state: Bundle) {
         state.putString(STATE_SHOWN, dayOnThisPage().toString())
         state.putString(STATE_SELECTED, selected?.toString())
-        state.putString(STATE_SHEET, daySheet?.takeIf { it.isShowing }?.date?.toString())
+        val open = daySheet?.takeIf { it.isShowing }
+        state.putString(STATE_SHEET, open?.date?.toString())
+        state.putBoolean(STATE_DETAILS, open?.showsDetails == true)
+        monthDrawer?.takeIf { it.isShowing }?.let { drawer ->
+            state.putIntArray(STATE_MONTH, intArrayOf(drawer.month.year, drawer.month.number))
+            state.putStringArray(STATE_SECTIONS, drawer.opened.map { it.name }.toTypedArray())
+        }
     }
 
     override fun destroy() {
         timer.stop()
-        listOf(question, daySheet, monthSheet).forEach { it?.dismiss() }
+        listOf(question, daySheet, monthSheet, monthDrawer).forEach { it?.dismiss() }
     }
 
     /** Runs every minute, so the Moon is live, midnight moves "today" on, and new announcements appear. */
@@ -160,11 +180,24 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
         findViewById<View>(R.id.go_to_today).setOnClickListener { goToToday() }
         findViewById<View>(R.id.open_settings_screen).setOnClickListener { open(SettingsActivity::class.java) }
         findViewById<View>(R.id.moon_strip).setOnClickListener { main.show(Section.TONIGHT) }
+        // This line is lower than a finger too, so the gaps around it belong to it.
+        greeting.addOnLayoutChangeListener { _, left, top, right, _, _, _, _, _ ->
+            val strip = greeting.parent as View
+            val above = activity.resources.getDimensionPixelSize(R.dimen.greeting_reach)
+            strip.touchDelegate = if (greeting.visibility == View.VISIBLE) TouchDelegate(Rect(left, top - above, right, strip.height), greeting) else null
+        }
+        // Large words may take a second line, instead of shrinking. They go below with the Moon's numbers, to leave room for the days.
+        if (activity.resources.configuration.fontScale > LARGEST_ON_ONE_LINE) {
+            greeting.maxLines = 2
+            (greeting.parent as ViewGroup).removeView(greeting)
+            findViewById<LinearLayout>(R.id.moon_numbers).addView(greeting)
+        }
 
         title.setOnClickListener { chooseMonth() }
         previous.setOnClickListener { pager.step(-1) }
         next.setOnClickListener { pager.step(1) }
         pager.onDayClick = ::onDayClicked
+        pager.onDayLongClick = { onDayClicked(it, showsDetails = true) }
         pager.onPageChanged = ::onPageChanged
 
         val weekdays = findViewById<LinearLayout>(R.id.weekdays)
@@ -206,14 +239,29 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
         title.text = dates.title(page, model.hijriFirst)
         title.contentDescription = getString(R.string.month_and_change, title.text)
         val (first, later) = dates.otherMonths(page, model.hijriFirst)
+        val monthColor = activity.getColor(R.color.occasion_text)
         subtitle.text = SpannableStringBuilder(first).apply {
             for (month in later) {
                 append(getString(R.string.list_separator))
-                append(month, ForegroundColorSpan(activity.getColor(R.color.event_text)), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                append(month, ForegroundColorSpan(monthColor), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }
+        showSpecialMonths(page)
         previous.isEnabled = index > 0
         next.isEnabled = index < model.pageCount - 1
+    }
+
+    /** A label for every Sacred Month or Ramadan on [page]. */
+    private fun showSpecialMonths(page: CalendarPage) {
+        val months = page.days.map { it.hijri.month }.distinct().filter { SpecialMonth.of(it) != null }
+        while (specialMonths.childCount < months.size) layoutInflater.inflate(R.layout.item_special_month, specialMonths)
+        for (index in 0 until specialMonths.childCount) {
+            val label = specialMonths.getChildAt(index) as TextView
+            // The words are slimmer than what can be tapped, so two labels move closer together.
+            (label.layoutParams as LinearLayout.LayoutParams).topMargin =
+                if (index == 0) 0 else -activity.resources.getDimensionPixelSize(R.dimen.label_overlap)
+            label.showSpecialMonth(activity, months.getOrNull(index)) { openMonth(it) }
+        }
     }
 
     private fun onPageChanged(page: Int) {
@@ -228,17 +276,22 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
         listFollowsMonth = true
     }
 
-    private fun onDayClicked(date: LocalDate) {
+    private fun onDayClicked(date: LocalDate, showsDetails: Boolean = false) {
         select(date)
         stickyHeader.scrollTo(adapter.positionOf(date))
-        showDay(date)
+        showDay(date, showsDetails)
     }
 
-    private fun showDay(date: LocalDate) {
+    private fun openMonth(month: HijriMonth, opened: Set<MonthSection> = emptySet()) {
+        monthDrawer?.dismiss()
+        monthDrawer = MonthDrawer(activity, month, opened).apply { show() }
+    }
+
+    private fun showDay(date: LocalDate, showsDetails: Boolean = false) {
         if (date !in model) return
         daySheet?.dismiss()
         val place = currentPlace(activity)
-        daySheet = DaySheet(activity, model.day(date), model.today, place, dates).apply {
+        daySheet = DaySheet(activity, model.day(date), model.today, place, dates, showsDetails).apply {
             onTap(R.id.day_report) { main.openReport(it, place) }
             onTap(R.id.day_map) { main.openMap(it, place) }
             onTap(R.id.day_month_start) { open(MonthStartActivity::class.java) }
@@ -252,6 +305,8 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
         val page = model.pageOf(date)
         listFollowsMonth = page == pager.page
         pager.goTo(page)
+        // On a small screen the calendar can be above the list, out of sight.
+        findViewById<HomeLayout>(R.id.home).smoothScrollTo(0, 0)
     }
 
     private fun select(date: LocalDate) {
@@ -293,7 +348,9 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
         moon.phaseAngle = sky.phaseAngle
         arabicDate.text = dates.arabicDayAndMonth(hijri)
         hijriDate.text = dates.hijri(hijri)
-        moonPhase.text = activity.describeMoon(sky, dates)
+        showGreeting(hijri, isToday = date == null)
+        moonPhase.text = activity.phaseName(sky)
+        moonNumbers.show(sky, time)
         moonNext.text = if (date != null) {
             getString(R.string.moon_at, dates.medium(date))
         } else {
@@ -302,6 +359,19 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
                 .sortedBy { (_, next) -> next }
                 .joinToString("\n") { (words, next) -> getString(words, dates.dateAndTime(next)) }
         }
+    }
+
+    /** The line about the month of the day that the Moon above it is about. */
+    private fun showGreeting(date: HijriDate, isToday: Boolean) {
+        greeting.visibility = if (settings.showGreeting) View.VISIBLE else View.GONE
+        if (!settings.showGreeting) return
+        val words = activity.greetingFor(date, isToday)
+        // Only when it changes, because this runs every minute.
+        if (greeting.text.toString() != words) {
+            greeting.text = words
+            greeting.contentDescription = getString(R.string.about_this_month, words)
+        }
+        greeting.setOnClickListener { openMonth(date.month) }
     }
 
     private fun goToToday() {
@@ -355,5 +425,9 @@ class HomePage(private val main: MainActivity, container: ViewGroup, state: Bund
         const val STATE_SHOWN = "shown"
         const val STATE_SELECTED = "selected"
         const val STATE_SHEET = "sheet"
+        const val STATE_DETAILS = "details"
+        const val STATE_MONTH = "month"
+        const val STATE_SECTIONS = "sections"
+        const val LARGEST_ON_ONE_LINE = 1.3f
     }
 }
