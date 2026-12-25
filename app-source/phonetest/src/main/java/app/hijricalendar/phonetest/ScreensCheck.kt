@@ -391,6 +391,19 @@ class ScreensCheck {
         Phone.find(Phone.id("sections"))
         Phone.find(Phone.id("panel"))
 
+        // Three evenings back is always before the new moon, when the map is dark and says why.
+        for (step in 1..3) {
+            val before = Phone.text("date_button")
+            Phone.tap(Phone.id("previous"))
+            Phone.waitFor("the evening before") { Phone.text("date_button").takeIf { it != before } }
+        }
+        val next = Phone.text("nothing_to_see_next")
+        Phone.picture("map-dark")
+        Phone.tap(Phone.id("nothing_to_see_next"))
+        Phone.waitUntilGone(Phone.id("nothing_to_see"))
+        assertTrue(next, Phone.text("date_button") in next)
+        waitForMap("map-next")
+
         Phone.scrollAndTap(Phone.id("open_report"))
         Phone.find(Phone.id("headline"))
     }

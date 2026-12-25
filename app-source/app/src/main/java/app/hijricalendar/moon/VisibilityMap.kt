@@ -63,6 +63,11 @@ class VisibilityMap private constructor(
         ((area.north - latitude) / step).toInt().coerceIn(0, rows - 1),
     )
 
+    /** Whether the crescent can be seen from anywhere on this map, if only with a telescope. */
+    val hasSightings: Boolean by lazy {
+        squares.any { square -> Outlook.ALL[square.toInt()].zone.let { it != null && it.aid != VisibilityZone.Aid.NOT_VISIBLE } }
+    }
+
     /** Fills one block at a time, so that several threads can share the work. */
     private class Painter(val date: LocalDate, val model: VisibilityModel, val area: MapArea, val step: Double, val columns: Int, val rows: Int) {
         // Two threads may both work out a square on the edge of their blocks, and get the same answer.

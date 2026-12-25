@@ -241,7 +241,7 @@
     <string name="odeh_c">Visible by optical aid only</string>
     <string name="odeh_d">Not visible even by optical aid</string>
     <string name="state_no_sunset">The Sun does not set</string>
-    <string name="state_before_new_moon">Impossible: before the new moon</string>
+    <string name="state_before_new_moon">Too early: no new moon yet</string>
     <string name="state_moon_sets_first">Impossible: the Moon sets first</string>
     <string name="state_not_new">No longer a new crescent</string>
 
@@ -457,6 +457,10 @@
 
     <string name="world_map">Visibility map of the world</string>
     <string name="map_new_moon">New moon %1$s UTC</string>
+    <string name="map_nothing">No crescent to see this evening</string>
+    <string name="map_nothing_ahead">The map is dark because the new moon comes later: %1$s.</string>
+    <string name="map_nothing_thin">The new moon was at %1$s, so the crescent is still too thin to see anywhere.</string>
+    <string name="map_nothing_next">Go to %1$s</string>
     <string name="map_working">Working out the map</string>
     <string name="map_description">Map of the world by %1$s for the evening of %2$s. The chosen place is described below it, and any place can also be found by name.</string>
     <string name="zoom_in">Zoom in</string>
@@ -957,7 +961,7 @@
     <string name="guide_tonight">Tonight</string>
     <string name="guide_tonight_words">It says in plain words whether the crescent can be seen, when to look and where. If there is nothing to see tonight, it shows the next evening to watch.\n\n<b>Detailed</b> shows every measurement. Tap the i beside one to read what it means.\n\nThe two buttons at the top change the place and the evening.\n\nNever look for the Moon through binoculars or a telescope before the Sun has set.</string>
     <string name="guide_map">Map</string>
-    <string name="guide_map_words">Drag to move the map, and pinch to zoom. Tap <b>Colours</b> to see what the colours mean.\n\nTap a place to see its result, or tap the magnifying glass to search for one. The dots above the map change the evening.</string>
+    <string name="guide_map_words">Drag to move the map, and pinch to zoom. Tap <b>Colours</b> to see what the colours mean.\n\nTap a place to see its result, or tap the magnifying glass to search for one. The dots above the map change the evening.\n\nOn most evenings there is no new crescent anywhere, so the map is dark. A message on it says why, and takes you to the next evening with one.</string>
     <string name="guide_compare">Compare</string>
     <string name="guide_compare_words">Yallop (1997) and Odeh (2004) are two published ways to predict whether a crescent can be seen. They can disagree about a borderline evening.\n\nTheir letters do not mean the same, so read the words beside them. Tap <b>Add a city</b> to compare up to 8 other places.\n\nPredictions do not count clouds or eyesight. They only change your calendar if you choose a method that uses them.</string>
     <string name="guide_share">Share a report</string>

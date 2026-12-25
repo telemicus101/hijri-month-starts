@@ -34,7 +34,7 @@ Natural Earth's (public domain), packed by `tools/world.py`. `tools/heights.py` 
 - Tells about each evening simply, with a picture of the sky and in plain words, or in detail, with an explanation behind every measurement.
 - Shares a report or a comparison as text or as a PDF, or saves the PDF. Both are made on the phone.
 - Shows a map of the world for any evening, coloured by either model's zones, that can be zoomed, tapped, and shown on the whole screen,
-  with a line of the evenings of that new moon.
+  with a line of the evenings of that new moon. On evenings when the crescent can't be seen anywhere, it says why it is dark and leads to the next one.
 - Compares the two models side by side, with the calculation, the other evenings of the same new moon, and up to eight cities.
 - Lists the new moons of any year from 1800 to 2199 with the first evening on which the crescent is expected to be seen by eye.
 - Compares ways to begin a month side by side: a country's authority, local, regional or global sighting, a published
@@ -62,7 +62,7 @@ Three files hold other people's data, and there is no permission to publish them
 | `app/src/test/resources/yallop-1997-table-4.csv` | Yallop's Table 4, whose rights HM Nautical Almanac Office reserves |
 | `app/src/test/resources/odeh-2004-table-6.csv` | Odeh's Table VI |
 
-The tests that need them are skipped. With the three files in place, all of them run. The finished app, `Ahilla-2.10.apk`, has the reports.
+The tests that need them are skipped. With the three files in place, all of them run. The finished app, `Ahilla-2.11.apk`, has the reports.
 The key that signs the releases is not here either.
 
 ## Build it
