@@ -5,7 +5,7 @@ Sunni festivals and fasting days, and where in the world the new crescent Moon c
 
 | | |
 |---|---|
-| **[Download the app](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-2.10.apk)** | `Ahilla-2.10.apk`, version 2.10 |
+| **[Download the app](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-2.11.apk)** | `Ahilla-2.11.apk`, version 2.11 |
 | **[Read how to use it](How-to-use-Ahilla.pdf)** | `How-to-use-Ahilla.pdf`, 13 pages with pictures |
 | **[See the source code](app-source)** | `app-source/`, with its own README |
 

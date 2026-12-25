@@ -21,8 +21,8 @@ android {
         applicationId = "app.hijricalendar.dusk"
         minSdk = 30 // Android 11, the same as the original app
         targetSdk = 36
-        versionCode = 21
-        versionName = "2.10"
+        versionCode = 22
+        versionName = "2.11"
     }
 
     signingConfigs {

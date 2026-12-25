@@ -86,7 +86,7 @@ class MapPage(host: PageHost, container: ViewGroup, state: Bundle?) :
         }
         // Words on top of the map grow less than those beside it, or they would hide what they are about.
         val largest = LARGEST_ON_MAP * resources.displayMetrics.density
-        for (id in listOf(R.id.use_yallop, R.id.use_odeh, R.id.legend_name)) findViewById<TextView>(id).apply {
+        for (id in listOf(R.id.use_yallop, R.id.use_odeh, R.id.legend_name, R.id.nothing_to_see_title, R.id.nothing_to_see_why, R.id.nothing_to_see_next)) findViewById<TextView>(id).apply {
             if (textSize > largest) setTextSize(TypedValue.COMPLEX_UNIT_PX, largest)
         }
         findViewById<DateStrip>(R.id.date_strip).onChosen = ::change
@@ -167,8 +167,12 @@ class MapPage(host: PageHost, container: ViewGroup, state: Bundle?) :
     private fun paintWorld() {
         val date = date
         val model = settings.visibilityModel
-        if (painted == date to model) return sharpen()
+        // Also stops a map that is still being worked out for an evening or a model that was left again.
         val wanted = ++request
+        if (painted == date to model) {
+            findViewById<View>(R.id.working).visibility = View.GONE
+            return sharpen()
+        }
         findViewById<View>(R.id.working).visibility = View.VISIBLE
         painter.execute {
             val world = recentMaps[date to model] ?: VisibilityMap.of(date, model) { request != wanted } ?: return@execute
@@ -179,8 +183,26 @@ class MapPage(host: PageHost, container: ViewGroup, state: Bundle?) :
                 painted = date to model
                 map.contentDescription = getString(R.string.map_description, getString(model.label), dates.full(date))
                 findViewById<View>(R.id.working).visibility = View.GONE
+                showNothingToSee(!world.hasSightings)
                 sharpen()
             }
+        }
+    }
+
+    /** Says why the map is dark on an evening without a crescent anywhere, and offers the next one that has it. */
+    private fun showNothingToSee(isDark: Boolean) {
+        val evening = viewing.evening
+        val newMoon = Evenings.newMoonOf(evening, place.zone)
+        val next = Evenings.firstToWatch(newMoon, place.place, place.zone, from = evening.plusDays(1))
+        val isAhead = Crescent.orNull(date, place.place)?.let { newMoon > it.sunset } ?: (newMoon.atZone(place.zone).toLocalDate() >= evening)
+        findViewById<View>(R.id.nothing_to_see).visibility = if (isDark && next > evening) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.nothing_to_see_why).apply {
+            visibility = View.VISIBLE
+            text = getString(if (isAhead) R.string.map_nothing_ahead else R.string.map_nothing_thin, dates.dateAndTime(newMoon, place.zone))
+        }
+        findViewById<TextView>(R.id.nothing_to_see_next).apply {
+            text = getString(R.string.map_nothing_next, dates.medium(next))
+            setOnClickListener { change(next.takeIf { it != viewing.nextToWatch }) }
         }
     }
 
@@ -262,8 +284,13 @@ class MapPage(host: PageHost, container: ViewGroup, state: Bundle?) :
     }
 
     private fun noteCovered() {
-        val covered = listOf(R.id.model_choice, R.id.map_buttons, R.id.open_legend).map { id ->
-            findViewById<View>(id).run { RectF(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat()) }
+        // On a small map the reason gives way, so that the note stays below the choice of model. The panel says it too.
+        val note = findViewById<View>(R.id.nothing_to_see)
+        if (note.isShown && note.top < findViewById<View>(R.id.model_choice).bottom) {
+            findViewById<View>(R.id.nothing_to_see_why).visibility = View.GONE
+        }
+        val covered = listOf(R.id.model_choice, R.id.map_buttons, R.id.open_legend, R.id.nothing_to_see).map { findViewById<View>(it) }.filter(View::isShown).map { part ->
+            part.run { RectF(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat()) }
         }
         if (covered != map.covered) map.covered = covered
     }

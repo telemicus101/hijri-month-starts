@@ -308,6 +308,49 @@ class MapScreenTest {
         ShadowLooper.idleMainLooper()
     }
 
+    /** A finger that slides to another evening and back must not leave the other evening's colours behind. */
+    @Test
+    fun theMapIsOfTheChosenEveningAfterSlidingAwayAndBack() {
+        val activity = open().get()
+        val map = activity.findViewById<MapView>(R.id.map)
+        activity.waitForMap()
+        val described = map.contentDescription
+        for ((away, back) in listOf(R.id.next to R.id.previous, R.id.use_odeh to R.id.use_yallop)) {
+            activity.click(away)
+            activity.click(back)
+            activity.waitForMap()
+            assertEquals(described, map.contentDescription)
+        }
+    }
+
+    @Test
+    fun aDarkMapSaysWhyAndLeadsToTheNextCrescent() {
+        // A week before the new moon of 6 February, and its own day
+        for (dark in listOf(LocalDate.of(2027, 1, 30), LocalDate.of(2027, 2, 6))) {
+            val activity = open(dark).get()
+            activity.waitForMap()
+            assertTrue("$dark", activity.isShown(R.id.nothing_to_see))
+            assertTrue(activity.textOf(R.id.nothing_to_see_why), "comes later" in activity.textOf(R.id.nothing_to_see_why))
+            activity.click(R.id.nothing_to_see_next)
+            activity.waitForMap()
+            assertFalse(activity.isShown(R.id.nothing_to_see))
+            assertEquals("B: Visible under perfect conditions", activity.textOf(R.id.outcome)) // The 7th
+        }
+    }
+
+    /** Half an evening of colours is enough, in either model, and each of the later evenings has them. */
+    @Test
+    fun aMapWithColoursHasNoMessage() {
+        val activity = open(LocalDate.of(2027, 1, 8)).get()
+        for (id in listOf(R.id.use_odeh, R.id.use_yallop, R.id.next, R.id.next)) {
+            activity.waitForMap()
+            assertFalse(activity.isShown(R.id.nothing_to_see))
+            activity.click(id)
+        }
+        activity.waitForMap()
+        assertFalse(activity.isShown(R.id.nothing_to_see))
+    }
+
     @Test
     fun outlinesCoverTheWorld() {
         val outlines = WorldOutlines.load(context)
