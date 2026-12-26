@@ -72,7 +72,7 @@ abstract class EveningPage(host: PageHost, layout: Int, container: ViewGroup, se
         findViewById<View>(R.id.next).isEnabled = evening < Viewing.LAST_DATE
     }
 
-    protected fun fullName(place: ObservingPlace): String = place.fullName(resources.configuration.locales[0])
+    protected fun fullName(place: ObservingPlace): String = place.fullName(activity)
 
     protected open fun step(steps: Int) = change(viewing.evening.plusDays(steps.toLong()))
 

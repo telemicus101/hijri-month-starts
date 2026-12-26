@@ -9,8 +9,10 @@ import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import android.text.Layout
 import android.text.StaticLayout
+import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import app.hijricalendar.R
+import app.hijricalendar.isRightToLeft
 import java.io.OutputStream
 
 /** Draws a [Paper] on A4 pages. It always looks the same, whatever the phone's text size and theme. */
@@ -30,6 +32,9 @@ class PaperPdf(context: Context) {
     private val white = text(10f, isBold = true, ink = Color.WHITE)
     private val line = Paint().apply { color = 0xFFDCD3E2.toInt(); strokeWidth = 0.6f }
     private val name = context.getString(R.string.app_name)
+
+    /** Then every page is the mirror image of an English one. */
+    private val isRightToLeft = context.resources.configuration.isRightToLeft
     private val continued = context.getString(R.string.continued)
 
     private fun text(size: Float, isBold: Boolean = false, ink: Int = INK) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -82,13 +87,18 @@ class PaperPdf(context: Context) {
         writer.page = writer.document.startPage(PdfDocument.PageInfo.Builder(WIDTH, HEIGHT, writer.pages).create())
         val number = writer.pages.toString()
         writer.canvas.drawRect(0f, 0f, WIDTH.toFloat(), BAND, Paint().apply { color = night })
-        writer.canvas.drawText(name, MARGIN, BAND - 13, brand)
-        writer.canvas.drawText(number, WIDTH - MARGIN - small.measureText(number), HEIGHT - 24f, small)
+        writer.canvas.drawText(name, left(MARGIN, brand.measureText(name)), BAND - 13, brand)
+        val numberWidth = small.measureText(number)
+        writer.canvas.drawText(number, left(WIDTH - MARGIN - numberWidth, numberWidth), HEIGHT - 24f, small)
         writer.y = BAND + 20
     }
 
+    /** Where something [width] wide begins that is at [x] on an English page. */
+    private fun left(x: Float, width: Float) = if (isRightToLeft) WIDTH - x - width else x
+
     private fun lay(text: String, paint: TextPaint, width: Float, alignment: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL) =
-        StaticLayout.Builder.obtain(text, 0, text.length, paint, width.toInt()).setAlignment(alignment).setLineSpacing(1.5f, 1f).build()
+        StaticLayout.Builder.obtain(text, 0, text.length, paint, width.toInt()).setAlignment(alignment).setLineSpacing(1.5f, 1f)
+            .setTextDirection(if (isRightToLeft) TextDirectionHeuristics.RTL else TextDirectionHeuristics.FIRSTSTRONG_LTR).build()
 
     private fun makeRoom(writer: Writer, height: Float) {
         if (writer.y + height > HEIGHT - BOTTOM) startPage(writer)
@@ -96,7 +106,7 @@ class PaperPdf(context: Context) {
 
     private fun draw(writer: Writer, layout: StaticLayout, x: Float, y: Float = writer.y) {
         writer.canvas.save()
-        writer.canvas.translate(x, y)
+        writer.canvas.translate(left(x, layout.width.toFloat()), y)
         layout.draw(writer.canvas)
         writer.canvas.restore()
     }
@@ -173,10 +183,12 @@ class PaperPdf(context: Context) {
         makeRoom(writer, height + 6f)
         writer.y += 3
         val textWidth = (0 until words.lineCount).maxOf { words.getLineWidth(it) }
-        val box = RectF(MARGIN + CONTENT / 3, writer.y, MARGIN + CONTENT / 3 + textWidth + 16, writer.y + words.height + 8)
+        val start = MARGIN + CONTENT / 3
+        val left = left(start, textWidth + 16)
+        val box = RectF(left, writer.y, left + textWidth + 16, writer.y + words.height + 8)
         writer.canvas.drawRoundRect(box, 3f, 3f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = outcome.color })
         draw(writer, name, MARGIN, writer.y + 4)
-        draw(writer, words, box.left + 8, writer.y + 4)
+        draw(writer, words, start + 8, writer.y + 4)
         writer.y += height + 3
     }
 

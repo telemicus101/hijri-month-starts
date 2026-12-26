@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.provider.Settings as AndroidSettings
 import app.hijricalendar.R
+import app.hijricalendar.data.Language
 import app.hijricalendar.data.MonthMethod
 import app.hijricalendar.data.OwnMonthStarts
 import app.hijricalendar.data.PhoneLocation
@@ -14,7 +15,9 @@ import app.hijricalendar.data.Theme
 import app.hijricalendar.data.Units
 import app.hijricalendar.data.WeatherStore
 import app.hijricalendar.data.currentPlace
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.labels
+import app.hijricalendar.listOfAll
 import app.hijricalendar.months.MonthStartActivity
 import app.hijricalendar.moon.VisibilityModel
 import app.hijricalendar.reminders.Reminders
@@ -26,7 +29,9 @@ import app.hijricalendar.sighting.chooseCountry
 import app.hijricalendar.sighting.chooseOne
 import app.hijricalendar.sighting.describeFrom
 import app.hijricalendar.sighting.label
+import app.hijricalendar.useLanguage
 import app.hijricalendar.useTheme
+import java.util.Locale
 
 /** Every choice in one place. Nothing here changes how months begin except the rows that say so. */
 class SettingsActivity : RowsScreen() {
@@ -50,7 +55,7 @@ class SettingsActivity : RowsScreen() {
         val default = places.default
         link(R.id.choose_default_place, 0, R.string.default_place, default?.let(::nameOf) ?: getString(R.string.no_default_place)) {
             // The place in use can be chosen too. That saves it.
-            val choices = listOf(null) + places.saved + listOfNotNull(SavedPlace(current.name, current).takeIf { places.find(current) == null })
+            val choices = listOf(null) + places.saved + listOfNotNull(SavedPlace(current.nameIn(this@SettingsActivity), current).takeIf { places.find(current) == null })
             chooseOne(R.string.default_place, choices, default, { it?.let(::nameOf) ?: getString(R.string.no_default_place) }) {
                 if (it != null) places.save(it.place)
                 places.default = it
@@ -58,7 +63,7 @@ class SettingsActivity : RowsScreen() {
             }
         }
         val saved = places.saved
-        val names = if (saved.isEmpty()) getString(R.string.no_saved_places) else saved.joinToString { it.label }
+        val names = if (saved.isEmpty()) getString(R.string.no_saved_places) else listOfAll(saved.map { it.label })
         link(R.id.open_saved_places, 0, R.string.your_saved_places, names) { open(PlaceActivity::class.java) }
         link(R.id.choose_clocks, 0, R.string.show_times_in, clocksName(settings.timesByPhone)) {
             chooseOne(R.string.show_times_in, listOf(false, true), settings.timesByPhone, ::clocksName) {
@@ -125,6 +130,10 @@ class SettingsActivity : RowsScreen() {
     }
 
     private fun Rows.showApp() {
+        // Anyone who can't read the words around it finds their own language in this row.
+        link(R.id.choose_language, 0, R.string.language, getString(R.string.language_detail, languageName(settings.language))) {
+            chooseOne(R.string.language, Language.entries, settings.language, ::languageName) { if (it != settings.language) useLanguage(it) }
+        }
         link(R.id.choose_theme, 0, R.string.theme, getString(settings.theme.label)) {
             chooseOne(R.string.theme, Theme.entries, settings.theme, { getString(it.label) }) {
                 useTheme(it)
@@ -148,6 +157,10 @@ class SettingsActivity : RowsScreen() {
     private fun nameOf(saved: SavedPlace) = saved.place.describeFrom(this)
 
     private fun clocksName(isPhone: Boolean) = getString(if (isPhone) R.string.clocks_of_phone else R.string.clocks_of_place)
+
+    /** Each in its own language, so that everyone can find theirs. */
+    private fun languageName(language: Language): String =
+        if (language == Language.PHONE) getString(R.string.language_phone) else Locale(language.code).run { getDisplayLanguage(this) }
 
     private val Units.label: Int
         get() = when (this) {

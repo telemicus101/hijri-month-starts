@@ -120,7 +120,7 @@ class DaySheet(
         val model = Settings(activity).visibilityModel
         // Only the evenings around the new moon have a crescent to judge.
         val isJudged = isUp || day.hijri.day >= LAST_CERTAIN_DAY
-        val name = place.fullName(resources.configuration.locales[0])
+        val name = place.fullName(activity)
         findViewById<TextView>(R.id.day_seen_from).text =
             if (isJudged) resources.getString(R.string.from_place_by, name, resources.getString(model.label))
             else resources.getString(R.string.from_place, name)

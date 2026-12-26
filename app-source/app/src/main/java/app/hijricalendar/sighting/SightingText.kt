@@ -2,12 +2,15 @@ package app.hijricalendar.sighting
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.icu.text.TimeZoneNames
 import android.widget.TextView
 import app.hijricalendar.R
 import app.hijricalendar.calendar.DateText
 import app.hijricalendar.data.Cities
 import app.hijricalendar.data.ObservingPlace
 import app.hijricalendar.data.PlaceBook
+import app.hijricalendar.data.countryName
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.moon.Crescent
 import app.hijricalendar.moon.CrescentSky
 import app.hijricalendar.moon.Outlook
@@ -94,18 +97,18 @@ fun TextView.showOutlook(outlook: Outlook) {
 fun TextView.showOutcome(crescent: Crescent?, model: VisibilityModel) = showOutlook(Outlook.of(crescent, model))
 
 /** For example "Makkah, Saudi Arabia". */
-fun ObservingPlace.fullName(locale: Locale): String =
-    if (countryCode.isEmpty()) name else "$name, ${countryName(locale)}"
+fun ObservingPlace.fullName(context: Context): String =
+    if (countryCode.isEmpty()) name else context.getString(R.string.place_and_country, nameIn(context), countryName(context))
 
 /** Empty for typed coordinates. */
-fun ObservingPlace.countryName(locale: Locale): String =
-    if (countryCode.isEmpty()) "" else Locale("", countryCode).getDisplayCountry(locale)
+fun ObservingPlace.countryName(context: Context): String =
+    if (countryCode.isEmpty()) "" else countryName(countryCode, context.resources.configuration.locales[0])
 
 /** The same, after what the person calls it if that is different: "Home: London, United Kingdom". */
 fun ObservingPlace.describeFrom(context: Context): String {
-    val name = fullName(context.resources.configuration.locales[0])
+    val name = fullName(context)
     val label = PlaceBook(context).labelOf(this)
-    return if (label == this.name) name else context.getString(R.string.label_and_place, label, name)
+    return if (label == nameIn(context)) name else context.getString(R.string.label_and_place, label, name)
 }
 
 /** The words and numbers of the sighting screens. */
@@ -119,7 +122,7 @@ class SightingText(private val context: Context, private val dates: DateText) {
         val kilometres = hypot(north, east) * KILOMETRES_IN_A_DEGREE
         return when {
             kilometres < SAME_CITY -> city.copy(place = point)
-            kilometres < NEAR_CITY -> city.copy(name = context.getString(R.string.near_city, city.name), place = point)
+            kilometres < NEAR_CITY -> city.copy(name = context.getString(R.string.near_city, city.nameIn(context)), place = point)
             else -> ObservingPlace(coordinates(point), "", point, city.zone)
         }
     }
@@ -142,7 +145,14 @@ class SightingText(private val context: Context, private val dates: DateText) {
     fun clocks(zone: ZoneId): String {
         val offset = zone.rules.getOffset(Instant.now())
         val difference = if (offset.totalSeconds == 0) "" else offset.id
-        return context.getString(R.string.time_zone_value, zone.id.substringAfterLast('/').replace('_', ' '), difference)
+        return context.getString(R.string.time_zone_value, cityOf(zone), difference)
+    }
+
+    /** The city that a time zone is named after. */
+    private fun cityOf(zone: ZoneId): String {
+        val locale = context.resources.configuration.locales[0]
+        return (if (locale.language == "en") null else TimeZoneNames.getInstance(locale).getExemplarLocationName(zone.id))
+            ?: zone.id.substringAfterLast('/').replace('_', ' ')
     }
 
     /** What to say where times are by this phone's clocks and those of a place in [zone] differ. Null if they don't. */

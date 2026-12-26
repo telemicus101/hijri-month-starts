@@ -10,6 +10,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import app.hijricalendar.R
 import app.hijricalendar.hijri.SpecialMonth
+import app.hijricalendar.listOfAll
 import app.hijricalendar.months.look
 import java.time.LocalDate
 
@@ -83,7 +84,7 @@ class MonthGridView(
                 addAll(if (model.hijriFirst) dates.reversed() else dates)
                 SpecialMonth.of(day.hijri.month)?.let { add(resources.getString(it.look.name)) }
                 day.events.forEach { add(it.title(resources, day.hijri, text)) }
-            }.joinToString()
+            }.let(context::listOfAll)
             cell.setOnClickListener { onDayClick(day.date) }
             cell.setOnLongClickListener {
                 onDayLongClick(day.date)

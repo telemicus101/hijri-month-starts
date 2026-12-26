@@ -13,8 +13,8 @@ class Paper(val title: String, val subtitle: String, val blocks: List<Block>) {
         data class Outcome(val label: String, val words: String, val color: Int) : Block
     }
 
-    /** For messages, where columns would not line up. */
-    fun toText(): String {
+    /** For messages, where columns would not line up. [comma] and [semicolon] are those of the language. */
+    fun toText(comma: String = ", ", semicolon: String = "; "): String {
         var columns = emptyList<String>()
         val lines = ArrayList<String>()
         lines += title
@@ -31,11 +31,11 @@ class Paper(val title: String, val subtitle: String, val blocks: List<Block>) {
             }
             is Block.Outcome -> lines += "${block.label}: ${block.words}"
             is Block.Row -> {
-                val values = block.values.map { it.replace("\n", ", ") }
+                val values = block.values.map { it.replace("\n", comma) }
                 lines += if (values.size == columns.size && values.size > 1) {
-                    "${block.label}: " + columns.zip(values).joinToString("; ") { (name, value) -> "$name $value" }
+                    "${block.label}: " + columns.zip(values).joinToString(semicolon) { (name, value) -> "$name $value" }
                 } else {
-                    "${block.label}: ${values.joinToString("; ")}"
+                    "${block.label}: ${values.joinToString(semicolon)}"
                 }
             }
         }

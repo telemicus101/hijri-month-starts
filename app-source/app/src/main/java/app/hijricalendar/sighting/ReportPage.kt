@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import app.hijricalendar.R
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.moon.Crescent
 import app.hijricalendar.moon.CrescentSky
 import app.hijricalendar.moon.Evenings
@@ -70,7 +71,7 @@ class ReportPage(host: PageHost, container: ViewGroup) :
         findViewById<TextView>(R.id.place).text = fullName(place)
         findViewById<TextView>(R.id.date).text = getString(R.string.evening_of_date, dates.full(date))
         findViewById<View>(R.id.record).visibility = if (date > LocalDate.now()) View.GONE else View.VISIBLE
-        findViewById<TextView>(R.id.worked_out).text = text.workedOut(place, place.name)
+        findViewById<TextView>(R.id.worked_out).text = text.workedOut(place, place.nameIn(activity))
         findViewById<TextView>(R.id.how_text).text = howItIsWorkedOut().joinToString("\n\n")
         showNote()
         showAssessment()

@@ -8,6 +8,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import app.hijricalendar.R
 import app.hijricalendar.data.PlaceBook
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.hijri.Sighting
 import app.hijricalendar.home.askYear
 import app.hijricalendar.moon.Evening
@@ -62,7 +63,7 @@ class NewMoonsActivity : SightingScreen(R.layout.activity_new_moons) {
             contentDescription = getString(R.string.year_and_change, text)
         }
         findViewById<TextView>(R.id.about).text = 
-            listOfNotNull(getString(R.string.about_new_moons, getString(model.label), place.name), text.clockNote(place.zone)).joinToString("\n\n")
+            listOfNotNull(getString(R.string.about_new_moons, getString(model.label), place.nameIn(this)), text.clockNote(place.zone)).joinToString("\n\n")
         findViewById<View>(R.id.previous).isEnabled = year > YEARS.first
         findViewById<View>(R.id.next).isEnabled = year < YEARS.last
 

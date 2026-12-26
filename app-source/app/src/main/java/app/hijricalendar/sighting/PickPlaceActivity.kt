@@ -90,7 +90,7 @@ class PickPlaceActivity : Screen() {
     private fun pick(place: ObservingPlace) {
         picked = place
         map.marker = place
-        findViewById<TextView>(R.id.picked_name).text = place.fullName(resources.configuration.locales[0])
+        findViewById<TextView>(R.id.picked_name).text = place.fullName(this)
         findViewById<TextView>(R.id.picked_detail).text =
             listOf(text.latitude(place.place), text.longitude(place.place), text.clocks(place.zone)).joinToString("   ")
     }

@@ -47,7 +47,7 @@ abstract class SightingScreen(private val layout: Int) : Screen() {
 
     protected fun choosePlace() = startActivity(Intent(this, PlaceActivity::class.java))
 
-    protected fun placeName(): String = place.fullName(resources.configuration.locales[0])
+    protected fun placeName(): String = place.fullName(this)
 
     override fun onNavigateUp(): Boolean {
         finish()

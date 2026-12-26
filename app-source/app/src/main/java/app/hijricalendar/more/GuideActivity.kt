@@ -30,6 +30,7 @@ class GuideActivity : RowsScreen() {
     override fun Rows.fill() {
         group(R.string.guide_start)
         topic(R.string.guide_set_up, R.string.guide_set_up_words, R.string.places, PlaceActivity::class.java)
+        topic(R.string.guide_language, R.string.guide_language_words, R.string.settings, SettingsActivity::class.java)
         topic(R.string.guide_buttons, R.string.guide_buttons_words)
 
         group(R.string.guide_calendar)

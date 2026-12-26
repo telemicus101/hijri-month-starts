@@ -27,7 +27,7 @@ class ShareMenu(private val activity: Activity, private val fileName: () -> Stri
 
     private fun shareText() {
         val paper = paper()
-        offer(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, paper.title).putExtra(Intent.EXTRA_TEXT, paper.toText()))
+        offer(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, paper.title).putExtra(Intent.EXTRA_TEXT, paper.toText(activity.getString(R.string.list_separator), activity.getString(R.string.part_separator))))
     }
 
     private fun sharePdf() {

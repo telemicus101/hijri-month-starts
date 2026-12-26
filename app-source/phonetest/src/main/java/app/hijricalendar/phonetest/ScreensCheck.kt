@@ -445,11 +445,11 @@ class ScreensCheck {
     }
 
     /** Into the folder that the phone offers first, and then next to the pictures. */
-    private fun savePdf(name: String) {
+    private fun savePdf(name: String, share: String = "Share", save: String = "Save as PDF") {
         // There is no shell that would know what a star means, so rm can't be used.
         Phone.shell("find /sdcard/Download -name ahilla-*.pdf -delete")
-        Phone.tap(By.pkg(APP).desc("Share"))
-        Phone.tap("Save as PDF")
+        Phone.tap(By.pkg(APP).desc(share))
+        Phone.tap(save)
         Phone.tap(By.clickable(true).text(Pattern.compile("(?i)save")))
         val file = Phone.waitFor("the PDF") {
             Phone.shell("find /sdcard/Download -name ahilla-*.pdf -size +4k").trim().lines().firstOrNull { it.isNotBlank() }
@@ -548,6 +548,52 @@ class ScreensCheck {
         Phone.find(By.text("On this phone"))
         Phone.picture("privacy")
         Phone.scrollTo(By.text("Android's settings for Ahilla"))
+    }
+
+    /** Chosen in the settings, kept after closing, and a PDF whose letters join. Then the language of the phone. */
+    @Test
+    fun languages() {
+        Phone.more("Settings")
+        openIn("العربية", home = "الرئيسية", tonight = "الليلة", map = "الخريطة", more = "المزيد", settings = "الإعدادات", name = "arabic")
+        savePdf("report-arabic", share = "مشاركة", save = "حفظ كملف PDF")
+        Phone.section("المزيد")
+        Phone.scrollAndTap(By.text("الإعدادات"))
+        openIn("اردو", home = "ہوم", tonight = "آج رات", map = "نقشہ", more = "مزید", settings = "ترتیبات", name = "urdu")
+        savePdf("report-urdu", share = "شیئر کریں", save = "PDF محفوظ کریں")
+        Phone.section("مزید")
+        Phone.scrollAndTap(By.text("ترتیبات"))
+        chooseLanguage("فون جیسی")
+        Phone.find(By.text("Settings"))
+
+        // As on a phone that is in Arabic itself.
+        Phone.shell("cmd locale set-app-locales $APP --locales ar-EG")
+        Phone.shell("am force-stop $APP")
+        Phone.open()
+        Phone.find(Phone.sectionButton("الرئيسية"))
+        Phone.picture("arabic-phone")
+        Phone.shell("cmd locale set-app-locales $APP --locales en-US")
+    }
+
+    private fun chooseLanguage(language: String) {
+        Phone.scrollAndTap(Phone.id("choose_language"))
+        Phone.tap(By.text(language).checkable(true))
+        Phone.waitUntilGone(By.res("android", "alertTitle"))
+    }
+
+    private fun openIn(language: String, home: String, tonight: String, map: String, more: String, settings: String, name: String) {
+        chooseLanguage(language)
+        Phone.find(By.text(settings))
+        Phone.find(Phone.sectionButton(more))
+        Phone.picture("$name-settings")
+        Phone.shell("am force-stop $APP")
+        Phone.open()
+        Phone.find(Phone.sectionButton(home))
+        Phone.picture("$name-home")
+        Phone.section(map)
+        waitForMap("$name-map")
+        Phone.section(tonight)
+        Phone.find(Phone.id("headline"))
+        Phone.picture("$name-tonight")
     }
 
     @Test

@@ -418,7 +418,7 @@
         <item name="android:background">?android:selectableItemBackground</item>
         <item name="android:drawablePadding">6dp</item>
         <item name="android:gravity">center_vertical</item>
-        <item name="android:letterSpacing">0.06</item>
+        <item name="android:letterSpacing">@dimen/heading_letter_spacing</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingHorizontal">8dp</item>
         <item name="android:textAllCaps">true</item>

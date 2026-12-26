@@ -13,6 +13,7 @@ import android.widget.NumberPicker
 import android.widget.ScrollView
 import android.widget.TextView
 import app.hijricalendar.R
+import app.hijricalendar.data.IcopCountries
 import app.hijricalendar.data.IcopPage
 import app.hijricalendar.data.LogEntry
 import app.hijricalendar.data.MonthStartsStore
@@ -30,6 +31,7 @@ import app.hijricalendar.hijri.Sighting
 import app.hijricalendar.hijri.SightingRule
 import app.hijricalendar.hijri.UmmAlQuraTable
 import app.hijricalendar.labels
+import app.hijricalendar.listOfAll
 import app.hijricalendar.months.withMonthSign
 import app.hijricalendar.moon.CrescentSky
 import app.hijricalendar.moon.Evenings
@@ -61,6 +63,7 @@ class PastActivity : SightingScreen(R.layout.activity_past) {
 
     /** The crescent of a month is looked for before it begins. */
     private val lastMonth = UmmAlQuraTable.monthOf(LocalDate.now().plusDays(2))
+    private val countryNames by lazy { IcopCountries(resources.configuration.locales[0]) }
     private lateinit var month: HijriMonth
     private var isUpdating = false
 
@@ -102,6 +105,7 @@ class PastActivity : SightingScreen(R.layout.activity_past) {
         val year = picker.findViewById<NumberPicker>(R.id.year).apply {
             minValue = firstMonth.year
             maxValue = lastMonth.year
+            displayedValues = Array(maxValue - minValue + 1) { dates.year(minValue + it) }
             value = month.year
             wrapSelectorWheel = false
         }
@@ -227,7 +231,7 @@ class PastActivity : SightingScreen(R.layout.activity_past) {
             val details = Reported.entries.filter { it in kinds }.joinToString("\n") { kind ->
                 val countries = kinds.getValue(kind)
                 val names = countries.entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
-                    .joinToString { getString(R.string.country_and_count, it.key, dates.year(it.value)) }
+                    .map { getString(R.string.country_and_count, countryNames.nameOf(it.key), dates.year(it.value)) }.let(::listOfAll)
                 getString(R.string.reports_of_kind, getString(kind.label), dates.year(countries.values.sum()), names)
             }
             list.addRow(getString(R.string.reports_from_evening), dates.full(evening), details)
@@ -240,7 +244,7 @@ class PastActivity : SightingScreen(R.layout.activity_past) {
         val days = reports?.firstDays.orEmpty().toSortedMap()
         findViewById<View>(R.id.no_first_days).visibility = if (days.isEmpty()) View.VISIBLE else View.GONE
         for ((day, countries) in days) {
-            list.addRow(getString(R.string.began_in, dates.year(countries.size)), dates.full(day), countries.joinToString())
+            list.addRow(getString(R.string.began_in, dates.year(countries.size)), dates.full(day), listOfAll(countries.map(countryNames::nameOf)))
         }
     }
 
@@ -293,7 +297,7 @@ class PastActivity : SightingScreen(R.layout.activity_past) {
         val list = findViewById<LinearLayout>(R.id.own_records)
         list.removeAllViews()
         for (record in records.sortedBy(LogEntry::evening)) {
-            val where = record.authority.ifEmpty { record.place?.fullName(resources.configuration.locales[0]).orEmpty() }
+            val where = record.authority.ifEmpty { record.place?.fullName(this).orEmpty() }
             list.addRow(record.evening?.let(dates::full).orEmpty(), getString(record.kind.label), where)
         }
     }
@@ -339,7 +343,7 @@ class PastActivity : SightingScreen(R.layout.activity_past) {
             PastReportsStore.Problem.NOT_UNDERSTOOD -> getString(R.string.update_not_understood)
             null -> null
         },
-        if (result.months.isNotEmpty()) getString(R.string.updated_months, result.months.joinToString { dates.hijriMonth(it) })
+        if (result.months.isNotEmpty()) getString(R.string.updated_months, listOfAll(result.months.map(dates::hijriMonth)))
         else getString(R.string.nothing_new).takeIf { result.problem == null },
         getString(R.string.update_has_more).takeIf { result.hasMore },
     ).joinToString(" ")

@@ -22,7 +22,9 @@ class MonthDrawer(activity: Activity, val month: HijriMonth, opened: Set<MonthSe
         val info = MonthInfo.of(month)
         fun show(id: Int, words: CharSequence) { findViewById<TextView>(id).text = words }
         show(R.id.month_info_name, activity.getString(info.name))
-        show(R.id.month_info_arabic, activity.resources.getStringArray(R.array.hijri_months_arabic)[month.number - 1])
+        val arabic = activity.resources.getStringArray(R.array.hijri_months_arabic)[month.number - 1]
+        // In Arabic, and for most months in Urdu, the name beside it is the same.
+        show(R.id.month_info_arabic, if (arabic == activity.getString(info.name)) "" else arabic)
         show(R.id.month_info_number, activity.getString(R.string.month_number, DateText(activity).dayNumber(month.number)))
         show(R.id.month_info_about, activity.getText(info.about))
         findViewById<TextView>(R.id.month_info_kind).apply {

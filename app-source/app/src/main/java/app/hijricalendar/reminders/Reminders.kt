@@ -26,6 +26,7 @@ import app.hijricalendar.hijri.Certainty
 import app.hijricalendar.hijri.Country
 import app.hijricalendar.hijri.HijriEvent
 import app.hijricalendar.hijri.HijriMonth
+import app.hijricalendar.inAppLanguage
 import app.hijricalendar.labels
 import app.hijricalendar.months.MonthStartActivity
 import java.time.Duration
@@ -58,7 +59,8 @@ object Reminders {
      * Shows what is due and plans the rest again. Call it whenever something may have changed: the
      * settings, the announcements, the clock, or the time of the next reminder.
      */
-    fun refresh(context: Context, now: Instant = Instant.now()) {
+    fun refresh(caller: Context, now: Instant = Instant.now()) {
+        val context = caller.inAppLanguage()
         // The copy in the phone's calendar depends on the same things.
         CalendarCopy.refresh(context)
         val settings = Settings(context)
@@ -152,7 +154,8 @@ object Reminders {
     }
 
     /** Tells what was set from the question's buttons, and offers to undo it. */
-    fun showAnswer(context: Context, country: Country, month: HijriMonth, date: LocalDate) {
+    fun showAnswer(caller: Context, country: Country, month: HijriMonth, date: LocalDate) {
+        val context = caller.inAppLanguage()
         val text = DateText(context)
         val undo = Notification.Action.Builder(
             null, context.getString(R.string.undo), MonthStartReceiver.intentFor(context, country, month, null),

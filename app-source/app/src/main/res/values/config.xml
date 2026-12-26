@@ -11,4 +11,10 @@
     <string name="terrain_tiles_url" translatable="false">https://registry.opendata.aws/terrain-tiles/</string>
     <string name="natural_earth_url" translatable="false">https://www.naturalearthdata.com/</string>
     <string name="amiri_url" translatable="false">https://github.com/aliftype/amiri</string>
+
+    <!-- What depends on the language: whether days are said as "the 11th", and whether one letter stands for a weekday. -->
+    <bool name="has_ordinals">true</bool>
+    <bool name="has_weekday_letters">true</bool>
+    <item name="heading_letter_spacing" format="float" type="dimen">0.06</item>
+    <dimen name="weekday_text">14sp</dimen>
 </resources>

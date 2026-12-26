@@ -12,6 +12,7 @@ import app.hijricalendar.export.PhoneCalendars.Companion.inCalendar
 import app.hijricalendar.hijri.Certainty
 import app.hijricalendar.hijri.HijriEvent
 import app.hijricalendar.hijri.YearAhead
+import app.hijricalendar.inAppLanguage
 import app.hijricalendar.sighting.MethodText
 import java.time.LocalDate
 import java.util.concurrent.Executors
@@ -65,7 +66,7 @@ object CalendarCopy {
 
     /** Adds the dates to [calendar], and takes them out of the one that had them. */
     fun start(context: Context, calendar: PhoneCalendar, onDone: (Boolean) -> Unit) {
-        val plan = Plan(context)
+        val plan = Plan(context.inAppLanguage())
         inBackground({ done: Unit? -> onDone(done != null) }) {
             val calendars = PhoneCalendars(context)
             current(context)?.takeIf { !it.isSameAs(calendar) }?.let { remove(context, calendars, it) }
@@ -86,7 +87,7 @@ object CalendarCopy {
     /** Call it whenever a date may have changed. It only opens the phone's calendar if one has. */
     fun refresh(context: Context) {
         if (current(context) == null) return
-        val plan = Plan(context)
+        val plan = Plan(context.inAppLanguage())
         inBackground({ _: Unit? -> }) {
             // The person may have stopped it in the meantime.
             val calendar = current(context) ?: return@inBackground

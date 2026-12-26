@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="has_ordinals">false</bool>
+    <bool name="has_weekday_letters">false</bool>
+    <!-- Space between the letters would break them apart. -->
+    <item name="heading_letter_spacing" format="float" type="dimen">0</item>
+    <!-- Short words instead of letters fill the narrow columns, so they can't grow with the phone's text size. -->
+    <dimen name="weekday_text">15dp</dimen>
+</resources>
