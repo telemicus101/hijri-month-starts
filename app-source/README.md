@@ -6,7 +6,8 @@ own views. The name is Arabic for "crescents". The app has no third-party code b
 The top of the calendar shows the whole month's Moons as an arc. Month names are set in a subset of the
 typeface Amiri, under the SIL Open Font License (`src/main/assets/amiri-font-licence.txt`). The list of
 cities is made from GeoNames (geonames.org), under CC BY 4.0, by `tools/cities.py`. The coasts and borders are
-Natural Earth's (public domain), packed by `tools/world.py`. `tools/heights.py` adds the cities' heights from the Terrain Tiles on AWS. `tools/spots.py` makes the list of places that stand for each region.
+Natural Earth's (public domain), packed by `tools/world.py`. `tools/heights.py` adds the cities' heights from the Terrain Tiles on AWS. `tools/place_names.py` makes
+the lists of their Arabic and Urdu names from Natural Earth, GeoNames and the corrections in `tools/place_names_by_hand.tsv`. `tools/spots.py` makes the list of places that stand for each region.
 
 ## What it does
 
@@ -48,6 +49,8 @@ Natural Earth's (public domain), packed by `tools/world.py`. `tools/heights.py` 
 - Finds your place by city or country name, on a map, by coordinates, or by the phone's approximate location if you tap "My location".
   Places can be saved, named and made the default, which Ahilla goes back to when it is opened anew from the launcher.
   One place counts everywhere: `Settings.observingPlace`, only changed through `PlaceBook.use`.
+- Speaks **English, Arabic and Urdu**: the phone's language, or the one chosen in the settings. The last two are laid out from right to left,
+  with the digits 0 to 9 everywhere. Cities have their Arabic or Urdu names, and can be searched by them.
 - Explains itself under More, "How to use Ahilla", with buttons to the screens it is about.
 - Shows the height of cities above the sea, for information. The engine never uses it: it counts the height above the horizon,
   which is 0 unless it is typed with coordinates.
@@ -62,7 +65,7 @@ Three files hold other people's data, and there is no permission to publish them
 | `app/src/test/resources/yallop-1997-table-4.csv` | Yallop's Table 4, whose rights HM Nautical Almanac Office reserves |
 | `app/src/test/resources/odeh-2004-table-6.csv` | Odeh's Table VI |
 
-The tests that need them are skipped. With the three files in place, all of them run. The finished app, `Ahilla-2.11.apk`, has the reports.
+The tests that need them are skipped. With the three files in place, all of them run. The finished app, `Ahilla-2.12.apk`, has the reports.
 The key that signs the releases is not here either.
 
 ## Build it

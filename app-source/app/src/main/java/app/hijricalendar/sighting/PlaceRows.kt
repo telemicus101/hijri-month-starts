@@ -12,6 +12,7 @@ import android.widget.TextView
 import app.hijricalendar.R
 import app.hijricalendar.data.ObservingPlace
 import app.hijricalendar.data.PlaceBook
+import app.hijricalendar.data.nameIn
 
 /** A line of the list in which a place is chosen. */
 sealed interface PlaceRow {
@@ -100,11 +101,10 @@ class PlaceRows(
     private fun fill(view: View, position: Int, row: PlaceRow.Place) {
         joinCard(view, position)
         val place = row.place
-        val locale = activity.resources.configuration.locales[0]
         view.findViewById<TextView>(R.id.place_name).text = row.label
         view.findViewById<TextView>(R.id.place_detail).apply {
             // A label of the person's own needs the whole name under it, and a city only its country.
-            val detail = if (row.label == place.name) place.countryName(locale) else place.fullName(locale)
+            val detail = if (row.label == place.nameIn(activity)) place.countryName(activity) else place.fullName(activity)
             text = detail
             visibility = if (detail.isEmpty()) View.GONE else View.VISIBLE
         }

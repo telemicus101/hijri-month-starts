@@ -25,6 +25,7 @@ import app.hijricalendar.data.PhoneLocation
 import app.hijricalendar.data.PlaceBook
 import app.hijricalendar.data.Settings
 import app.hijricalendar.data.currentPlace
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.moon.Place
 import app.hijricalendar.sections.Section
 import app.hijricalendar.sections.showSections
@@ -151,7 +152,7 @@ class PlaceActivity : Screen() {
         val query = search.text.toString()
         val lookedIn = country
         val wanted = ++request
-        search.hint = lookedIn?.let { getString(R.string.search_in, Locale("", it).getDisplayCountry(locale)) } ?: getString(R.string.search_city)
+        search.hint = lookedIn?.let { getString(R.string.search_in, countries.name(it)) } ?: getString(R.string.search_city)
         findViewById<View>(R.id.clear).visibility = if (query.isEmpty() && lookedIn == null) View.GONE else View.VISIBLE
         val isBrowsing = query.isBlank() && lookedIn == null
         // What the person kept is there at once. The cities come when they have been read.
@@ -185,19 +186,19 @@ class PlaceActivity : Screen() {
         saved.mapTo(this) { PlaceRow.Place(it.place, it.label) }
         val recent = book.recent
         if (recent.isNotEmpty()) add(PlaceRow.Heading(getString(R.string.recent_places)))
-        recent.mapTo(this) { PlaceRow.Place(it, it.name, isRecent = true) }
+        recent.mapTo(this) { PlaceRow.Place(it, it.nameIn(this@PlaceActivity), isRecent = true) }
     }
 
     private fun biggestCities(countryCode: String, limit: Int = 50): List<PlaceRow> {
         val heading = if (countryCode.isEmpty()) getString(R.string.biggest_cities_world)
         else getString(R.string.biggest_cities, countries.name(countryCode))
-        return listOf(PlaceRow.Heading(heading)) + cities.biggestInCountry(countryCode, limit).map { PlaceRow.Place(it, it.name) }
+        return listOf(PlaceRow.Heading(heading)) + cities.biggestInCountry(countryCode, limit).map { PlaceRow.Place(it, it.nameIn(this)) }
     }
 
     /** Finds saved places, countries and cities. "Fes, Morocco" and "Fes, mor" find only the one in Morocco. */
     private fun find(query: String, lookedIn: String?): List<PlaceRow> {
-        val inCountries = query.substringAfter(',', "").takeIf { it.isNotBlank() }?.let(countries::search)?.ifEmpty { null }
-        val name = if (inCountries == null) query else query.substringBefore(',')
+        val inCountries = query.replace('،', ',').substringAfter(',', "").takeIf { it.isNotBlank() }?.let(countries::search)?.ifEmpty { null }
+        val name = if (inCountries == null) query else query.replace('،', ',').substringBefore(',')
         val saved = if (lookedIn != null) emptyList() else book.saved.filter { it.label.startsWith(query.trim(), ignoreCase = true) }
         val matching = if (lookedIn != null) emptyList() else countries.search(query).take(MOST_COUNTRIES)
         val savedPlaces = saved.mapTo(HashSet()) { it.place }
@@ -205,7 +206,7 @@ class PlaceActivity : Screen() {
             saved.mapTo(this) { PlaceRow.Place(it.place, it.label) }
             matching.mapTo(this) { PlaceRow.Country(it, countries.name(it)) }
             cities.search(name, lookedIn?.let(::listOf) ?: inCountries).filter { it !in savedPlaces }
-                .mapTo(this) { PlaceRow.Place(it, it.name) }
+                .mapTo(this) { PlaceRow.Place(it, it.nameIn(this@PlaceActivity)) }
         }.ifEmpty { listOf(PlaceRow.Note(getString(R.string.nothing_found))) }
     }
 
@@ -216,10 +217,10 @@ class PlaceActivity : Screen() {
         val current = currentPlace(this)
         val label = book.labelOf(current)
         fun line(id: Int) = top.findViewById<TextView>(id)
-        line(R.id.current_label).text = if (label == current.name) current.fullName(locale) else label
+        line(R.id.current_label).text = if (label == current.nameIn(this)) current.fullName(this) else label
         line(R.id.current_name).apply {
-            text = current.fullName(locale)
-            visibility = if (label == current.name) View.GONE else View.VISIBLE
+            text = current.fullName(context)
+            visibility = if (label == current.nameIn(context)) View.GONE else View.VISIBLE
         }
         line(R.id.current_latitude).text = text.latitude(current.place)
         line(R.id.current_longitude).text = text.longitude(current.place)
@@ -330,7 +331,7 @@ class PlaceActivity : Screen() {
     }
 
     private fun EditText.numberIn(range: ClosedRange<Double>, message: String): Double? {
-        val number = text.toString().trim().replace(',', '.').toDoubleOrNull()?.takeIf { it in range }
+        val number = text.toString().trim().replace(',', '.').replace('٫', '.').toDoubleOrNull()?.takeIf { it in range }
         error = if (number == null) message else null
         return number
     }

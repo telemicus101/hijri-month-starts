@@ -16,11 +16,16 @@ import app.hijricalendar.data.Region
 import app.hijricalendar.data.Settings
 import app.hijricalendar.data.SightingLog
 import app.hijricalendar.data.Spots
+import app.hijricalendar.data.countryName
 import app.hijricalendar.data.currentPlace
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.hijri.Country
 import app.hijricalendar.hijri.CrescentTest
 import app.hijricalendar.hijri.Sighting
 import app.hijricalendar.labels
+import app.hijricalendar.listOfAll
+import app.hijricalendar.listOfParts
+import app.hijricalendar.moon.VisibilityModel
 import java.util.Locale
 
 val MonthMethod.label: Int
@@ -70,7 +75,7 @@ class MethodText(private val context: Context) {
 
     /** The name of a [Region], or of the country with this code. */
     fun region(area: String): String = Region.entries.find { it.name == area }?.let { context.getString(it.label) }
-        ?: Locale.Builder().setRegion(area).build().getDisplayCountry(context.resources.configuration.locales[0])
+        ?: countryName(area, context.resources.configuration.locales[0])
 
     /** Short, for the top of the calendar: a country, or for example "Local sighting: Makkah". */
     fun title(choices: MethodChoices = Settings(context).monthMethod): String {
@@ -78,7 +83,7 @@ class MethodText(private val context: Context) {
             MonthMethod.AUTHORITY -> return context.getString(choices.country.labels.name)
             MonthMethod.CALCULATED -> return context.getString(choices.published.label)
             MonthMethod.GLOBAL, MonthMethod.CUSTOM -> return context.getString(choices.method.label)
-            MonthMethod.LOCAL -> currentPlace(context).name
+            MonthMethod.LOCAL -> currentPlace(context).nameIn(context)
             MonthMethod.REGIONAL -> regionOf(choices)
         }
         return context.getString(R.string.method_and_detail, context.getString(choices.method.label), detail)
@@ -96,23 +101,23 @@ class MethodText(private val context: Context) {
             limits.leastElongation?.let { context.getString(R.string.elongation_at_least, degrees(it)) },
             limits.shortestLagMinutes?.let { context.getString(R.string.lag_at_least, number(it)) },
             limits.youngestAgeHours?.let { context.getString(R.string.age_at_least, number(it)) },
-        ).joinToString().ifEmpty { context.getString(R.string.limit_none) }
+        ).let(context::listOfAll).ifEmpty { context.getString(R.string.limit_none) }
     }
 
     /** Everything that matters for the dates, for the list of changes. */
     private fun everything(choices: MethodChoices): String {
-        val prediction = "${context.getString(choices.sighting.label)}, ${context.getString(choices.model.label)}"
+        val prediction = sightingBy(choices.sighting, choices.model)
         val details = when (choices.method) {
             MonthMethod.AUTHORITY, MonthMethod.CALCULATED -> emptyList()
             MonthMethod.LOCAL, MonthMethod.REGIONAL, MonthMethod.GLOBAL -> listOf(prediction)
             MonthMethod.CUSTOM -> listOfNotNull(
                 when (choices.reach) {
-                    Reach.MY_PLACE -> currentPlace(context).name
+                    Reach.MY_PLACE -> currentPlace(context).nameIn(context)
                     Reach.REGION -> regionOf(choices)
                     Reach.WORLD -> region(Region.WORLD.name)
                 },
                 limits(choices.limits),
-                choices.limits.sighting?.let { "${context.getString(it.label)}, ${context.getString(choices.limits.model.label)}" },
+                choices.limits.sighting?.let { sightingBy(it, choices.limits.model) },
             )
         }
         val waiting = when {
@@ -120,20 +125,27 @@ class MethodText(private val context: Context) {
             choices.waitsForConfirmation -> context.getString(R.string.waits, context.getString(choices.country.labels.name))
             else -> context.getString(R.string.does_not_wait)
         }
-        return (listOf(title(choices)) + details + listOfNotNull(waiting)).joinToString("; ")
+        return context.listOfParts(listOf(title(choices)) + details + listOfNotNull(waiting))
     }
+
+    private fun sightingBy(sighting: Sighting, model: VisibilityModel) =
+        context.listOfAll(listOf(context.getString(sighting.label), context.getString(model.label)))
 
     /**
      * Adds the method to the log if it is not the one that was last seen. Moving to another place can
-     * change it too, so this looks at what the calendar follows and not at what was tapped.
+     * change it too, so this looks at what the calendar follows and not at what was tapped. The same method in the
+     * words of another language is no change.
      */
     fun noteChange() {
         val preferences = context.getSharedPreferences("noted", Context.MODE_PRIVATE)
         val now = everything(Settings(context).monthMethod)
         val before = preferences.getString("method", null)
-        if (now == before) return
-        if (before != null) SightingLog(context).add(LogEntry(LogKind.METHOD, note = now))
-        preferences.edit().putString("method", now).apply()
+        val language = context.resources.configuration.locales[0].language
+        // Before 2.12 there was only English.
+        val languageBefore = preferences.getString("language", null) ?: "en"
+        if (now == before && language == languageBefore) return
+        if (before != null && language == languageBefore) SightingLog(context).add(LogEntry(LogKind.METHOD, note = now))
+        preferences.edit().putString("method", now).putString("language", language).apply()
     }
 }
 

@@ -763,6 +763,8 @@
     <string name="month_and_change">%1$s. Tap to choose a month.</string>
     <string name="month_from">%1$s from the %2$s</string>
     <string name="list_separator">,\u0020</string>
+    <string name="part_separator">;\u0020</string>
+    <string name="place_and_country">%1$s, %2$s</string>
     <string name="earlier">Earlier</string>
     <string name="umm_al_qura_short">Umm al-Qura</string>
     <string name="close">Close</string>
@@ -869,6 +871,9 @@
         <item quantity="one">%1$d month set by you</item>
         <item quantity="other">%1$d months set by you</item>
     </plurals>
+    <string name="language">Language</string>
+    <string name="language_detail">%1$s (English, \u2068العربية\u2069, \u2068اردو\u2069)</string>
+    <string name="language_phone">Same as the phone</string>
     <string name="theme">Theme</string>
     <string name="theme_phone">Same as the phone</string>
     <string name="theme_light">Light</string>
@@ -944,6 +949,8 @@
     <string name="guide_start">First steps</string>
     <string name="guide_set_up">Set up Ahilla</string>
     <string name="guide_set_up_words">1. Tap the line under the name Ahilla on Home, and choose the country that your months follow.\n2. Tap <b>More</b>, then <b>Places</b>, and choose your town. Sunset, moonset and crescent times are worked out for it.\n3. For reminders, tap <b>More</b>, then <b>Reminders</b>, and turn them on.</string>
+    <string name="guide_language">Change the language</string>
+    <string name="guide_language_words">Open <b>Settings</b>, under More, and tap <b>Language</b> in the group about the app. You can choose English, Arabic or Urdu, or let Ahilla follow the phone. Your settings, places and log stay as they are.</string>
     <string name="guide_buttons">The five buttons at the bottom</string>
     <string name="guide_buttons_words"><b>Home</b> is the calendar, with festivals and fasting days.\n<b>Tonight</b> says whether the new crescent can be seen from your place.\n<b>Map</b> shows where in the world it can be seen.\n<b>Compare</b> puts the two prediction methods side by side.\n<b>More</b> has everything else, such as reminders, the date converter and settings.</string>
     <string name="guide_calendar">The calendar</string>

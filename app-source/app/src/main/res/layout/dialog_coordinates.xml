@@ -17,7 +17,8 @@
         android:layout_height="wrap_content"
         android:importantForAutofill="no"
         android:inputType="numberDecimal|numberSigned"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:textDirection="ltr" />
 
     <TextView
         style="@style/ChoiceLabel"
@@ -30,7 +31,8 @@
         android:layout_height="wrap_content"
         android:importantForAutofill="no"
         android:inputType="numberDecimal|numberSigned"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:textDirection="ltr" />
 
     <TextView
         android:id="@+id/elevation_label"
@@ -44,5 +46,6 @@
         android:layout_height="wrap_content"
         android:importantForAutofill="no"
         android:inputType="numberDecimal"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:textDirection="ltr" />
 </LinearLayout>

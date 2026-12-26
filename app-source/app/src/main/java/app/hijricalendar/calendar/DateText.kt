@@ -8,6 +8,7 @@ import app.hijricalendar.R
 import app.hijricalendar.data.Settings
 import app.hijricalendar.hijri.HijriDate
 import app.hijricalendar.hijri.HijriMonth
+import app.hijricalendar.isRightToLeft
 import java.text.NumberFormat
 import java.time.DayOfWeek
 import java.time.Instant
@@ -25,11 +26,12 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** Turns dates into text in the phone's language. */
+/** Turns dates into text in the language of [context]. */
 class DateText(context: Context) {
     private val resources: Resources = context.resources
     private val settings = Settings(context)
     private val locale: Locale = resources.configuration.locales[0]
+    private val isRightToLeft = resources.configuration.isRightToLeft
     private val numbers = NumberFormat.getIntegerInstance(locale).apply { isGroupingUsed = false }
     private val hijriMonths: Array<String> = resources.getStringArray(R.array.hijri_months)
     private val is24Hour = DateFormat.is24HourFormat(context)
@@ -59,6 +61,8 @@ class DateText(context: Context) {
         .withDecimalStyle(DecimalStyle.of(locale))
 
     private val ordinals by lazy { MessageFormat("{0,ordinal}", locale) }
+    private val hasOrdinals = resources.getBoolean(R.bool.has_ordinals)
+    private val weekdayStyle = if (resources.getBoolean(R.bool.has_weekday_letters)) TextStyle.NARROW_STANDALONE else TextStyle.SHORT_STANDALONE
 
     fun dayNumber(day: Int): String = dayNumbers[day]
     fun year(year: Int): String = numbers.format(year)
@@ -76,12 +80,12 @@ class DateText(context: Context) {
     fun dayAndMonth(date: LocalDate): String = shortDate.format(date)
     /** Without the year, for a small button. */
     fun shortDay(date: LocalDate): String = shortDayFormat.format(date)
-    fun weekdayAndTime(time: Instant, zone: ZoneId): String = dayAndTimeFormat.format(time.atZone(clockFor(zone)))
+    fun weekdayAndTime(time: Instant, zone: ZoneId): String = inOrder(dayAndTimeFormat.format(time.atZone(clockFor(zone))))
     fun shortMonth(date: LocalDate): String = shortMonthFormat.format(date)
     /** For example "Thu 7", for a row of days that follow each other. */
     fun weekdayAndDay(date: LocalDate): String = dayOfWeekFormat.format(date)
     fun medium(date: LocalDate): String = mediumDate.format(date)
-    fun time(time: LocalTime): String = localTime.format(time)
+    fun time(time: LocalTime): String = inOrder(localTime.format(time))
 
     /** The clocks that times at a place in [zone] are given by: the ones there, or this phone's if the person prefers that. */
     fun clockFor(zone: ZoneId): ZoneId = if (settings.timesByPhone && zone != ZoneOffset.UTC) ZoneId.systemDefault() else zone
@@ -89,10 +93,13 @@ class DateText(context: Context) {
     /** With the day of the week, if it is another day by the phone's clocks than in [zone]. */
     fun time(time: Instant, zone: ZoneId): String {
         val shown = time.atZone(clockFor(zone))
-        return (if (shown.toLocalDate() == time.atZone(zone).toLocalDate()) localTime else dayAndTimeFormat).format(shown)
+        return inOrder((if (shown.toLocalDate() == time.atZone(zone).toLocalDate()) localTime else dayAndTimeFormat).format(shown))
     }
     fun dateAndTime(time: Instant, zone: ZoneId = ZoneId.systemDefault()): String =
-        localDateAndTime.format(time.atZone(clockFor(zone)))
+        inOrder(localDateAndTime.format(time.atZone(clockFor(zone))))
+
+    /** Keeps "4:03 PM" together and from left to right where the words around it, as in Urdu, are read from right to left. */
+    private fun inOrder(time: String): String = if (isRightToLeft) time.replace(LATIN_TIME, "\u2066$1\u00a0$2\u2069") else time
 
     /** For example "2.6°" or "2° 36′". */
     fun degrees(angle: Double, digits: Int = 1): String {
@@ -138,12 +145,16 @@ class DateText(context: Context) {
         fun year(day: CalendarDay) = if (hijriFirst) day.date.year else day.hijri.month.year
         val later = page.monthChanges(hijriFirst).map { index ->
             val day = page.days[index]
-            resources.getString(R.string.month_from, name(day, withYear = year(day) != year(page.first)), ordinals.format(arrayOf(index + 1L)))
+            resources.getString(R.string.month_from, name(day, withYear = year(day) != year(page.first)), dayInMonth(index + 1))
         }
         return name(page.first, withYear = true) to later
     }
 
-    fun weekdayLetter(day: DayOfWeek): String = day.getDisplayName(TextStyle.NARROW_STANDALONE, locale)
+    /** For example "11th", or only the number in a language that says it so. */
+    private fun dayInMonth(day: Int): String = if (hasOrdinals) ordinals.format(arrayOf(day.toLong())) else dayNumber(day)
+
+    /** For the narrow columns of a month: a letter, or a short word where letters aren't used. */
+    fun weekdayLetter(day: DayOfWeek): String = day.getDisplayName(weekdayStyle, locale)
     fun weekdayShort(day: DayOfWeek): String = day.getDisplayName(TextStyle.SHORT_STANDALONE, locale)
 
     /** For example "Today", "Tomorrow" or "in 12 days". */
@@ -166,6 +177,7 @@ class DateText(context: Context) {
     private fun bestPattern(parts: String): String = DateFormat.getBestDateTimePattern(locale, parts)
 
     companion object {
+        private val LATIN_TIME = Regex("(\\d+:\\d+)\\h?([AP]M)")
         const val METRES_IN_A_FOOT = 0.3048
         private const val KILOMETRES_IN_A_MILE = 1.609344
         private val ARABIC_NUMBERS: NumberFormat = NumberFormat.getIntegerInstance(Locale.forLanguageTag("ar-u-nu-arab"))

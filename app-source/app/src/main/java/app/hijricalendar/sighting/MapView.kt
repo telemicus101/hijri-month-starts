@@ -16,6 +16,7 @@ import android.view.View
 import app.hijricalendar.R
 import app.hijricalendar.data.ObservingPlace
 import app.hijricalendar.data.WorldOutlines
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.moon.MapArea
 import app.hijricalendar.moon.Outlook
 import app.hijricalendar.moon.Place
@@ -273,12 +274,13 @@ class MapView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         val drawn = ArrayList<Pair<RectF, ObservingPlace>>()
         // The marked place comes first. Its ring stands for the dot, and it needs no second name.
         for (city in listOfNotNull(marker) + cities.filter { zoom >= NAMES_FROM_ZOOM && it.name != marker?.name }) {
+            val name = city.nameIn(context)
             val x = x(city.place.longitude)
             val y = y(city.place.latitude)
             val away = (if (city == marker) MARKER_RADIUS + 2 else 6) * pixel
             // The box also covers the dot, but not the ring, which already has its own.
             val toDot = if (city == marker) 0f else away + 4 * pixel
-            val wide = namePaint.measureText(city.name) + 4 * pixel
+            val wide = namePaint.measureText(name) + 4 * pixel
             val top = y - namePaint.textSize
             val bottom = y + namePaint.textSize / 2
             // After the dot, or before it where there is no room.
@@ -289,7 +291,7 @@ class MapView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             taken += box
             drawn += box to city
             if (city != marker) canvas.drawCircle(x, y, 2.5f * pixel, dotPaint)
-            canvas.drawText(city.name, start, y + namePaint.textSize / 3, namePaint)
+            canvas.drawText(name, start, y + namePaint.textSize / 3, namePaint)
         }
         names = drawn
     }

@@ -2,9 +2,9 @@ package app.hijricalendar.data
 
 import java.util.Locale
 
-/** Finds countries by name, in the phone's language or in English. */
+/** Finds countries by name, in the app's language or in English. */
 class Countries(private val codes: List<String>, private val locale: Locale) {
-    fun name(code: String): String = Locale("", code).getDisplayCountry(locale)
+    fun name(code: String): String = countryName(code, locale)
 
     private val names: Map<String, Set<String>> by lazy {
         codes.associateWith { code ->

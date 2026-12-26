@@ -32,6 +32,7 @@
     <item name="choose_units" type="id" />
     <item name="detailed_reports" type="id" />
     <item name="choose_theme" type="id" />
+    <item name="choose_language" type="id" />
     <item name="open_accessibility" type="id" />
     <item name="open_privacy" type="id" />
     <item name="open_guide" type="id" />

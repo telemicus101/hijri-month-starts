@@ -160,7 +160,7 @@ class MethodActivity : SightingScreen(R.layout.activity_method) {
                     method != MonthMethod.CUSTOM -> if (isSeen) R.string.reason_seen else R.string.reason_not_seen
                     else -> if (isSeen) R.string.reason_met else R.string.reason_not_met
                 },
-                dates.medium(evening), from.fullName(resources.configuration.locales[0]),
+                dates.medium(evening), from.fullName(this),
                 getString(
                     R.string.crescent_numbers, text.degrees(best.altitude), text.degrees(best.elongation), text.minutes(best.lag),
                 ),

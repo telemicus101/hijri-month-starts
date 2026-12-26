@@ -13,12 +13,14 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.FrameLayout
 import app.hijricalendar.R
+import app.hijricalendar.readInItsDirection
 
 /** A panel that comes up from the bottom of the screen, and goes with a tap beside it, a swipe down or the back button. */
 open class Sheet(protected val activity: Activity, layout: Int) : Dialog(activity, R.style.Sheet) {
     init {
         setContentView(R.layout.sheet)
         layoutInflater.inflate(layout, findViewById(R.id.sheet_content))
+        findViewById<View>(R.id.sheet).readInItsDirection()
         findViewById<SheetLayout>(R.id.sheet).onSwipedAway = ::dismiss
         with(checkNotNull(window)) {
             setGravity(Gravity.BOTTOM)

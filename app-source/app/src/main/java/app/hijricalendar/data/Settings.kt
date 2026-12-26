@@ -9,6 +9,9 @@ import java.time.LocalTime
 /** Which colours the app has. */
 enum class Theme { PHONE, LIGHT, DARK }
 
+/** The language of the app's words, by its [code]. The phone's own is used if Ahilla has it, and otherwise English. */
+enum class Language(val code: String) { PHONE(""), ENGLISH("en"), ARABIC("ar"), URDU("ur") }
+
 /** How angles and lengths are written. They only change what is shown, and never how anything is worked out. */
 enum class Units(val hasArcminutes: Boolean, val isImperial: Boolean) {
     DECIMAL_METRES(hasArcminutes = false, isImperial = false),
@@ -66,6 +69,10 @@ class Settings(private val context: Context) {
     var theme: Theme
         get() = preferences.getString("theme", null)?.let { name -> Theme.entries.find { it.name == name } } ?: Theme.PHONE
         set(value) = preferences.edit().putString("theme", value.name).apply()
+
+    var language: Language
+        get() = preferences.getString("language", null)?.let { name -> Language.entries.find { it.name == name } } ?: Language.PHONE
+        set(value) = preferences.edit().putString("language", value.name).apply()
 
     /** The weather is off until the person turns it on, because asking for it tells the service the place. */
     var weatherOn: Boolean

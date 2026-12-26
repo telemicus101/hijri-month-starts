@@ -12,7 +12,7 @@ import kotlin.math.hypot
  * About 34,000 cities of 15,000 people or more, from GeoNames (geonames.org, CC BY 4.0), biggest first.
  * Heights are from the Terrain Tiles on AWS. The file is made by tools/cities.py. It is only read while someone chooses a place.
  */
-class Cities private constructor(private val zones: List<String>, private val lines: List<String>) {
+class Cities private constructor(private val zones: List<String>, private val lines: List<String>, private val names: PlaceNames) {
 
     /** The countries that have cities here, by their two-letter codes. */
     val countryCodes: List<String> by lazy { lines.mapTo(LinkedHashSet(), ::countryOf).toList() }
@@ -22,12 +22,13 @@ class Cities private constructor(private val zones: List<String>, private val li
         val wanted = query.trim()
         if (wanted.isEmpty()) return emptyList()
         val plain = withoutAccents(wanted)
+        val isArabicScript = ARABIC_LETTER in wanted
         val starts = ArrayList<String>()
         val laterWords = ArrayList<String>()
         for (line in lines) {
             if (countries != null && countryOf(line) !in countries) continue
             when {
-                hasNameStartingWith(line, wanted, plain) -> starts += line
+                hasNameStartingWith(line, wanted, plain) || isArabicScript && isCalled(line, plain) -> starts += line
                 laterWords.size < limit && line.substringBefore('\t').contains(" $wanted", ignoreCase = true) ->
                     laterWords += line
             }
@@ -88,6 +89,13 @@ class Cities private constructor(private val zones: List<String>, private val li
         }
     }
 
+    /** Whether the name in Arabic or Urdu begins with [plain], with or without the article. */
+    private fun isCalled(line: String, plain: String): Boolean {
+        val fields = line.split('\t', limit = 3)
+        val name = withoutAccents(names.find(fields[0], fields[1]) ?: return false)
+        return name.startsWith(plain) || name.startsWith("ال$plain") || " $plain" in name
+    }
+
     private fun read(line: String): ObservingPlace {
         val fields = line.split('\t')
         return ObservingPlace(
@@ -103,12 +111,18 @@ class Cities private constructor(private val zones: List<String>, private val li
         /** In degrees, about 3 kilometres. */
         private const val SAME_SPOT = 0.03
         private val ACCENTS = Regex("\\p{Mn}+")
+        private val ARABIC_LETTER = Regex("[\u0621-\u06d3]")
+        private val SAME_LETTER = mapOf('ة' to 'ه', 'ۃ' to 'ه', 'ہ' to 'ه', 'ھ' to 'ه', 'ى' to 'ي', 'ی' to 'ي', 'ک' to 'ك')
 
         fun load(context: Context): Cities = context.assets.open("cities.tsv").bufferedReader().useLines { lines ->
             val all = lines.toList()
-            Cities(zones = all.first().split('\t'), lines = all.subList(1, all.size))
+            Cities(zones = all.first().split('\t'), lines = all.subList(1, all.size), PlaceNames.get(context))
         }
 
-        fun withoutAccents(text: String) = Normalizer.normalize(text, Normalizer.Form.NFD).replace(ACCENTS, "")
+        /** Also without the differences between Arabic letters that people often leave out, or that Urdu has another form of. */
+        fun withoutAccents(text: String): String {
+            val plain = Normalizer.normalize(text, Normalizer.Form.NFD).replace(ACCENTS, "")
+            return if (ARABIC_LETTER in plain) String(CharArray(plain.length) { SAME_LETTER[plain[it]] ?: plain[it] }) else plain
+        }
     }
 }

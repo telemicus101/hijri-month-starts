@@ -13,6 +13,7 @@ import app.hijricalendar.data.LogKind
 import app.hijricalendar.data.SeenWith
 import app.hijricalendar.data.SightingLog
 import app.hijricalendar.labels
+import app.hijricalendar.listOfParts
 import app.hijricalendar.moon.Evenings
 import app.hijricalendar.moon.Outlook
 import java.time.ZoneId
@@ -86,7 +87,7 @@ class LogActivity : SightingScreen(R.layout.activity_log) {
         record.authority.ifEmpty { null }?.let { getString(R.string.announced_by, it) },
         record.announcedAt?.let { getString(R.string.announced_on, dates.medium(it.toLocalDate()), dates.time(it.toLocalTime())) },
         beginning(record),
-        record.place?.fullName(resources.configuration.locales[0]),
+        record.place?.fullName(this),
         record.seenWith?.let { getString(R.string.method_and_detail, getString(R.string.record_seen_with), getString(it.label)) },
         record.source.ifEmpty { null }?.let { getString(R.string.record_from, it) },
         record.note.ifEmpty { null },
@@ -154,7 +155,7 @@ class LogActivity : SightingScreen(R.layout.activity_log) {
                 ?: getString(R.string.change_month_undone, month, country)
             else -> {
                 val summary = getString(R.string.record_summary, getString(entry.kind.label), entry.evening?.let(dates::medium))
-                val all = (listOf(summary) + details(entry)).joinToString("; ")
+                val all = listOfParts(listOf(summary) + details(entry))
                 if (replaces == null) getString(R.string.change_recorded, all) else getString(R.string.change_corrected, replaces, all)
             }
         }

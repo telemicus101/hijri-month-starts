@@ -5,4 +5,5 @@
     android:layout_weight="1"
     android:gravity="center"
     android:textColor="@color/primary"
+    android:textSize="@dimen/weekday_text"
     android:textStyle="bold" />

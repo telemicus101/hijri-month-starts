@@ -20,6 +20,7 @@ import app.hijricalendar.data.OwnMonthStarts
 import app.hijricalendar.data.SeenWith
 import app.hijricalendar.data.SightingLog
 import app.hijricalendar.data.calendarBasis
+import app.hijricalendar.data.nameIn
 import app.hijricalendar.hijri.Certainty
 import app.hijricalendar.hijri.HijriMonth
 import app.hijricalendar.hijri.MonthCalendar
@@ -103,7 +104,7 @@ class RecordActivity : SightingScreen(R.layout.activity_record) {
         for ((id, kind) in KINDS) findViewById<RadioButton>(id).isChecked = kind == record.kind
         findViewById<TextView>(R.id.evening).text = dates.full(evening)
         findViewById<TextView>(R.id.evening_hijri).text = getString(R.string.hijri_that_day, dates.hijri(calendar().dateOf(evening)))
-        findViewById<TextView>(R.id.place).text = record.place?.fullName(resources.configuration.locales[0])
+        findViewById<TextView>(R.id.place).text = record.place?.fullName(this)
         findViewById<TextView>(R.id.seen_with).text = record.seenWith?.let { getString(it.label) }
         findViewById<TextView>(R.id.announced).text = record.announcedAt
             ?.let { getString(R.string.announced_on, dates.medium(it.toLocalDate()), dates.time(it.toLocalTime())) }
@@ -227,7 +228,7 @@ class RecordActivity : SightingScreen(R.layout.activity_record) {
             VisibilityModel.entries.all { it.zoneOf(crescent)?.aid == Aid.NOT_VISIBLE } -> R.string.unlikely_by_both
             else -> return null
         }
-        return getString(reason, place.name)
+        return getString(reason, place.nameIn(this))
     }
 
     private fun save(entry: LogEntry) {

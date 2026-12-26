@@ -17,9 +17,12 @@ class PlaceBook(private val context: Context) {
     /** In the order in which they were saved. */
     var saved: List<SavedPlace>
         get() = lines("saved").mapNotNull { line ->
-            ObservingPlace.parse(line.substringAfter('\t'))?.let { SavedPlace(line.substringBefore('\t'), it) }
+            ObservingPlace.parse(line.substringAfter('\t'))?.let { place ->
+                SavedPlace(line.substringBefore('\t').takeIf { it != place.name } ?: place.nameIn(context), place)
+            }
         }
-        private set(value) = keep("saved", value.map { "${it.label}\t${it.place}" })
+        // A place's own name is kept as it is in English, and so it follows the language.
+        private set(value) = keep("saved", value.map { (label, place) -> "${if (label == place.nameIn(context)) place.name else label}\t$place" })
 
     private var used: List<ObservingPlace>
         get() = lines("used").mapNotNull(ObservingPlace::parse)
@@ -67,15 +70,15 @@ class PlaceBook(private val context: Context) {
     fun find(place: ObservingPlace): SavedPlace? = saved.find { it.place == place }
 
     /** What the person calls [place]. */
-    fun labelOf(place: ObservingPlace): String = find(place)?.label ?: place.name
+    fun labelOf(place: ObservingPlace): String = find(place)?.label ?: place.nameIn(context)
 
     fun save(place: ObservingPlace) {
-        if (find(place) == null) saved += SavedPlace(place.name, place)
+        if (find(place) == null) saved += SavedPlace(place.nameIn(context), place)
     }
 
     /** An empty [label] gives the place its own name back. */
     fun rename(place: ObservingPlace, label: String) {
-        val plain = label.replace(Regex("\\s+"), " ").trim().ifEmpty { place.name }
+        val plain = label.replace(Regex("\\s+"), " ").trim().ifEmpty { place.nameIn(context) }
         saved = saved.map { if (it.place == place) it.copy(label = plain) else it }
     }
 
