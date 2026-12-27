@@ -12,20 +12,22 @@ On an iPhone or iPad, use the web app at **[ahilla.netlify.app](https://ahilla.n
 | **[Download for Windows](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Windows.exe)** | `Ahilla-1.4-Windows.exe`, 98 MB, for Windows 10 and 11 |
 | **[Download for Mac](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac.dmg)** | `Ahilla-1.4-Mac.dmg`, 92 MB, for Macs with an Apple chip (M1 or later) |
 | **[Download for older Macs](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac-Intel.dmg)** | `Ahilla-1.4-Mac-Intel.dmg`, 102 MB, for Macs with an Intel processor |
-| **[Watch how to install it](https://x.com/ahillacrescents/status/2137205084287033657)** | A video for MacBook and Windows, 1:47, in English |
+| **[Watch how to install it](https://x.com/ahillacrescents/status/2137210493290901976)** | A video for Android, iPhone, other phones, MacBook and Windows, 2:19, in English |
 | **[Read how to use it](How-to-use-Ahilla.pdf)** | `How-to-use-Ahilla.pdf`, 14 pages with pictures |
 | **[كيف تستعمل أهلة](How-to-use-Ahilla-Arabic.pdf)** | The same guide in Arabic, 15 pages |
 | **[أهلة کیسے استعمال کریں](How-to-use-Ahilla-Urdu.pdf)** | The same guide in Urdu, 16 pages |
 | **[See the source code](app-source)** | `app-source/`, with its own README |
 
-## Watch how to install it on a computer
+## Watch how to install it
 
-[<img src="Install-Ahilla-on-a-computer.jpg" width="240" alt="Play the video: how to install Ahilla from GitHub, on a MacBook and on Windows">](https://x.com/ahillacrescents/status/2137205084287033657)
+[<img src="Install-Ahilla.jpg" width="240" alt="Play the video: how to install Ahilla on Android, iPhone, MacBook and Windows">](https://x.com/ahillacrescents/status/2137210493290901976)
 
 The picture opens the video on X. You can also
-[download the video](https://github.com/telemicus101/hijri-month-starts/raw/main/Install-Ahilla-on-a-computer.mp4) (10 MB).
+[download the video](https://github.com/telemicus101/hijri-month-starts/raw/main/Install-Ahilla.mp4) (19 MB).
 
 ## Install the Android app
+
+[Watch the video](#watch-how-to-install-it), or follow these steps.
 
 Download the app on your phone and tap the file. If Android asks, allow your browser or files app to install apps.
 To update, install the new file over the old one. Uninstalling first would delete your settings and sightings log.
@@ -34,7 +36,7 @@ A phone in Arabic or Urdu shows Ahilla in that language. To change it, open More
 
 ## Install on Windows
 
-[Watch the video](#watch-how-to-install-it-on-a-computer), or follow these steps.
+[Watch the video](#watch-how-to-install-it), or follow these steps.
 
 1. Download the Windows file.
 2. If Edge warns you, click the three dots beside the file, then Keep, then Keep anyway. You may need to click the small arrow, or
@@ -46,7 +48,7 @@ To remove it, open Settings, Apps, Installed apps.
 
 ## Install on a Mac
 
-[Watch the video](#watch-how-to-install-it-on-a-computer), or follow these steps.
+[Watch the video](#watch-how-to-install-it), or follow these steps.
 
 You need macOS 13 or newer. To see which Mac you have, open the Apple menu and choose About This Mac.
 
