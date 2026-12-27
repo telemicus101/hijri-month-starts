@@ -12,10 +12,18 @@ On an iPhone or iPad, use the web app at **[ahilla.netlify.app](https://ahilla.n
 | **[Download for Windows](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Windows.exe)** | `Ahilla-1.4-Windows.exe`, 98 MB, for Windows 10 and 11 |
 | **[Download for Mac](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac.dmg)** | `Ahilla-1.4-Mac.dmg`, 92 MB, for Macs with an Apple chip (M1 or later) |
 | **[Download for older Macs](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac-Intel.dmg)** | `Ahilla-1.4-Mac-Intel.dmg`, 102 MB, for Macs with an Intel processor |
+| **[Watch how to install it](https://x.com/ahillacrescents/status/2137205084287033657)** | A video for MacBook and Windows, 1:47, in English |
 | **[Read how to use it](How-to-use-Ahilla.pdf)** | `How-to-use-Ahilla.pdf`, 14 pages with pictures |
 | **[كيف تستعمل أهلة](How-to-use-Ahilla-Arabic.pdf)** | The same guide in Arabic, 15 pages |
 | **[أهلة کیسے استعمال کریں](How-to-use-Ahilla-Urdu.pdf)** | The same guide in Urdu, 16 pages |
 | **[See the source code](app-source)** | `app-source/`, with its own README |
+
+## Watch how to install it on a computer
+
+[<img src="Install-Ahilla-on-a-computer.jpg" width="240" alt="Play the video: how to install Ahilla from GitHub, on a MacBook and on Windows">](https://x.com/ahillacrescents/status/2137205084287033657)
+
+The picture opens the video on X. You can also
+[download the video](https://github.com/telemicus101/hijri-month-starts/raw/main/Install-Ahilla-on-a-computer.mp4) (10 MB).
 
 ## Install the Android app
 
@@ -26,13 +34,19 @@ A phone in Arabic or Urdu shows Ahilla in that language. To change it, open More
 
 ## Install on Windows
 
-1. Download the Windows file and open it.
-2. If Windows shows a warning, choose More info, then Run anyway.
-3. Ahilla installs and opens by itself. Later you find it on the desktop and in the Start menu.
+[Watch the video](#watch-how-to-install-it-on-a-computer), or follow these steps.
+
+1. Download the Windows file.
+2. If Edge warns you, click the three dots beside the file, then Keep, then Keep anyway. You may need to click the small arrow, or
+   Show more, first.
+3. Open the file. If Windows shows a blue message, choose More info, then Run anyway.
+4. Ahilla installs and opens by itself. Later you find it on the desktop and in the Start menu.
 
 To remove it, open Settings, Apps, Installed apps.
 
 ## Install on a Mac
+
+[Watch the video](#watch-how-to-install-it-on-a-computer), or follow these steps.
 
 You need macOS 13 or newer. To see which Mac you have, open the Apple menu and choose About This Mac.
 
