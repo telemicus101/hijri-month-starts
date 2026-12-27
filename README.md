@@ -1,14 +1,17 @@
 # Ahilla (أهلة)
 
-Ahilla is a free Hijri calendar for Android 11 and newer, without adverts or trackers. It shows both dates on every day, the
+Ahilla is a free Hijri calendar for Android, Windows and Mac, without adverts or trackers. It shows both dates on every day, the
 Sunni festivals and fasting days, and where in the world the new crescent Moon can be seen. It works in English, Arabic and Urdu.
 
-On an iPhone, iPad or computer, use the web app at **[ahilla.netlify.app](https://ahilla.netlify.app)**. It works on Android too.
+On an iPhone or iPad, use the web app at **[ahilla.netlify.app](https://ahilla.netlify.app)**. It works on every other device too.
 
 | | |
 |---|---|
 | **[Open the web app](https://ahilla.netlify.app)** | For iPhone, iPad, Android, Windows, Linux and Mac |
-| **[Download the app](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-2.12.apk)** | `Ahilla-2.12.apk`, version 2.12, for Android |
+| **[Download for Android](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-2.12.apk)** | `Ahilla-2.12.apk`, version 2.12, for Android 11 and newer |
+| **[Download for Windows](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Windows.exe)** | `Ahilla-1.4-Windows.exe`, 98 MB, for Windows 10 and 11 |
+| **[Download for Mac](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac.dmg)** | `Ahilla-1.4-Mac.dmg`, 92 MB, for Macs with an Apple chip (M1 or later) |
+| **[Download for older Macs](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac-Intel.dmg)** | `Ahilla-1.4-Mac-Intel.dmg`, 102 MB, for Macs with an Intel processor |
 | **[Read how to use it](How-to-use-Ahilla.pdf)** | `How-to-use-Ahilla.pdf`, 14 pages with pictures |
 | **[كيف تستعمل أهلة](How-to-use-Ahilla-Arabic.pdf)** | The same guide in Arabic, 15 pages |
 | **[أهلة کیسے استعمال کریں](How-to-use-Ahilla-Urdu.pdf)** | The same guide in Urdu, 16 pages |
@@ -20,6 +23,34 @@ Download the app on your phone and tap the file. If Android asks, allow your bro
 To update, install the new file over the old one. Uninstalling first would delete your settings and sightings log.
 
 A phone in Arabic or Urdu shows Ahilla in that language. To change it, open More, then Settings, then Language.
+
+## Install on Windows
+
+1. Download the Windows file and open it.
+2. If Windows shows a warning, choose More info, then Run anyway.
+3. Ahilla installs and opens by itself. Later you find it on the desktop and in the Start menu.
+
+To remove it, open Settings, Apps, Installed apps.
+
+## Install on a Mac
+
+You need macOS 13 or newer. To see which Mac you have, open the Apple menu and choose About This Mac.
+
+1. Download the file for your Mac and open it.
+2. Drag Ahilla onto Applications.
+3. Open Ahilla from Applications. The first time, your Mac blocks it. Close that message.
+4. Open System Settings, then Privacy & Security. Scroll down to the message about Ahilla, choose Open Anyway, and confirm.
+
+To remove it, drag Ahilla from Applications to the Bin.
+
+## About the Windows and Mac apps
+
+- Both systems warn at the first start because the apps are not signed with a paid Microsoft or Apple certificate. Download them only
+  from this page.
+- They work without internet. When you are online, they look for newly confirmed dates by themselves. To look at once, open More, then
+  When months begin, and choose Get the latest dates.
+- To update, install the newer version over the old one. Your settings and sightings log stay, also if you remove the app.
+- They have no reminders and can't look up your location. Choose your city by name or on the map instead.
 
 ## Put the web app on your screen
 
