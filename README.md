@@ -9,9 +9,9 @@ On an iPhone or iPad, use the web app at **[ahilla.netlify.app](https://ahilla.n
 |---|---|
 | **[Open the web app](https://ahilla.netlify.app)** | For iPhone, iPad, Android, Windows, Linux and Mac |
 | **[Download for Android](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-2.12.apk)** | `Ahilla-2.12.apk`, version 2.12, for Android 11 and newer |
-| **[Download for Windows](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Windows.exe)** | `Ahilla-1.4-Windows.exe`, 98 MB, for Windows 10 and 11 |
-| **[Download for Mac](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac.dmg)** | `Ahilla-1.4-Mac.dmg`, 92 MB, for Macs with an Apple chip (M1 or later) |
-| **[Download for older Macs](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac-Intel.dmg)** | `Ahilla-1.4-Mac-Intel.dmg`, 102 MB, for Macs with an Intel processor |
+| **[Download for Windows](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.5-Windows.exe)** | `Ahilla-1.5-Windows.exe`, 98 MB, for Windows 10 and 11 |
+| **[Download for Mac](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.5-Mac.dmg)** | `Ahilla-1.5-Mac.dmg`, 92 MB, for Macs with an Apple chip (M1 or later) |
+| **[Download for older Macs](https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.5-Mac-Intel.dmg)** | `Ahilla-1.5-Mac-Intel.dmg`, 102 MB, for Macs with an Intel processor |
 | **[Watch how to install it](https://x.com/ahillacrescents/status/2137210493290901976)** | A video for Android, iPhone, other phones, MacBook and Windows, 2:19, in English |
 | **[Read how to use it](How-to-use-Ahilla.pdf)** | `How-to-use-Ahilla.pdf`, 14 pages with pictures |
 | **[كيف تستعمل أهلة](How-to-use-Ahilla-Arabic.pdf)** | The same guide in Arabic, 15 pages |
@@ -68,13 +68,13 @@ macOS can keep holding back a copy that it blocked once. A restart and a new cop
    Apple chip (M1 or later):
 
    ```
-   curl -fL -o ~/Downloads/Ahilla-Mac.dmg https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac.dmg && open ~/Downloads/Ahilla-Mac.dmg
+   curl -fL -o ~/Downloads/Ahilla-Mac.dmg https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.5-Mac.dmg && open ~/Downloads/Ahilla-Mac.dmg
    ```
 
    Intel processor:
 
    ```
-   curl -fL -o ~/Downloads/Ahilla-Mac.dmg https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac-Intel.dmg && open ~/Downloads/Ahilla-Mac.dmg
+   curl -fL -o ~/Downloads/Ahilla-Mac.dmg https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.5-Mac-Intel.dmg && open ~/Downloads/Ahilla-Mac.dmg
    ```
 
 3. Drag Ahilla onto Applications and open it from there.
@@ -89,8 +89,14 @@ To remove it, drag Ahilla from Applications to the Bin.
   from this page.
 - They work without internet. When you are online, they look for newly confirmed dates by themselves. To look at once, open More, then
   When months begin, and choose Get the latest dates.
-- To update, install the newer version over the old one. Your settings and sightings log stay, also if you remove the app.
-- They have no reminders and can't look up your location. Choose your city by name or on the map instead.
+- Version 1.5 can remind you the evening before Ramadan, the Eids, fasting days and more. Reminders are off until you turn them on:
+  open More, then Reminders. Allow notifications if your computer asks, then choose Show an example now. If nothing pops up, check that
+  Focus (Mac) or Do not disturb (Windows) is off.
+- While reminders are on, Ahilla opens by itself when you log in, without a window, and keeps running when you close its window. If you
+  quit it, reminders stop until you open it or log in again.
+- To update, quit Ahilla first (on a Mac, press Command and Q in its window), then install the newer version over the old one. Your
+  settings and sightings log stay, also if you remove the app.
+- They can't look up your location. Choose your city by name or on the map instead.
 
 ## Put the web app on your screen
 
