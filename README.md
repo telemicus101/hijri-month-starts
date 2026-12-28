@@ -54,8 +54,32 @@ You need macOS 13 or newer. To see which Mac you have, open the Apple menu and c
 
 1. Download the file for your Mac and open it.
 2. Drag Ahilla onto Applications.
-3. Open Ahilla from Applications. The first time, your Mac blocks it. Close that message.
-4. Open System Settings, then Privacy & Security. Scroll down to the message about Ahilla, choose Open Anyway, and confirm.
+3. Open Ahilla from Applications. The first time, your Mac blocks it. Choose Done, not Move to Bin.
+4. Open System Settings, then Privacy & Security. Scroll down to the message about Ahilla, choose Open Anyway, and confirm with an
+   administrator's password. The button stays for about an hour after you try to open Ahilla.
+
+### If Ahilla only bounces in the Dock
+
+macOS can keep holding back a copy that it blocked once. A restart and a new copy can help:
+
+1. Drag Ahilla from Applications to the Bin, then restart your Mac.
+2. Open Terminal, paste the line for your Mac and press Return. It downloads Ahilla from this page and opens the file.
+
+   Apple chip (M1 or later):
+
+   ```
+   curl -fL -o ~/Downloads/Ahilla-Mac.dmg https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac.dmg && open ~/Downloads/Ahilla-Mac.dmg
+   ```
+
+   Intel processor:
+
+   ```
+   curl -fL -o ~/Downloads/Ahilla-Mac.dmg https://github.com/telemicus101/hijri-month-starts/raw/main/Ahilla-1.4-Mac-Intel.dmg && open ~/Downloads/Ahilla-Mac.dmg
+   ```
+
+3. Drag Ahilla onto Applications and open it from there.
+
+macOS doesn't block a file downloaded this way, because it lacks the mark that browsers add. So use such a line only for an app you trust.
 
 To remove it, drag Ahilla from Applications to the Bin.
 
